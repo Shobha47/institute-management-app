@@ -11,14 +11,14 @@ import Input from "@/components/form/input/InputField";
 import Select from "@/components/form/Select";
 import { ChevronDownIcon } from "@/icons";
 import Button from "@/components/ui/button/Button";
+import Checkbox from "@/components/form/input/Checkbox";
 
 interface CourseData {
   description: string;
   durationWeeks: string;
   name: string; // ✅ this matches backend
-  paymentType: string;
+  paymentType: any;
   totalAmount: string;
-  installmentCount: string;
 }
 
 interface InstallmentDetail {
@@ -35,7 +35,6 @@ export default function CourseForm() {
     durationWeeks: "",
     paymentType: "",
     totalAmount: "",
-    installmentCount: "",
   });
 
   // New state for alert
@@ -52,6 +51,8 @@ export default function CourseForm() {
   });
 
   const [errors, setErrors] = useState<Partial<CourseData>>({});
+  const [oneTime, setOneTime] = useState<boolean>(false);
+  const [installment, setInstallment] = useState<boolean>(false);
   const { mutate: createCourse } = useCreateCourse();
   const countries = [
     { code: "IN", label: "+91" },
@@ -63,7 +64,7 @@ export default function CourseForm() {
 
   // Installments State (Array)
   const [installments, setInstallments] = useState<InstallmentDetail[]>([
-    { installment: "1", addAmount: "" },
+    { installment: "2", addAmount: "" },
   ]);
   const firstInputRef = useRef<HTMLInputElement>(null);
 
@@ -82,8 +83,6 @@ export default function CourseForm() {
       durationWeeks: form.durationWeeks || "",
       paymentType: form.paymentType || "",
       totalAmount: form.totalAmount || "",
-      installmentCount:
-        form.paymentType === "ONE_TIME" ? "" : form.installmentCount || "",
     });
   }, [form]);
 
@@ -92,12 +91,35 @@ export default function CourseForm() {
     { value: "INSTALLMENT", label: "Installment" },
   ];
 
+  // const handleTypesCheck = (value: "ONE_TIME" | "INSTALLMENT") => {
+  //   if (value === "ONE_TIME") {
+  //     setOneTime(!oneTime);
+  //   } else if (value === "INSTALLMENT") {
+  //     const newInstallmentState = !installment;
+  //     setInstallment(newInstallmentState);
+  //     setNewCourse((prev) => ({
+  //       ...prev,
+  //       paymentType: newInstallmentState ? "INSTALLMENT" : "", // clear if unchecked
+  //     }));
+  //   }
+  // };
+
+  const handleTypesCheck = (value: "ONE_TIME" | "INSTALLMENT") => {
+    if (value === "ONE_TIME") {
+      setOneTime(!oneTime);
+    } else if (value === "INSTALLMENT") {
+      setInstallment(!installment);
+    }
+
+    const newTypes: string[] = [];
+    if (oneTime || value === "ONE_TIME") newTypes.push("ONE_TIME");
+    if (installment || value === "INSTALLMENT") newTypes.push("INSTALLMENT");
+
+    setNewCourse((prev) => ({ ...prev, paymentType: newTypes }));
+  };
+
   const validate = () => {
     const newErrors: Partial<CourseData> = {};
-
-    // if (!newCourse.description.trim()) {
-    //   newErrors.description = "Name is required.";
-    // }
 
     if (!newCourse.durationWeeks.trim()) {
       newErrors.durationWeeks = "Name is required.";
@@ -111,27 +133,15 @@ export default function CourseForm() {
       newErrors.totalAmount = "totalAmount is required.";
     }
 
-    if (!newCourse.paymentType.trim()) {
-      newErrors.paymentType = "paymentType is required.";
-    }
+    // if (!newCourse.paymentType) {
+    //   newErrors.paymentType = "paymentType is required.";
+    // }
 
     setErrors(newErrors);
 
     setTimeout(() => setErrors({}), 3000);
     return Object.keys(newErrors).length === 0;
   };
-
-  // const handleChange = (field: keyof CourseData, value: string) => {
-  //   setNewCourse((prev) => ({
-  //     ...prev,
-  //     [field]: value,
-  //   }));
-  //   // Clear error on change
-  //   setErrors((prev) => ({
-  //     ...prev,
-  //     [field]: "",
-  //   }));
-  // };
 
   // Handle input change
   const updateInstallment = (
@@ -158,7 +168,7 @@ export default function CourseForm() {
   const addInstallment = () => {
     setInstallments((prev) => [
       ...prev,
-      { installment: String(prev.length + 1), addAmount: "" },
+      { installment: String(prev.length + 1 + 1), addAmount: "" },
     ]);
   };
 
@@ -194,7 +204,6 @@ export default function CourseForm() {
       name: "",
       paymentType: "",
       totalAmount: "",
-      installmentCount: "",
     });
   };
 
@@ -249,7 +258,6 @@ export default function CourseForm() {
           name: "",
           paymentType: "",
           totalAmount: "",
-          installmentCount: "",
         });
 
         setAlert({
@@ -325,20 +333,6 @@ export default function CourseForm() {
             )}
           </div>
 
-          {/* <div>
-            <Label>Description *</Label>
-            <Input
-              type="text"
-              tabIndex={3}
-              placeholder="Course..."
-              value={newCourse.description}
-              onChange={(e) => handleChange("description", e.target.value)}
-            />
-            {errors.description && (
-              <p className="text-sm text-red-500">{errors.description}</p>
-            )}
-          </div> */}
-
           <div>
             <Label>Course Amount *</Label>
             <Input
@@ -354,6 +348,25 @@ export default function CourseForm() {
           </div>
 
           <div>
+            <Label> Payment Type *</Label>
+
+            <div className="flex gap-4">
+              <Checkbox
+                className="h-5 w-5"
+                checked={oneTime}
+                onChange={(value) => handleTypesCheck("ONE_TIME")}
+              />
+              <Label> ONE_TIME</Label>
+
+              <Checkbox
+                className="h-5 w-5"
+                checked={installment}
+                onChange={(value) => handleTypesCheck("INSTALLMENT")}
+              />
+              <Label> INSTALLMENTS</Label>
+            </div>
+          </div>
+          {/* <div>
             <Label>Select Payment Type *</Label>
             <div className="relative">
               <Select
@@ -370,61 +383,35 @@ export default function CourseForm() {
             {errors.paymentType && (
               <p className="text-sm text-red-500">{errors.paymentType}</p>
             )}
-          </div>
+          </div> */}
 
-          {newCourse.paymentType !== "ONE_TIME" && (
-            <div>
-              <Label>Installment Count *</Label>
-              <Input
-                type="text"
-                placeholder="3"
-                tabIndex={6}
-                disabled={newCourse.paymentType !== "INSTALLMENT"}
-                value={newCourse.installmentCount}
-                onChange={(e) =>
-                  handleChange("installmentCount", e.target.value)
-                }
-              />
-              {errors.installmentCount && (
-                <p className="text-sm text-red-500">
-                  {errors.installmentCount}
-                </p>
-              )}
+          {oneTime === true && (
+            <div className="mt-4">
+              <Label>One Time Payment</Label>
+
+              <div className="mb-3 flex items-center gap-3">
+                <Input
+                  type="text"
+                  className="w-32"
+                  value="ONE_TIME"
+                  placeholder="Installment No."
+                  disabled
+                />
+
+                <Input
+                  type="text"
+                  className="w-48"
+                  value={newCourse.totalAmount}
+                  placeholder="Amount"
+                  readOnly
+                />
+              </div>
             </div>
           )}
 
-          {newCourse.paymentType === "ONE_TIME" && (
+          {installment === true && (
             <div className="mt-4">
-              <Label>One Time</Label>
-
-              {installments.map((item, index) => (
-                <div key={index} className="mb-3 flex items-center gap-3">
-                  <Input
-                    type="text"
-                    className="w-32"
-                    value={item.installment}
-                    placeholder="Installment No."
-                    disabled
-                  />
-
-                  <Input
-                    type="text"
-                    className="w-48"
-                    value={newCourse.totalAmount}
-                    placeholder="Amount"
-                    readOnly
-                    onChange={(e) =>
-                      updateInstallment(index, "addAmount", e.target.value)
-                    }
-                  />
-                </div>
-              ))}
-            </div>
-          )}
-
-          {newCourse.paymentType === "INSTALLMENT" && (
-            <div className="mt-4">
-              <Label>Installments</Label>
+              <Label>Installments Payments</Label>
 
               {installments.map((item, index) => (
                 <div key={index} className="mb-3 flex items-center gap-3">

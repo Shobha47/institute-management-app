@@ -24,6 +24,7 @@ export async function addStudentController(req: Request, res: Response) {
     dob,
     gender,
     parentsContact,
+    installmentTypeId,
   } = req.body;
 
   console.log("Student data in addAdmission Controller", req.body);
@@ -48,7 +49,8 @@ export async function addStudentController(req: Request, res: Response) {
     !fatherName ||
     !dob ||
     !gender ||
-    !batchId
+    !batchId ||
+    !installmentTypeId
   ) {
     return res
       .status(400)
@@ -196,15 +198,31 @@ export async function addStudentController(req: Request, res: Response) {
         where: {
           id: Number(courseId),
         },
+        include: {
+          installments: {
+            where: {
+              id: Number(installmentTypeId),
+            },
+          },
+        },
       }
     );
 
-    console.log("GET CPURSE FEE STURCURE FOR STUDENT:", courseFeeStructure);
+    console.log(
+      "GET CPURSE FEE STURCURE FOR STUDENT INPORTANT:",
+      courseFeeStructure
+    );
 
     if (!courseFeeStructure) {
       return res
         .status(402)
         .json({ message: "Course Fee Structure not Found!" });
+    }
+
+    let installmentCount = null;
+
+    if (paymentType === "INSTALLMENT") {
+      installmentCount = courseFeeStructure.installments[0]?.number || null;
     }
 
     // 🔗 5. Attach student to course
@@ -228,6 +246,8 @@ export async function addStudentController(req: Request, res: Response) {
         courseId: Number(courseId),
         totalAmount: parseFloat(feeAmount), // from req.body
         paymentType, // from req.body ('ONE_TIME' or 'INSTALLMENT')
+        installmentTypeId: Number(installmentTypeId || null),
+        installmentCount: installmentCount || null,
         clientAdminId,
       },
     });

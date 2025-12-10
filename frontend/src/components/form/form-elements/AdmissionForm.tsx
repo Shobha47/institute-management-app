@@ -48,6 +48,7 @@ interface NewEnquiryData {
   fatherName: string;
   motherName: string;
   religion: string;
+  installmentTypeId: string;
 }
 
 interface NewEnquiryDataAll {
@@ -71,6 +72,7 @@ interface NewEnquiryDataAll {
   fatherName: string;
   motherName: string;
   religion: string;
+  installmentTypeId: string;
   selectedProfilePicture: any[];
 }
 
@@ -109,6 +111,7 @@ export default function AdmissionForm({
     religion: "",
     batchId: "",
     facultyId: "",
+    installmentTypeId: "",
   });
 
   console.log("Filled Data at Start of initialioze:", filledEnquiryData);
@@ -133,6 +136,8 @@ export default function AdmissionForm({
   const inputRefs = useRef<{ [key: string]: HTMLDivElement | null }>({});
 
   const [errors, setErrors] = useState<Partial<NewEnquiryDataAll>>({});
+  const [paymentTypeOption, setpaymentTypeOption] = useState<any>([]);
+  const [installmentTypeOption, setInstallmentTypeOption] = useState<any>([]);
   const { mutate: createAdmission } = useCreateAdmission();
   const countries = [
     { code: "IN", label: "+91" },
@@ -185,6 +190,29 @@ export default function AdmissionForm({
     console.log("🎯 enquiryData changed:", enquiryData);
   }, [enquiryData]);
 
+  // useEffect(() => {
+  //   if (!newEnquiry.courseId) return;
+  //   if (!courses || courses.length === 0) return;
+
+  //   const selectedCourse = courses.find(
+  //     (c) => c.id.toString() === newEnquiry.courseId,
+  //   );
+
+  //   if (selectedCourse?.courseFeeStructure) {
+  //     setpaymentTypeOption(selectedCourse.courseFeeStructure.paymentType);
+  //     const getInstallemnts =
+  //       selectedCourse.courseFeeStructure.installments || [];
+
+  //     setInstallmentTypeOption(getInstallemnts);
+
+  //     setFilledEnquiryData((prev) => ({
+  //       ...prev,
+  //       feeAmount: installmentTypeOption.amount?.toString() || "",
+  //       //paymentType: selectedCourse.courseFeeStructure.paymentType || "",
+  //     }));
+  //   }
+  // }, [courses, newEnquiry.courseId, filledEnquiryData.installmentType]);
+
   useEffect(() => {
     if (!newEnquiry.courseId) return;
     if (!courses || courses.length === 0) return;
@@ -193,15 +221,44 @@ export default function AdmissionForm({
       (c) => c.id.toString() === newEnquiry.courseId,
     );
 
-    if (selectedCourse?.courseFeeStructure) {
+    if (!selectedCourse?.courseFeeStructure) return;
+
+    // PAYMENT TYPE OPTIONS
+    setpaymentTypeOption(selectedCourse.courseFeeStructure.paymentType);
+
+    // INSTALLMENT OPTIONS
+    const inst = selectedCourse.courseFeeStructure.installments || [];
+    setInstallmentTypeOption(inst);
+
+    // UPDATE FEE AMOUNT FOR INSTALLMENT
+    if (filledEnquiryData.paymentType === "INSTALLMENT") {
+      const selectedInstallment = inst.find(
+        (i: any) =>
+          i.id.toString() === filledEnquiryData.installmentTypeId?.toString(),
+      );
+
+      setFilledEnquiryData((prev) => ({
+        ...prev,
+        feeAmount: selectedInstallment
+          ? selectedInstallment.amount.toString()
+          : "",
+      }));
+    }
+
+    // UPDATE FEE AMOUNT FOR ONE_TIME
+    if (filledEnquiryData.paymentType === "ONE_TIME") {
       setFilledEnquiryData((prev) => ({
         ...prev,
         feeAmount:
           selectedCourse.courseFeeStructure.totalAmount?.toString() || "",
-        paymentType: selectedCourse.courseFeeStructure.paymentType || "",
       }));
     }
-  }, [courses, newEnquiry.courseId]);
+  }, [
+    courses,
+    newEnquiry.courseId,
+    filledEnquiryData.paymentType,
+    filledEnquiryData.installmentTypeId,
+  ]);
 
   const handlePhoneNumberChange = (
     phoneNumber: string,
@@ -216,27 +273,6 @@ export default function AdmissionForm({
     setFilledEnquiryData((prev) => ({
       ...prev,
       parentsContact: formattedNumber,
-    }));
-
-    setErrors((prev) => ({
-      ...prev,
-      parentsContact: "",
-    }));
-  };
-
-  const handlePhoneNumberChangeStudent = (
-    phoneNumber: string,
-    countryCode = "+91",
-  ) => {
-    // If phoneNumber doesn't start with +, prepend selected country code
-    let formattedNumber = phoneNumber;
-    if (!phoneNumber.startsWith("+")) {
-      formattedNumber = countryCode + phoneNumber.replace(/^0+/, ""); // remove leading zeros
-    }
-
-    setNewEnquiry((prev) => ({
-      ...prev,
-      contact: formattedNumber,
     }));
 
     setErrors((prev) => ({
@@ -272,10 +308,10 @@ export default function AdmissionForm({
     { value: "other", label: "Other" },
   ];
 
-  const paymentTypeOption = [
-    { value: "ONE_TIME", label: "One Time" },
-    { value: "INSTALLMENT", label: "Installment" },
-  ];
+  // const paymentTypeOption = [
+  //   { value: "ONE_TIME", label: "One Time" },
+  //   { value: "INSTALLMENT", label: "Installment" },
+  // ];
 
   const genders = [
     { value: "female", label: "Female" },
@@ -344,6 +380,8 @@ export default function AdmissionForm({
         "Select a payment type (One-time or Installment).";
 
     if (!filledEnquiryData.batchId) newErrors.batchId = "Batch is required.";
+    if (!filledEnquiryData.installmentTypeId)
+      newErrors.installmentType = "Installment Type is required.";
 
     if (!filledEnquiryData.admissionDate)
       newErrors.admissionDate = "Admission date is required.";
@@ -483,11 +521,13 @@ export default function AdmissionForm({
 
       // ✅ Always set Fee + Payment Type if courseFeeStructure exists
       if (selectedCourse?.courseFeeStructure) {
+        setpaymentTypeOption(selectedCourse.courseFeeStructure.paymentType);
         setFilledEnquiryData((prev) => ({
           ...prev,
-          feeAmount:
-            selectedCourse.courseFeeStructure.totalAmount?.toString() || "3500",
-          paymentType: selectedCourse.courseFeeStructure.paymentType || "",
+
+          feeAmount: installmentTypeOption.amount?.toString() || "",
+
+          //paymentType: selectedCourse.courseFeeStructure.paymentType || "",
         }));
       }
       //const selectedCourse = courses.find((c) => c.id.toString() === value);
@@ -593,6 +633,7 @@ export default function AdmissionForm({
       motherName: filledEnquiryData.motherName,
       dob: filledEnquiryData.dob,
       religion: filledEnquiryData.religion,
+      installmentTypeId: filledEnquiryData.installmentTypeId,
 
       profilePicture: selectedProfilePicture, // you'll need to track this in state
     };
@@ -620,6 +661,7 @@ export default function AdmissionForm({
 
   console.log("get All Admission form data:", newEnquiry);
   console.log("get All Admission form editable data:", filledEnquiryData);
+  console.log("get All PAYMENT TYPE OPTIONS::", paymentTypeOption);
 
   return (
     <ModalCard title="Admission Form" oncloseModal={onCloseModal}>
@@ -810,6 +852,78 @@ export default function AdmissionForm({
         </div>
         <div
           ref={(el) => {
+            inputRefs.current["courseId"] = el;
+          }}
+        >
+          <Label>Select Payment Type</Label>
+          <div className="relative" data-master="course">
+            <Select
+              tabIndex={10}
+              options={paymentTypeOption.map((course: any) => ({
+                label: course,
+                value: course,
+              }))}
+              placeholder="Select a course"
+              onChange={(value) => handleChange("paymentType", value)}
+              value={filledEnquiryData.paymentType} // just the courseId string
+              className="dark:bg-dark-900"
+            />
+            <span className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-gray-500 dark:text-gray-400">
+              <ChevronDownIcon />
+            </span>
+          </div>
+          {errors.paymentType && (
+            <p className="text-sm text-red-500">{errors.paymentType}</p>
+          )}
+        </div>
+        {filledEnquiryData.paymentType === "INSTALLMENT" &&
+          installmentTypeOption.length > 0 && (
+            <div
+              ref={(el) => {
+                inputRefs.current["courseId"] = el;
+              }}
+            >
+              <Label>Select Installment Type</Label>
+              <div className="relative" data-master="course">
+                <Select
+                  tabIndex={10}
+                  options={installmentTypeOption.map(
+                    (ins: { id: number; number: any; amount: any }) => ({
+                      label: `${ins.number} Installments - ₹${ins.amount}`,
+                      value: ins.id, // <-- important
+                    }),
+                  )}
+                  placeholder="Select a course"
+                  onChange={(value) => handleChange("installmentTypeId", value)}
+                  value={filledEnquiryData.installmentTypeId} // just the courseId string
+                  className="dark:bg-dark-900"
+                />
+                <span className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-gray-500 dark:text-gray-400">
+                  <ChevronDownIcon />
+                </span>
+              </div>
+              {errors.installmentTypeId && (
+                <p className="text-sm text-red-500">
+                  {errors.installmentTypeId}
+                </p>
+              )}
+            </div>
+          )}
+        <div>
+          <Label>Fee Amount</Label>
+          <Input
+            type="text"
+            disabled
+            placeholder="Ex. Mumbai, Maharashtra"
+            value={filledEnquiryData.feeAmount}
+            onChange={(e) => handleChange("feeAmount", e.target.value)}
+          />
+          {errors.feeAmount && (
+            <p className="text-sm text-red-500">{errors.feeAmount}</p>
+          )}
+        </div>
+        <div
+          ref={(el) => {
             inputRefs.current["batchId"] = el;
           }}
         >
@@ -896,20 +1010,7 @@ export default function AdmissionForm({
             <p className="text-sm text-red-500">{errors.permenantAddress}</p>
           )}
         </div>
-        <div>
-          <Label>Fee Amount</Label>
-          <Input
-            type="text"
-            disabled
-            placeholder="Ex. Mumbai, Maharashtra"
-            value={filledEnquiryData.feeAmount}
-            onChange={(e) => handleChange("feeAmount", e.target.value)}
-          />
-          {errors.feeAmount && (
-            <p className="text-sm text-red-500">{errors.feeAmount}</p>
-          )}
-        </div>
-        <div>
+        {/* <div>
           <Label>Payment Type</Label>
           <Input
             type="text"
@@ -921,7 +1022,7 @@ export default function AdmissionForm({
           {errors.paymentType && (
             <p className="text-sm text-red-500">{errors.paymentType}</p>
           )}
-        </div>
+        </div> */}
         {/* <div>
           <Label>Select Payment Type</Label>
           <div className="relative">

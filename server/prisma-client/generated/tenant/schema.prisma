@@ -206,13 +206,12 @@ model Course {
 }
 
 model CourseFeeStructure {
-  id               Int                 @id @default(autoincrement())
-  course           Course              @relation(fields: [courseId], references: [id])
-  courseId         Int                 @unique // one fee structure per course
-  totalAmount      Float
-  paymentType      PaymentType // ONE_TIME or INSTALLMENT
-  installmentCount Int? // optional: if INSTALLMENT type
-  installments     InstallmentDetail[]
+  id           Int                 @id @default(autoincrement())
+  course       Course              @relation(fields: [courseId], references: [id])
+  courseId     Int                 @unique // one fee structure per course
+  totalAmount  Float
+  paymentType  String[] // <-- now supports multiple values // ONE_TIME or INSTALLMENT
+  installments InstallmentDetail[]
 
   clientAdminId String
   clientAdmin   ClientAdmin @relation(fields: [clientAdminId], references: [id])
@@ -327,10 +326,11 @@ model PaymentStructureType {
 }
 
 model InstallmentDetail {
-  id                   Int   @id @default(autoincrement())
+  id                   Int            @id @default(autoincrement())
   CourseFeeStructureId Int
   number               Int // installment number: 1, 2, 3, ...
   amount               Float // amount for this installment
+  feeStructures        FeeStructure[]
 
   CourseFeeStructure CourseFeeStructure @relation(fields: [CourseFeeStructureId], references: [id])
 }
@@ -375,13 +375,16 @@ model StudentCourse {
 }
 
 model FeeStructure {
-  id          Int         @id @default(autoincrement())
-  student     Student     @relation(fields: [studentId], references: [id])
-  studentId   Int
-  course      Course      @relation(fields: [courseId], references: [id])
-  courseId    Int
-  totalAmount Float
-  paymentType PaymentType
+  id                Int                @id @default(autoincrement())
+  student           Student            @relation(fields: [studentId], references: [id])
+  studentId         Int
+  course            Course             @relation(fields: [courseId], references: [id])
+  courseId          Int
+  totalAmount       Float
+  paymentType       PaymentType
+  installmentCount  Int?
+  installmentTypeId Int?
+  installment       InstallmentDetail? @relation(fields: [installmentTypeId], references: [id])
 
   studentFees StudentFee[] @relation("StudentFeeToFeeStructure")
 

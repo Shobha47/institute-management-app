@@ -316,7 +316,7 @@ export async function addCourseController(req: Request, res: Response) {
 
   console.log("GET COURSE DATA in REQ>BODY:", req.body);
 
-  if (!name || !durationWeeks || !totalAmount || !paymentType) {
+  if (!name || !durationWeeks || !totalAmount) {
     return res.status(400).json({
       error: "name, durationWeeks, totalAmount & paymentType are required",
     });
@@ -348,40 +348,20 @@ export async function addCourseController(req: Request, res: Response) {
       },
     });
 
+    console.log("COURSE IS CREATED:", course);
+
     // ✅ Step 2: Create Fee Structure
     const feeStructure = await tenantPrisma.courseFeeStructure.create({
       data: {
         courseId: course.id,
         clientAdminId: user.clientAdminId,
         totalAmount: parseFloat(totalAmount),
-        paymentType,
-        installmentCount:
-          paymentType === "INSTALLMENT"
-            ? parseInt(installmentCount) || null
-            : null,
+        paymentType: paymentType || null,
       },
     });
 
-    let createdinstallments: any[] = [];
-
-    // if (Array.isArray(installments) && installments.length > 0) {
-    //   createdinstallments = await Promise.all(
-    //     installments.map(async (install) => {
-    //       // 2a. Create the timeslot
-    //       const newSlot = await tenantPrisma.installmentDetail.create({
-    //         data: {
-    //           number: Number(install.installment),
-    //           amount: Number(install.addAmount),
-    //           CourseFeeStructureId: feeStructure.id,
-    //         },
-    //       });
-
-    //       return newSlot;
-    //     })
-    //   );
-    // }
     await tenantPrisma.$transaction(async (tx) => {
-      if (paymentType === "INSTALLMENT") {
+      if (paymentType.includes("INSTALLMENT")) {
         await tx.installmentDetail.createMany({
           data: installments.map(
             (i: { installment: Number; addAmount: Number }) => ({
@@ -485,10 +465,6 @@ export async function updateCourseController(req: Request, res: Response) {
         clientAdminId: user.clientAdminId,
         totalAmount: parseFloat(totalAmount),
         paymentType,
-        installmentCount:
-          paymentType === "INSTALLMENT"
-            ? parseInt(installmentCount) || null
-            : null,
       },
     });
 

@@ -4199,6 +4199,37 @@ export namespace Prisma {
 
 
   /**
+   * Count Type InstallmentDetailCountOutputType
+   */
+
+  export type InstallmentDetailCountOutputType = {
+    feeStructures: number
+  }
+
+  export type InstallmentDetailCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    feeStructures?: boolean | InstallmentDetailCountOutputTypeCountFeeStructuresArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * InstallmentDetailCountOutputType without action
+   */
+  export type InstallmentDetailCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InstallmentDetailCountOutputType
+     */
+    select?: InstallmentDetailCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * InstallmentDetailCountOutputType without action
+   */
+  export type InstallmentDetailCountOutputTypeCountFeeStructuresArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: FeeStructureWhereInput
+  }
+
+
+  /**
    * Count Type StudentCourseCountOutputType
    */
 
@@ -15048,22 +15079,18 @@ export namespace Prisma {
     id: number | null
     courseId: number | null
     totalAmount: number | null
-    installmentCount: number | null
   }
 
   export type CourseFeeStructureSumAggregateOutputType = {
     id: number | null
     courseId: number | null
     totalAmount: number | null
-    installmentCount: number | null
   }
 
   export type CourseFeeStructureMinAggregateOutputType = {
     id: number | null
     courseId: number | null
     totalAmount: number | null
-    paymentType: $Enums.PaymentType | null
-    installmentCount: number | null
     clientAdminId: string | null
   }
 
@@ -15071,8 +15098,6 @@ export namespace Prisma {
     id: number | null
     courseId: number | null
     totalAmount: number | null
-    paymentType: $Enums.PaymentType | null
-    installmentCount: number | null
     clientAdminId: string | null
   }
 
@@ -15081,7 +15106,6 @@ export namespace Prisma {
     courseId: number
     totalAmount: number
     paymentType: number
-    installmentCount: number
     clientAdminId: number
     _all: number
   }
@@ -15091,22 +15115,18 @@ export namespace Prisma {
     id?: true
     courseId?: true
     totalAmount?: true
-    installmentCount?: true
   }
 
   export type CourseFeeStructureSumAggregateInputType = {
     id?: true
     courseId?: true
     totalAmount?: true
-    installmentCount?: true
   }
 
   export type CourseFeeStructureMinAggregateInputType = {
     id?: true
     courseId?: true
     totalAmount?: true
-    paymentType?: true
-    installmentCount?: true
     clientAdminId?: true
   }
 
@@ -15114,8 +15134,6 @@ export namespace Prisma {
     id?: true
     courseId?: true
     totalAmount?: true
-    paymentType?: true
-    installmentCount?: true
     clientAdminId?: true
   }
 
@@ -15124,7 +15142,6 @@ export namespace Prisma {
     courseId?: true
     totalAmount?: true
     paymentType?: true
-    installmentCount?: true
     clientAdminId?: true
     _all?: true
   }
@@ -15219,8 +15236,7 @@ export namespace Prisma {
     id: number
     courseId: number
     totalAmount: number
-    paymentType: $Enums.PaymentType
-    installmentCount: number | null
+    paymentType: string[]
     clientAdminId: string
     _count: CourseFeeStructureCountAggregateOutputType | null
     _avg: CourseFeeStructureAvgAggregateOutputType | null
@@ -15248,7 +15264,6 @@ export namespace Prisma {
     courseId?: boolean
     totalAmount?: boolean
     paymentType?: boolean
-    installmentCount?: boolean
     clientAdminId?: boolean
     course?: boolean | CourseDefaultArgs<ExtArgs>
     installments?: boolean | CourseFeeStructure$installmentsArgs<ExtArgs>
@@ -15261,7 +15276,6 @@ export namespace Prisma {
     courseId?: boolean
     totalAmount?: boolean
     paymentType?: boolean
-    installmentCount?: boolean
     clientAdminId?: boolean
     course?: boolean | CourseDefaultArgs<ExtArgs>
     clientAdmin?: boolean | ClientAdminDefaultArgs<ExtArgs>
@@ -15272,7 +15286,6 @@ export namespace Prisma {
     courseId?: boolean
     totalAmount?: boolean
     paymentType?: boolean
-    installmentCount?: boolean
     clientAdminId?: boolean
     course?: boolean | CourseDefaultArgs<ExtArgs>
     clientAdmin?: boolean | ClientAdminDefaultArgs<ExtArgs>
@@ -15283,11 +15296,10 @@ export namespace Prisma {
     courseId?: boolean
     totalAmount?: boolean
     paymentType?: boolean
-    installmentCount?: boolean
     clientAdminId?: boolean
   }
 
-  export type CourseFeeStructureOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "courseId" | "totalAmount" | "paymentType" | "installmentCount" | "clientAdminId", ExtArgs["result"]["courseFeeStructure"]>
+  export type CourseFeeStructureOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "courseId" | "totalAmount" | "paymentType" | "clientAdminId", ExtArgs["result"]["courseFeeStructure"]>
   export type CourseFeeStructureInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     course?: boolean | CourseDefaultArgs<ExtArgs>
     installments?: boolean | CourseFeeStructure$installmentsArgs<ExtArgs>
@@ -15314,8 +15326,7 @@ export namespace Prisma {
       id: number
       courseId: number
       totalAmount: number
-      paymentType: $Enums.PaymentType
-      installmentCount: number | null
+      paymentType: string[]
       clientAdminId: string
     }, ExtArgs["result"]["courseFeeStructure"]>
     composites: {}
@@ -15746,8 +15757,7 @@ export namespace Prisma {
     readonly id: FieldRef<"CourseFeeStructure", 'Int'>
     readonly courseId: FieldRef<"CourseFeeStructure", 'Int'>
     readonly totalAmount: FieldRef<"CourseFeeStructure", 'Float'>
-    readonly paymentType: FieldRef<"CourseFeeStructure", 'PaymentType'>
-    readonly installmentCount: FieldRef<"CourseFeeStructure", 'Int'>
+    readonly paymentType: FieldRef<"CourseFeeStructure", 'String[]'>
     readonly clientAdminId: FieldRef<"CourseFeeStructure", 'String'>
   }
     
@@ -23383,7 +23393,9 @@ export namespace Prisma {
     CourseFeeStructureId?: boolean
     number?: boolean
     amount?: boolean
+    feeStructures?: boolean | InstallmentDetail$feeStructuresArgs<ExtArgs>
     CourseFeeStructure?: boolean | CourseFeeStructureDefaultArgs<ExtArgs>
+    _count?: boolean | InstallmentDetailCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["installmentDetail"]>
 
   export type InstallmentDetailSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -23411,7 +23423,9 @@ export namespace Prisma {
 
   export type InstallmentDetailOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "CourseFeeStructureId" | "number" | "amount", ExtArgs["result"]["installmentDetail"]>
   export type InstallmentDetailInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    feeStructures?: boolean | InstallmentDetail$feeStructuresArgs<ExtArgs>
     CourseFeeStructure?: boolean | CourseFeeStructureDefaultArgs<ExtArgs>
+    _count?: boolean | InstallmentDetailCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type InstallmentDetailIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     CourseFeeStructure?: boolean | CourseFeeStructureDefaultArgs<ExtArgs>
@@ -23423,6 +23437,7 @@ export namespace Prisma {
   export type $InstallmentDetailPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "InstallmentDetail"
     objects: {
+      feeStructures: Prisma.$FeeStructurePayload<ExtArgs>[]
       CourseFeeStructure: Prisma.$CourseFeeStructurePayload<ExtArgs>
     }
     scalars: $Extensions.GetPayloadResult<{
@@ -23824,6 +23839,7 @@ export namespace Prisma {
    */
   export interface Prisma__InstallmentDetailClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    feeStructures<T extends InstallmentDetail$feeStructuresArgs<ExtArgs> = {}>(args?: Subset<T, InstallmentDetail$feeStructuresArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FeeStructurePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     CourseFeeStructure<T extends CourseFeeStructureDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CourseFeeStructureDefaultArgs<ExtArgs>>): Prisma__CourseFeeStructureClient<$Result.GetResult<Prisma.$CourseFeeStructurePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -24251,6 +24267,30 @@ export namespace Prisma {
      * Limit how many InstallmentDetails to delete.
      */
     limit?: number
+  }
+
+  /**
+   * InstallmentDetail.feeStructures
+   */
+  export type InstallmentDetail$feeStructuresArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FeeStructure
+     */
+    select?: FeeStructureSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FeeStructure
+     */
+    omit?: FeeStructureOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FeeStructureInclude<ExtArgs> | null
+    where?: FeeStructureWhereInput
+    orderBy?: FeeStructureOrderByWithRelationInput | FeeStructureOrderByWithRelationInput[]
+    cursor?: FeeStructureWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: FeeStructureScalarFieldEnum | FeeStructureScalarFieldEnum[]
   }
 
   /**
@@ -26687,6 +26727,8 @@ export namespace Prisma {
     studentId: number | null
     courseId: number | null
     totalAmount: number | null
+    installmentCount: number | null
+    installmentTypeId: number | null
   }
 
   export type FeeStructureSumAggregateOutputType = {
@@ -26694,6 +26736,8 @@ export namespace Prisma {
     studentId: number | null
     courseId: number | null
     totalAmount: number | null
+    installmentCount: number | null
+    installmentTypeId: number | null
   }
 
   export type FeeStructureMinAggregateOutputType = {
@@ -26702,6 +26746,8 @@ export namespace Prisma {
     courseId: number | null
     totalAmount: number | null
     paymentType: $Enums.PaymentType | null
+    installmentCount: number | null
+    installmentTypeId: number | null
     clientAdminId: string | null
   }
 
@@ -26711,6 +26757,8 @@ export namespace Prisma {
     courseId: number | null
     totalAmount: number | null
     paymentType: $Enums.PaymentType | null
+    installmentCount: number | null
+    installmentTypeId: number | null
     clientAdminId: string | null
   }
 
@@ -26720,6 +26768,8 @@ export namespace Prisma {
     courseId: number
     totalAmount: number
     paymentType: number
+    installmentCount: number
+    installmentTypeId: number
     clientAdminId: number
     _all: number
   }
@@ -26730,6 +26780,8 @@ export namespace Prisma {
     studentId?: true
     courseId?: true
     totalAmount?: true
+    installmentCount?: true
+    installmentTypeId?: true
   }
 
   export type FeeStructureSumAggregateInputType = {
@@ -26737,6 +26789,8 @@ export namespace Prisma {
     studentId?: true
     courseId?: true
     totalAmount?: true
+    installmentCount?: true
+    installmentTypeId?: true
   }
 
   export type FeeStructureMinAggregateInputType = {
@@ -26745,6 +26799,8 @@ export namespace Prisma {
     courseId?: true
     totalAmount?: true
     paymentType?: true
+    installmentCount?: true
+    installmentTypeId?: true
     clientAdminId?: true
   }
 
@@ -26754,6 +26810,8 @@ export namespace Prisma {
     courseId?: true
     totalAmount?: true
     paymentType?: true
+    installmentCount?: true
+    installmentTypeId?: true
     clientAdminId?: true
   }
 
@@ -26763,6 +26821,8 @@ export namespace Prisma {
     courseId?: true
     totalAmount?: true
     paymentType?: true
+    installmentCount?: true
+    installmentTypeId?: true
     clientAdminId?: true
     _all?: true
   }
@@ -26859,6 +26919,8 @@ export namespace Prisma {
     courseId: number
     totalAmount: number
     paymentType: $Enums.PaymentType
+    installmentCount: number | null
+    installmentTypeId: number | null
     clientAdminId: string
     _count: FeeStructureCountAggregateOutputType | null
     _avg: FeeStructureAvgAggregateOutputType | null
@@ -26887,9 +26949,12 @@ export namespace Prisma {
     courseId?: boolean
     totalAmount?: boolean
     paymentType?: boolean
+    installmentCount?: boolean
+    installmentTypeId?: boolean
     clientAdminId?: boolean
     student?: boolean | StudentDefaultArgs<ExtArgs>
     course?: boolean | CourseDefaultArgs<ExtArgs>
+    installment?: boolean | FeeStructure$installmentArgs<ExtArgs>
     studentFees?: boolean | FeeStructure$studentFeesArgs<ExtArgs>
     clientAdmin?: boolean | ClientAdminDefaultArgs<ExtArgs>
     _count?: boolean | FeeStructureCountOutputTypeDefaultArgs<ExtArgs>
@@ -26901,9 +26966,12 @@ export namespace Prisma {
     courseId?: boolean
     totalAmount?: boolean
     paymentType?: boolean
+    installmentCount?: boolean
+    installmentTypeId?: boolean
     clientAdminId?: boolean
     student?: boolean | StudentDefaultArgs<ExtArgs>
     course?: boolean | CourseDefaultArgs<ExtArgs>
+    installment?: boolean | FeeStructure$installmentArgs<ExtArgs>
     clientAdmin?: boolean | ClientAdminDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["feeStructure"]>
 
@@ -26913,9 +26981,12 @@ export namespace Prisma {
     courseId?: boolean
     totalAmount?: boolean
     paymentType?: boolean
+    installmentCount?: boolean
+    installmentTypeId?: boolean
     clientAdminId?: boolean
     student?: boolean | StudentDefaultArgs<ExtArgs>
     course?: boolean | CourseDefaultArgs<ExtArgs>
+    installment?: boolean | FeeStructure$installmentArgs<ExtArgs>
     clientAdmin?: boolean | ClientAdminDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["feeStructure"]>
 
@@ -26925,13 +26996,16 @@ export namespace Prisma {
     courseId?: boolean
     totalAmount?: boolean
     paymentType?: boolean
+    installmentCount?: boolean
+    installmentTypeId?: boolean
     clientAdminId?: boolean
   }
 
-  export type FeeStructureOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "studentId" | "courseId" | "totalAmount" | "paymentType" | "clientAdminId", ExtArgs["result"]["feeStructure"]>
+  export type FeeStructureOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "studentId" | "courseId" | "totalAmount" | "paymentType" | "installmentCount" | "installmentTypeId" | "clientAdminId", ExtArgs["result"]["feeStructure"]>
   export type FeeStructureInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     student?: boolean | StudentDefaultArgs<ExtArgs>
     course?: boolean | CourseDefaultArgs<ExtArgs>
+    installment?: boolean | FeeStructure$installmentArgs<ExtArgs>
     studentFees?: boolean | FeeStructure$studentFeesArgs<ExtArgs>
     clientAdmin?: boolean | ClientAdminDefaultArgs<ExtArgs>
     _count?: boolean | FeeStructureCountOutputTypeDefaultArgs<ExtArgs>
@@ -26939,11 +27013,13 @@ export namespace Prisma {
   export type FeeStructureIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     student?: boolean | StudentDefaultArgs<ExtArgs>
     course?: boolean | CourseDefaultArgs<ExtArgs>
+    installment?: boolean | FeeStructure$installmentArgs<ExtArgs>
     clientAdmin?: boolean | ClientAdminDefaultArgs<ExtArgs>
   }
   export type FeeStructureIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     student?: boolean | StudentDefaultArgs<ExtArgs>
     course?: boolean | CourseDefaultArgs<ExtArgs>
+    installment?: boolean | FeeStructure$installmentArgs<ExtArgs>
     clientAdmin?: boolean | ClientAdminDefaultArgs<ExtArgs>
   }
 
@@ -26952,6 +27028,7 @@ export namespace Prisma {
     objects: {
       student: Prisma.$StudentPayload<ExtArgs>
       course: Prisma.$CoursePayload<ExtArgs>
+      installment: Prisma.$InstallmentDetailPayload<ExtArgs> | null
       studentFees: Prisma.$StudentFeePayload<ExtArgs>[]
       clientAdmin: Prisma.$ClientAdminPayload<ExtArgs>
     }
@@ -26961,6 +27038,8 @@ export namespace Prisma {
       courseId: number
       totalAmount: number
       paymentType: $Enums.PaymentType
+      installmentCount: number | null
+      installmentTypeId: number | null
       clientAdminId: string
     }, ExtArgs["result"]["feeStructure"]>
     composites: {}
@@ -27358,6 +27437,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     student<T extends StudentDefaultArgs<ExtArgs> = {}>(args?: Subset<T, StudentDefaultArgs<ExtArgs>>): Prisma__StudentClient<$Result.GetResult<Prisma.$StudentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     course<T extends CourseDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CourseDefaultArgs<ExtArgs>>): Prisma__CourseClient<$Result.GetResult<Prisma.$CoursePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    installment<T extends FeeStructure$installmentArgs<ExtArgs> = {}>(args?: Subset<T, FeeStructure$installmentArgs<ExtArgs>>): Prisma__InstallmentDetailClient<$Result.GetResult<Prisma.$InstallmentDetailPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     studentFees<T extends FeeStructure$studentFeesArgs<ExtArgs> = {}>(args?: Subset<T, FeeStructure$studentFeesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StudentFeePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     clientAdmin<T extends ClientAdminDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ClientAdminDefaultArgs<ExtArgs>>): Prisma__ClientAdminClient<$Result.GetResult<Prisma.$ClientAdminPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     /**
@@ -27394,6 +27474,8 @@ export namespace Prisma {
     readonly courseId: FieldRef<"FeeStructure", 'Int'>
     readonly totalAmount: FieldRef<"FeeStructure", 'Float'>
     readonly paymentType: FieldRef<"FeeStructure", 'PaymentType'>
+    readonly installmentCount: FieldRef<"FeeStructure", 'Int'>
+    readonly installmentTypeId: FieldRef<"FeeStructure", 'Int'>
     readonly clientAdminId: FieldRef<"FeeStructure", 'String'>
   }
     
@@ -27788,6 +27870,25 @@ export namespace Prisma {
      * Limit how many FeeStructures to delete.
      */
     limit?: number
+  }
+
+  /**
+   * FeeStructure.installment
+   */
+  export type FeeStructure$installmentArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InstallmentDetail
+     */
+    select?: InstallmentDetailSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InstallmentDetail
+     */
+    omit?: InstallmentDetailOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InstallmentDetailInclude<ExtArgs> | null
+    where?: InstallmentDetailWhereInput
   }
 
   /**
@@ -39802,7 +39903,6 @@ export namespace Prisma {
     courseId: 'courseId',
     totalAmount: 'totalAmount',
     paymentType: 'paymentType',
-    installmentCount: 'installmentCount',
     clientAdminId: 'clientAdminId'
   };
 
@@ -39929,6 +40029,8 @@ export namespace Prisma {
     courseId: 'courseId',
     totalAmount: 'totalAmount',
     paymentType: 'paymentType',
+    installmentCount: 'installmentCount',
+    installmentTypeId: 'installmentTypeId',
     clientAdminId: 'clientAdminId'
   };
 
@@ -41137,8 +41239,7 @@ export namespace Prisma {
     id?: IntFilter<"CourseFeeStructure"> | number
     courseId?: IntFilter<"CourseFeeStructure"> | number
     totalAmount?: FloatFilter<"CourseFeeStructure"> | number
-    paymentType?: EnumPaymentTypeFilter<"CourseFeeStructure"> | $Enums.PaymentType
-    installmentCount?: IntNullableFilter<"CourseFeeStructure"> | number | null
+    paymentType?: StringNullableListFilter<"CourseFeeStructure">
     clientAdminId?: StringFilter<"CourseFeeStructure"> | string
     course?: XOR<CourseScalarRelationFilter, CourseWhereInput>
     installments?: InstallmentDetailListRelationFilter
@@ -41150,7 +41251,6 @@ export namespace Prisma {
     courseId?: SortOrder
     totalAmount?: SortOrder
     paymentType?: SortOrder
-    installmentCount?: SortOrderInput | SortOrder
     clientAdminId?: SortOrder
     course?: CourseOrderByWithRelationInput
     installments?: InstallmentDetailOrderByRelationAggregateInput
@@ -41164,8 +41264,7 @@ export namespace Prisma {
     OR?: CourseFeeStructureWhereInput[]
     NOT?: CourseFeeStructureWhereInput | CourseFeeStructureWhereInput[]
     totalAmount?: FloatFilter<"CourseFeeStructure"> | number
-    paymentType?: EnumPaymentTypeFilter<"CourseFeeStructure"> | $Enums.PaymentType
-    installmentCount?: IntNullableFilter<"CourseFeeStructure"> | number | null
+    paymentType?: StringNullableListFilter<"CourseFeeStructure">
     clientAdminId?: StringFilter<"CourseFeeStructure"> | string
     course?: XOR<CourseScalarRelationFilter, CourseWhereInput>
     installments?: InstallmentDetailListRelationFilter
@@ -41177,7 +41276,6 @@ export namespace Prisma {
     courseId?: SortOrder
     totalAmount?: SortOrder
     paymentType?: SortOrder
-    installmentCount?: SortOrderInput | SortOrder
     clientAdminId?: SortOrder
     _count?: CourseFeeStructureCountOrderByAggregateInput
     _avg?: CourseFeeStructureAvgOrderByAggregateInput
@@ -41193,8 +41291,7 @@ export namespace Prisma {
     id?: IntWithAggregatesFilter<"CourseFeeStructure"> | number
     courseId?: IntWithAggregatesFilter<"CourseFeeStructure"> | number
     totalAmount?: FloatWithAggregatesFilter<"CourseFeeStructure"> | number
-    paymentType?: EnumPaymentTypeWithAggregatesFilter<"CourseFeeStructure"> | $Enums.PaymentType
-    installmentCount?: IntNullableWithAggregatesFilter<"CourseFeeStructure"> | number | null
+    paymentType?: StringNullableListFilter<"CourseFeeStructure">
     clientAdminId?: StringWithAggregatesFilter<"CourseFeeStructure"> | string
   }
 
@@ -41639,6 +41736,7 @@ export namespace Prisma {
     CourseFeeStructureId?: IntFilter<"InstallmentDetail"> | number
     number?: IntFilter<"InstallmentDetail"> | number
     amount?: FloatFilter<"InstallmentDetail"> | number
+    feeStructures?: FeeStructureListRelationFilter
     CourseFeeStructure?: XOR<CourseFeeStructureScalarRelationFilter, CourseFeeStructureWhereInput>
   }
 
@@ -41647,6 +41745,7 @@ export namespace Prisma {
     CourseFeeStructureId?: SortOrder
     number?: SortOrder
     amount?: SortOrder
+    feeStructures?: FeeStructureOrderByRelationAggregateInput
     CourseFeeStructure?: CourseFeeStructureOrderByWithRelationInput
   }
 
@@ -41658,6 +41757,7 @@ export namespace Prisma {
     CourseFeeStructureId?: IntFilter<"InstallmentDetail"> | number
     number?: IntFilter<"InstallmentDetail"> | number
     amount?: FloatFilter<"InstallmentDetail"> | number
+    feeStructures?: FeeStructureListRelationFilter
     CourseFeeStructure?: XOR<CourseFeeStructureScalarRelationFilter, CourseFeeStructureWhereInput>
   }, "id">
 
@@ -41859,9 +41959,12 @@ export namespace Prisma {
     courseId?: IntFilter<"FeeStructure"> | number
     totalAmount?: FloatFilter<"FeeStructure"> | number
     paymentType?: EnumPaymentTypeFilter<"FeeStructure"> | $Enums.PaymentType
+    installmentCount?: IntNullableFilter<"FeeStructure"> | number | null
+    installmentTypeId?: IntNullableFilter<"FeeStructure"> | number | null
     clientAdminId?: StringFilter<"FeeStructure"> | string
     student?: XOR<StudentScalarRelationFilter, StudentWhereInput>
     course?: XOR<CourseScalarRelationFilter, CourseWhereInput>
+    installment?: XOR<InstallmentDetailNullableScalarRelationFilter, InstallmentDetailWhereInput> | null
     studentFees?: StudentFeeListRelationFilter
     clientAdmin?: XOR<ClientAdminScalarRelationFilter, ClientAdminWhereInput>
   }
@@ -41872,9 +41975,12 @@ export namespace Prisma {
     courseId?: SortOrder
     totalAmount?: SortOrder
     paymentType?: SortOrder
+    installmentCount?: SortOrderInput | SortOrder
+    installmentTypeId?: SortOrderInput | SortOrder
     clientAdminId?: SortOrder
     student?: StudentOrderByWithRelationInput
     course?: CourseOrderByWithRelationInput
+    installment?: InstallmentDetailOrderByWithRelationInput
     studentFees?: StudentFeeOrderByRelationAggregateInput
     clientAdmin?: ClientAdminOrderByWithRelationInput
   }
@@ -41889,9 +41995,12 @@ export namespace Prisma {
     courseId?: IntFilter<"FeeStructure"> | number
     totalAmount?: FloatFilter<"FeeStructure"> | number
     paymentType?: EnumPaymentTypeFilter<"FeeStructure"> | $Enums.PaymentType
+    installmentCount?: IntNullableFilter<"FeeStructure"> | number | null
+    installmentTypeId?: IntNullableFilter<"FeeStructure"> | number | null
     clientAdminId?: StringFilter<"FeeStructure"> | string
     student?: XOR<StudentScalarRelationFilter, StudentWhereInput>
     course?: XOR<CourseScalarRelationFilter, CourseWhereInput>
+    installment?: XOR<InstallmentDetailNullableScalarRelationFilter, InstallmentDetailWhereInput> | null
     studentFees?: StudentFeeListRelationFilter
     clientAdmin?: XOR<ClientAdminScalarRelationFilter, ClientAdminWhereInput>
   }, "id" | "studentId_courseId">
@@ -41902,6 +42011,8 @@ export namespace Prisma {
     courseId?: SortOrder
     totalAmount?: SortOrder
     paymentType?: SortOrder
+    installmentCount?: SortOrderInput | SortOrder
+    installmentTypeId?: SortOrderInput | SortOrder
     clientAdminId?: SortOrder
     _count?: FeeStructureCountOrderByAggregateInput
     _avg?: FeeStructureAvgOrderByAggregateInput
@@ -41919,6 +42030,8 @@ export namespace Prisma {
     courseId?: IntWithAggregatesFilter<"FeeStructure"> | number
     totalAmount?: FloatWithAggregatesFilter<"FeeStructure"> | number
     paymentType?: EnumPaymentTypeWithAggregatesFilter<"FeeStructure"> | $Enums.PaymentType
+    installmentCount?: IntNullableWithAggregatesFilter<"FeeStructure"> | number | null
+    installmentTypeId?: IntNullableWithAggregatesFilter<"FeeStructure"> | number | null
     clientAdminId?: StringWithAggregatesFilter<"FeeStructure"> | string
   }
 
@@ -43711,8 +43824,7 @@ export namespace Prisma {
 
   export type CourseFeeStructureCreateInput = {
     totalAmount: number
-    paymentType: $Enums.PaymentType
-    installmentCount?: number | null
+    paymentType?: CourseFeeStructureCreatepaymentTypeInput | string[]
     course: CourseCreateNestedOneWithoutCourseFeeStructureInput
     installments?: InstallmentDetailCreateNestedManyWithoutCourseFeeStructureInput
     clientAdmin: ClientAdminCreateNestedOneWithoutCourseFeeStructuresInput
@@ -43722,16 +43834,14 @@ export namespace Prisma {
     id?: number
     courseId: number
     totalAmount: number
-    paymentType: $Enums.PaymentType
-    installmentCount?: number | null
+    paymentType?: CourseFeeStructureCreatepaymentTypeInput | string[]
     clientAdminId: string
     installments?: InstallmentDetailUncheckedCreateNestedManyWithoutCourseFeeStructureInput
   }
 
   export type CourseFeeStructureUpdateInput = {
     totalAmount?: FloatFieldUpdateOperationsInput | number
-    paymentType?: EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
-    installmentCount?: NullableIntFieldUpdateOperationsInput | number | null
+    paymentType?: CourseFeeStructureUpdatepaymentTypeInput | string[]
     course?: CourseUpdateOneRequiredWithoutCourseFeeStructureNestedInput
     installments?: InstallmentDetailUpdateManyWithoutCourseFeeStructureNestedInput
     clientAdmin?: ClientAdminUpdateOneRequiredWithoutCourseFeeStructuresNestedInput
@@ -43741,8 +43851,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     courseId?: IntFieldUpdateOperationsInput | number
     totalAmount?: FloatFieldUpdateOperationsInput | number
-    paymentType?: EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
-    installmentCount?: NullableIntFieldUpdateOperationsInput | number | null
+    paymentType?: CourseFeeStructureUpdatepaymentTypeInput | string[]
     clientAdminId?: StringFieldUpdateOperationsInput | string
     installments?: InstallmentDetailUncheckedUpdateManyWithoutCourseFeeStructureNestedInput
   }
@@ -43751,23 +43860,20 @@ export namespace Prisma {
     id?: number
     courseId: number
     totalAmount: number
-    paymentType: $Enums.PaymentType
-    installmentCount?: number | null
+    paymentType?: CourseFeeStructureCreatepaymentTypeInput | string[]
     clientAdminId: string
   }
 
   export type CourseFeeStructureUpdateManyMutationInput = {
     totalAmount?: FloatFieldUpdateOperationsInput | number
-    paymentType?: EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
-    installmentCount?: NullableIntFieldUpdateOperationsInput | number | null
+    paymentType?: CourseFeeStructureUpdatepaymentTypeInput | string[]
   }
 
   export type CourseFeeStructureUncheckedUpdateManyInput = {
     id?: IntFieldUpdateOperationsInput | number
     courseId?: IntFieldUpdateOperationsInput | number
     totalAmount?: FloatFieldUpdateOperationsInput | number
-    paymentType?: EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
-    installmentCount?: NullableIntFieldUpdateOperationsInput | number | null
+    paymentType?: CourseFeeStructureUpdatepaymentTypeInput | string[]
     clientAdminId?: StringFieldUpdateOperationsInput | string
   }
 
@@ -44193,6 +44299,7 @@ export namespace Prisma {
   export type InstallmentDetailCreateInput = {
     number: number
     amount: number
+    feeStructures?: FeeStructureCreateNestedManyWithoutInstallmentInput
     CourseFeeStructure: CourseFeeStructureCreateNestedOneWithoutInstallmentsInput
   }
 
@@ -44201,11 +44308,13 @@ export namespace Prisma {
     CourseFeeStructureId: number
     number: number
     amount: number
+    feeStructures?: FeeStructureUncheckedCreateNestedManyWithoutInstallmentInput
   }
 
   export type InstallmentDetailUpdateInput = {
     number?: IntFieldUpdateOperationsInput | number
     amount?: FloatFieldUpdateOperationsInput | number
+    feeStructures?: FeeStructureUpdateManyWithoutInstallmentNestedInput
     CourseFeeStructure?: CourseFeeStructureUpdateOneRequiredWithoutInstallmentsNestedInput
   }
 
@@ -44214,6 +44323,7 @@ export namespace Prisma {
     CourseFeeStructureId?: IntFieldUpdateOperationsInput | number
     number?: IntFieldUpdateOperationsInput | number
     amount?: FloatFieldUpdateOperationsInput | number
+    feeStructures?: FeeStructureUncheckedUpdateManyWithoutInstallmentNestedInput
   }
 
   export type InstallmentDetailCreateManyInput = {
@@ -44387,8 +44497,10 @@ export namespace Prisma {
   export type FeeStructureCreateInput = {
     totalAmount: number
     paymentType: $Enums.PaymentType
+    installmentCount?: number | null
     student: StudentCreateNestedOneWithoutFeeStructuresInput
     course: CourseCreateNestedOneWithoutFeeStructuresInput
+    installment?: InstallmentDetailCreateNestedOneWithoutFeeStructuresInput
     studentFees?: StudentFeeCreateNestedManyWithoutFeeStructureInput
     clientAdmin: ClientAdminCreateNestedOneWithoutFeeStructuresInput
   }
@@ -44399,6 +44511,8 @@ export namespace Prisma {
     courseId: number
     totalAmount: number
     paymentType: $Enums.PaymentType
+    installmentCount?: number | null
+    installmentTypeId?: number | null
     clientAdminId: string
     studentFees?: StudentFeeUncheckedCreateNestedManyWithoutFeeStructureInput
   }
@@ -44406,8 +44520,10 @@ export namespace Prisma {
   export type FeeStructureUpdateInput = {
     totalAmount?: FloatFieldUpdateOperationsInput | number
     paymentType?: EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
+    installmentCount?: NullableIntFieldUpdateOperationsInput | number | null
     student?: StudentUpdateOneRequiredWithoutFeeStructuresNestedInput
     course?: CourseUpdateOneRequiredWithoutFeeStructuresNestedInput
+    installment?: InstallmentDetailUpdateOneWithoutFeeStructuresNestedInput
     studentFees?: StudentFeeUpdateManyWithoutFeeStructureNestedInput
     clientAdmin?: ClientAdminUpdateOneRequiredWithoutFeeStructuresNestedInput
   }
@@ -44418,6 +44534,8 @@ export namespace Prisma {
     courseId?: IntFieldUpdateOperationsInput | number
     totalAmount?: FloatFieldUpdateOperationsInput | number
     paymentType?: EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
+    installmentCount?: NullableIntFieldUpdateOperationsInput | number | null
+    installmentTypeId?: NullableIntFieldUpdateOperationsInput | number | null
     clientAdminId?: StringFieldUpdateOperationsInput | string
     studentFees?: StudentFeeUncheckedUpdateManyWithoutFeeStructureNestedInput
   }
@@ -44428,12 +44546,15 @@ export namespace Prisma {
     courseId: number
     totalAmount: number
     paymentType: $Enums.PaymentType
+    installmentCount?: number | null
+    installmentTypeId?: number | null
     clientAdminId: string
   }
 
   export type FeeStructureUpdateManyMutationInput = {
     totalAmount?: FloatFieldUpdateOperationsInput | number
     paymentType?: EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
+    installmentCount?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
   export type FeeStructureUncheckedUpdateManyInput = {
@@ -44442,6 +44563,8 @@ export namespace Prisma {
     courseId?: IntFieldUpdateOperationsInput | number
     totalAmount?: FloatFieldUpdateOperationsInput | number
     paymentType?: EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
+    installmentCount?: NullableIntFieldUpdateOperationsInput | number | null
+    installmentTypeId?: NullableIntFieldUpdateOperationsInput | number | null
     clientAdminId?: StringFieldUpdateOperationsInput | string
   }
 
@@ -46092,11 +46215,12 @@ export namespace Prisma {
     not?: NestedFloatFilter<$PrismaModel> | number
   }
 
-  export type EnumPaymentTypeFilter<$PrismaModel = never> = {
-    equals?: $Enums.PaymentType | EnumPaymentTypeFieldRefInput<$PrismaModel>
-    in?: $Enums.PaymentType[] | ListEnumPaymentTypeFieldRefInput<$PrismaModel>
-    notIn?: $Enums.PaymentType[] | ListEnumPaymentTypeFieldRefInput<$PrismaModel>
-    not?: NestedEnumPaymentTypeFilter<$PrismaModel> | $Enums.PaymentType
+  export type StringNullableListFilter<$PrismaModel = never> = {
+    equals?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    has?: string | StringFieldRefInput<$PrismaModel> | null
+    hasEvery?: string[] | ListStringFieldRefInput<$PrismaModel>
+    hasSome?: string[] | ListStringFieldRefInput<$PrismaModel>
+    isEmpty?: boolean
   }
 
   export type CourseScalarRelationFilter = {
@@ -46119,7 +46243,6 @@ export namespace Prisma {
     courseId?: SortOrder
     totalAmount?: SortOrder
     paymentType?: SortOrder
-    installmentCount?: SortOrder
     clientAdminId?: SortOrder
   }
 
@@ -46127,15 +46250,12 @@ export namespace Prisma {
     id?: SortOrder
     courseId?: SortOrder
     totalAmount?: SortOrder
-    installmentCount?: SortOrder
   }
 
   export type CourseFeeStructureMaxOrderByAggregateInput = {
     id?: SortOrder
     courseId?: SortOrder
     totalAmount?: SortOrder
-    paymentType?: SortOrder
-    installmentCount?: SortOrder
     clientAdminId?: SortOrder
   }
 
@@ -46143,8 +46263,6 @@ export namespace Prisma {
     id?: SortOrder
     courseId?: SortOrder
     totalAmount?: SortOrder
-    paymentType?: SortOrder
-    installmentCount?: SortOrder
     clientAdminId?: SortOrder
   }
 
@@ -46152,7 +46270,6 @@ export namespace Prisma {
     id?: SortOrder
     courseId?: SortOrder
     totalAmount?: SortOrder
-    installmentCount?: SortOrder
   }
 
   export type FloatWithAggregatesFilter<$PrismaModel = never> = {
@@ -46169,16 +46286,6 @@ export namespace Prisma {
     _sum?: NestedFloatFilter<$PrismaModel>
     _min?: NestedFloatFilter<$PrismaModel>
     _max?: NestedFloatFilter<$PrismaModel>
-  }
-
-  export type EnumPaymentTypeWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.PaymentType | EnumPaymentTypeFieldRefInput<$PrismaModel>
-    in?: $Enums.PaymentType[] | ListEnumPaymentTypeFieldRefInput<$PrismaModel>
-    notIn?: $Enums.PaymentType[] | ListEnumPaymentTypeFieldRefInput<$PrismaModel>
-    not?: NestedEnumPaymentTypeWithAggregatesFilter<$PrismaModel> | $Enums.PaymentType
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumPaymentTypeFilter<$PrismaModel>
-    _max?: NestedEnumPaymentTypeFilter<$PrismaModel>
   }
 
   export type FacultyNullableScalarRelationFilter = {
@@ -46423,6 +46530,13 @@ export namespace Prisma {
     availablePCs?: SortOrder
   }
 
+  export type EnumPaymentTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.PaymentType | EnumPaymentTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.PaymentType[] | ListEnumPaymentTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PaymentType[] | ListEnumPaymentTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumPaymentTypeFilter<$PrismaModel> | $Enums.PaymentType
+  }
+
   export type PaymentStructureTypeCountOrderByAggregateInput = {
     id?: SortOrder
     name?: SortOrder
@@ -46449,6 +46563,16 @@ export namespace Prisma {
   export type PaymentStructureTypeSumOrderByAggregateInput = {
     id?: SortOrder
     installmentCount?: SortOrder
+  }
+
+  export type EnumPaymentTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.PaymentType | EnumPaymentTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.PaymentType[] | ListEnumPaymentTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PaymentType[] | ListEnumPaymentTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumPaymentTypeWithAggregatesFilter<$PrismaModel> | $Enums.PaymentType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumPaymentTypeFilter<$PrismaModel>
+    _max?: NestedEnumPaymentTypeFilter<$PrismaModel>
   }
 
   export type CourseFeeStructureScalarRelationFilter = {
@@ -46610,6 +46734,11 @@ export namespace Prisma {
     batchId?: SortOrder
   }
 
+  export type InstallmentDetailNullableScalarRelationFilter = {
+    is?: InstallmentDetailWhereInput | null
+    isNot?: InstallmentDetailWhereInput | null
+  }
+
   export type FeeStructureStudentIdCourseIdCompoundUniqueInput = {
     studentId: number
     courseId: number
@@ -46621,6 +46750,8 @@ export namespace Prisma {
     courseId?: SortOrder
     totalAmount?: SortOrder
     paymentType?: SortOrder
+    installmentCount?: SortOrder
+    installmentTypeId?: SortOrder
     clientAdminId?: SortOrder
   }
 
@@ -46629,6 +46760,8 @@ export namespace Prisma {
     studentId?: SortOrder
     courseId?: SortOrder
     totalAmount?: SortOrder
+    installmentCount?: SortOrder
+    installmentTypeId?: SortOrder
   }
 
   export type FeeStructureMaxOrderByAggregateInput = {
@@ -46637,6 +46770,8 @@ export namespace Prisma {
     courseId?: SortOrder
     totalAmount?: SortOrder
     paymentType?: SortOrder
+    installmentCount?: SortOrder
+    installmentTypeId?: SortOrder
     clientAdminId?: SortOrder
   }
 
@@ -46646,6 +46781,8 @@ export namespace Prisma {
     courseId?: SortOrder
     totalAmount?: SortOrder
     paymentType?: SortOrder
+    installmentCount?: SortOrder
+    installmentTypeId?: SortOrder
     clientAdminId?: SortOrder
   }
 
@@ -46654,6 +46791,8 @@ export namespace Prisma {
     studentId?: SortOrder
     courseId?: SortOrder
     totalAmount?: SortOrder
+    installmentCount?: SortOrder
+    installmentTypeId?: SortOrder
   }
 
   export type EnumPaymentModeFilter<$PrismaModel = never> = {
@@ -49430,6 +49569,10 @@ export namespace Prisma {
     deleteMany?: BatchCourseScalarWhereInput | BatchCourseScalarWhereInput[]
   }
 
+  export type CourseFeeStructureCreatepaymentTypeInput = {
+    set: string[]
+  }
+
   export type CourseCreateNestedOneWithoutCourseFeeStructureInput = {
     create?: XOR<CourseCreateWithoutCourseFeeStructureInput, CourseUncheckedCreateWithoutCourseFeeStructureInput>
     connectOrCreate?: CourseCreateOrConnectWithoutCourseFeeStructureInput
@@ -49464,8 +49607,9 @@ export namespace Prisma {
     divide?: number
   }
 
-  export type EnumPaymentTypeFieldUpdateOperationsInput = {
-    set?: $Enums.PaymentType
+  export type CourseFeeStructureUpdatepaymentTypeInput = {
+    set?: string[]
+    push?: string | string[]
   }
 
   export type CourseUpdateOneRequiredWithoutCourseFeeStructureNestedInput = {
@@ -50060,10 +50204,42 @@ export namespace Prisma {
     deleteMany?: LabAllocationScalarWhereInput | LabAllocationScalarWhereInput[]
   }
 
+  export type EnumPaymentTypeFieldUpdateOperationsInput = {
+    set?: $Enums.PaymentType
+  }
+
+  export type FeeStructureCreateNestedManyWithoutInstallmentInput = {
+    create?: XOR<FeeStructureCreateWithoutInstallmentInput, FeeStructureUncheckedCreateWithoutInstallmentInput> | FeeStructureCreateWithoutInstallmentInput[] | FeeStructureUncheckedCreateWithoutInstallmentInput[]
+    connectOrCreate?: FeeStructureCreateOrConnectWithoutInstallmentInput | FeeStructureCreateOrConnectWithoutInstallmentInput[]
+    createMany?: FeeStructureCreateManyInstallmentInputEnvelope
+    connect?: FeeStructureWhereUniqueInput | FeeStructureWhereUniqueInput[]
+  }
+
   export type CourseFeeStructureCreateNestedOneWithoutInstallmentsInput = {
     create?: XOR<CourseFeeStructureCreateWithoutInstallmentsInput, CourseFeeStructureUncheckedCreateWithoutInstallmentsInput>
     connectOrCreate?: CourseFeeStructureCreateOrConnectWithoutInstallmentsInput
     connect?: CourseFeeStructureWhereUniqueInput
+  }
+
+  export type FeeStructureUncheckedCreateNestedManyWithoutInstallmentInput = {
+    create?: XOR<FeeStructureCreateWithoutInstallmentInput, FeeStructureUncheckedCreateWithoutInstallmentInput> | FeeStructureCreateWithoutInstallmentInput[] | FeeStructureUncheckedCreateWithoutInstallmentInput[]
+    connectOrCreate?: FeeStructureCreateOrConnectWithoutInstallmentInput | FeeStructureCreateOrConnectWithoutInstallmentInput[]
+    createMany?: FeeStructureCreateManyInstallmentInputEnvelope
+    connect?: FeeStructureWhereUniqueInput | FeeStructureWhereUniqueInput[]
+  }
+
+  export type FeeStructureUpdateManyWithoutInstallmentNestedInput = {
+    create?: XOR<FeeStructureCreateWithoutInstallmentInput, FeeStructureUncheckedCreateWithoutInstallmentInput> | FeeStructureCreateWithoutInstallmentInput[] | FeeStructureUncheckedCreateWithoutInstallmentInput[]
+    connectOrCreate?: FeeStructureCreateOrConnectWithoutInstallmentInput | FeeStructureCreateOrConnectWithoutInstallmentInput[]
+    upsert?: FeeStructureUpsertWithWhereUniqueWithoutInstallmentInput | FeeStructureUpsertWithWhereUniqueWithoutInstallmentInput[]
+    createMany?: FeeStructureCreateManyInstallmentInputEnvelope
+    set?: FeeStructureWhereUniqueInput | FeeStructureWhereUniqueInput[]
+    disconnect?: FeeStructureWhereUniqueInput | FeeStructureWhereUniqueInput[]
+    delete?: FeeStructureWhereUniqueInput | FeeStructureWhereUniqueInput[]
+    connect?: FeeStructureWhereUniqueInput | FeeStructureWhereUniqueInput[]
+    update?: FeeStructureUpdateWithWhereUniqueWithoutInstallmentInput | FeeStructureUpdateWithWhereUniqueWithoutInstallmentInput[]
+    updateMany?: FeeStructureUpdateManyWithWhereWithoutInstallmentInput | FeeStructureUpdateManyWithWhereWithoutInstallmentInput[]
+    deleteMany?: FeeStructureScalarWhereInput | FeeStructureScalarWhereInput[]
   }
 
   export type CourseFeeStructureUpdateOneRequiredWithoutInstallmentsNestedInput = {
@@ -50072,6 +50248,20 @@ export namespace Prisma {
     upsert?: CourseFeeStructureUpsertWithoutInstallmentsInput
     connect?: CourseFeeStructureWhereUniqueInput
     update?: XOR<XOR<CourseFeeStructureUpdateToOneWithWhereWithoutInstallmentsInput, CourseFeeStructureUpdateWithoutInstallmentsInput>, CourseFeeStructureUncheckedUpdateWithoutInstallmentsInput>
+  }
+
+  export type FeeStructureUncheckedUpdateManyWithoutInstallmentNestedInput = {
+    create?: XOR<FeeStructureCreateWithoutInstallmentInput, FeeStructureUncheckedCreateWithoutInstallmentInput> | FeeStructureCreateWithoutInstallmentInput[] | FeeStructureUncheckedCreateWithoutInstallmentInput[]
+    connectOrCreate?: FeeStructureCreateOrConnectWithoutInstallmentInput | FeeStructureCreateOrConnectWithoutInstallmentInput[]
+    upsert?: FeeStructureUpsertWithWhereUniqueWithoutInstallmentInput | FeeStructureUpsertWithWhereUniqueWithoutInstallmentInput[]
+    createMany?: FeeStructureCreateManyInstallmentInputEnvelope
+    set?: FeeStructureWhereUniqueInput | FeeStructureWhereUniqueInput[]
+    disconnect?: FeeStructureWhereUniqueInput | FeeStructureWhereUniqueInput[]
+    delete?: FeeStructureWhereUniqueInput | FeeStructureWhereUniqueInput[]
+    connect?: FeeStructureWhereUniqueInput | FeeStructureWhereUniqueInput[]
+    update?: FeeStructureUpdateWithWhereUniqueWithoutInstallmentInput | FeeStructureUpdateWithWhereUniqueWithoutInstallmentInput[]
+    updateMany?: FeeStructureUpdateManyWithWhereWithoutInstallmentInput | FeeStructureUpdateManyWithWhereWithoutInstallmentInput[]
+    deleteMany?: FeeStructureScalarWhereInput | FeeStructureScalarWhereInput[]
   }
 
   export type LabTimeSlotCreateNestedOneWithoutAllocationsInput = {
@@ -50260,6 +50450,12 @@ export namespace Prisma {
     connect?: CourseWhereUniqueInput
   }
 
+  export type InstallmentDetailCreateNestedOneWithoutFeeStructuresInput = {
+    create?: XOR<InstallmentDetailCreateWithoutFeeStructuresInput, InstallmentDetailUncheckedCreateWithoutFeeStructuresInput>
+    connectOrCreate?: InstallmentDetailCreateOrConnectWithoutFeeStructuresInput
+    connect?: InstallmentDetailWhereUniqueInput
+  }
+
   export type StudentFeeCreateNestedManyWithoutFeeStructureInput = {
     create?: XOR<StudentFeeCreateWithoutFeeStructureInput, StudentFeeUncheckedCreateWithoutFeeStructureInput> | StudentFeeCreateWithoutFeeStructureInput[] | StudentFeeUncheckedCreateWithoutFeeStructureInput[]
     connectOrCreate?: StudentFeeCreateOrConnectWithoutFeeStructureInput | StudentFeeCreateOrConnectWithoutFeeStructureInput[]
@@ -50294,6 +50490,16 @@ export namespace Prisma {
     upsert?: CourseUpsertWithoutFeeStructuresInput
     connect?: CourseWhereUniqueInput
     update?: XOR<XOR<CourseUpdateToOneWithWhereWithoutFeeStructuresInput, CourseUpdateWithoutFeeStructuresInput>, CourseUncheckedUpdateWithoutFeeStructuresInput>
+  }
+
+  export type InstallmentDetailUpdateOneWithoutFeeStructuresNestedInput = {
+    create?: XOR<InstallmentDetailCreateWithoutFeeStructuresInput, InstallmentDetailUncheckedCreateWithoutFeeStructuresInput>
+    connectOrCreate?: InstallmentDetailCreateOrConnectWithoutFeeStructuresInput
+    upsert?: InstallmentDetailUpsertWithoutFeeStructuresInput
+    disconnect?: InstallmentDetailWhereInput | boolean
+    delete?: InstallmentDetailWhereInput | boolean
+    connect?: InstallmentDetailWhereUniqueInput
+    update?: XOR<XOR<InstallmentDetailUpdateToOneWithWhereWithoutFeeStructuresInput, InstallmentDetailUpdateWithoutFeeStructuresInput>, InstallmentDetailUncheckedUpdateWithoutFeeStructuresInput>
   }
 
   export type StudentFeeUpdateManyWithoutFeeStructureNestedInput = {
@@ -51176,13 +51382,6 @@ export namespace Prisma {
     not?: NestedFloatFilter<$PrismaModel> | number
   }
 
-  export type NestedEnumPaymentTypeFilter<$PrismaModel = never> = {
-    equals?: $Enums.PaymentType | EnumPaymentTypeFieldRefInput<$PrismaModel>
-    in?: $Enums.PaymentType[] | ListEnumPaymentTypeFieldRefInput<$PrismaModel>
-    notIn?: $Enums.PaymentType[] | ListEnumPaymentTypeFieldRefInput<$PrismaModel>
-    not?: NestedEnumPaymentTypeFilter<$PrismaModel> | $Enums.PaymentType
-  }
-
   export type NestedFloatWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | FloatFieldRefInput<$PrismaModel>
     in?: number[] | ListFloatFieldRefInput<$PrismaModel>
@@ -51197,6 +51396,13 @@ export namespace Prisma {
     _sum?: NestedFloatFilter<$PrismaModel>
     _min?: NestedFloatFilter<$PrismaModel>
     _max?: NestedFloatFilter<$PrismaModel>
+  }
+
+  export type NestedEnumPaymentTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.PaymentType | EnumPaymentTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.PaymentType[] | ListEnumPaymentTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PaymentType[] | ListEnumPaymentTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumPaymentTypeFilter<$PrismaModel> | $Enums.PaymentType
   }
 
   export type NestedEnumPaymentTypeWithAggregatesFilter<$PrismaModel = never> = {
@@ -51668,8 +51874,10 @@ export namespace Prisma {
   export type FeeStructureCreateWithoutClientAdminInput = {
     totalAmount: number
     paymentType: $Enums.PaymentType
+    installmentCount?: number | null
     student: StudentCreateNestedOneWithoutFeeStructuresInput
     course: CourseCreateNestedOneWithoutFeeStructuresInput
+    installment?: InstallmentDetailCreateNestedOneWithoutFeeStructuresInput
     studentFees?: StudentFeeCreateNestedManyWithoutFeeStructureInput
   }
 
@@ -51679,6 +51887,8 @@ export namespace Prisma {
     courseId: number
     totalAmount: number
     paymentType: $Enums.PaymentType
+    installmentCount?: number | null
+    installmentTypeId?: number | null
     studentFees?: StudentFeeUncheckedCreateNestedManyWithoutFeeStructureInput
   }
 
@@ -52020,8 +52230,7 @@ export namespace Prisma {
 
   export type CourseFeeStructureCreateWithoutClientAdminInput = {
     totalAmount: number
-    paymentType: $Enums.PaymentType
-    installmentCount?: number | null
+    paymentType?: CourseFeeStructureCreatepaymentTypeInput | string[]
     course: CourseCreateNestedOneWithoutCourseFeeStructureInput
     installments?: InstallmentDetailCreateNestedManyWithoutCourseFeeStructureInput
   }
@@ -52030,8 +52239,7 @@ export namespace Prisma {
     id?: number
     courseId: number
     totalAmount: number
-    paymentType: $Enums.PaymentType
-    installmentCount?: number | null
+    paymentType?: CourseFeeStructureCreatepaymentTypeInput | string[]
     installments?: InstallmentDetailUncheckedCreateNestedManyWithoutCourseFeeStructureInput
   }
 
@@ -52383,6 +52591,8 @@ export namespace Prisma {
     courseId?: IntFilter<"FeeStructure"> | number
     totalAmount?: FloatFilter<"FeeStructure"> | number
     paymentType?: EnumPaymentTypeFilter<"FeeStructure"> | $Enums.PaymentType
+    installmentCount?: IntNullableFilter<"FeeStructure"> | number | null
+    installmentTypeId?: IntNullableFilter<"FeeStructure"> | number | null
     clientAdminId?: StringFilter<"FeeStructure"> | string
   }
 
@@ -52721,8 +52931,7 @@ export namespace Prisma {
     id?: IntFilter<"CourseFeeStructure"> | number
     courseId?: IntFilter<"CourseFeeStructure"> | number
     totalAmount?: FloatFilter<"CourseFeeStructure"> | number
-    paymentType?: EnumPaymentTypeFilter<"CourseFeeStructure"> | $Enums.PaymentType
-    installmentCount?: IntNullableFilter<"CourseFeeStructure"> | number | null
+    paymentType?: StringNullableListFilter<"CourseFeeStructure">
     clientAdminId?: StringFilter<"CourseFeeStructure"> | string
   }
 
@@ -54221,7 +54430,9 @@ export namespace Prisma {
   export type FeeStructureCreateWithoutStudentInput = {
     totalAmount: number
     paymentType: $Enums.PaymentType
+    installmentCount?: number | null
     course: CourseCreateNestedOneWithoutFeeStructuresInput
+    installment?: InstallmentDetailCreateNestedOneWithoutFeeStructuresInput
     studentFees?: StudentFeeCreateNestedManyWithoutFeeStructureInput
     clientAdmin: ClientAdminCreateNestedOneWithoutFeeStructuresInput
   }
@@ -54231,6 +54442,8 @@ export namespace Prisma {
     courseId: number
     totalAmount: number
     paymentType: $Enums.PaymentType
+    installmentCount?: number | null
+    installmentTypeId?: number | null
     clientAdminId: string
     studentFees?: StudentFeeUncheckedCreateNestedManyWithoutFeeStructureInput
   }
@@ -54916,8 +55129,7 @@ export namespace Prisma {
 
   export type CourseFeeStructureCreateWithoutCourseInput = {
     totalAmount: number
-    paymentType: $Enums.PaymentType
-    installmentCount?: number | null
+    paymentType?: CourseFeeStructureCreatepaymentTypeInput | string[]
     installments?: InstallmentDetailCreateNestedManyWithoutCourseFeeStructureInput
     clientAdmin: ClientAdminCreateNestedOneWithoutCourseFeeStructuresInput
   }
@@ -54925,8 +55137,7 @@ export namespace Prisma {
   export type CourseFeeStructureUncheckedCreateWithoutCourseInput = {
     id?: number
     totalAmount: number
-    paymentType: $Enums.PaymentType
-    installmentCount?: number | null
+    paymentType?: CourseFeeStructureCreatepaymentTypeInput | string[]
     clientAdminId: string
     installments?: InstallmentDetailUncheckedCreateNestedManyWithoutCourseFeeStructureInput
   }
@@ -54976,7 +55187,9 @@ export namespace Prisma {
   export type FeeStructureCreateWithoutCourseInput = {
     totalAmount: number
     paymentType: $Enums.PaymentType
+    installmentCount?: number | null
     student: StudentCreateNestedOneWithoutFeeStructuresInput
+    installment?: InstallmentDetailCreateNestedOneWithoutFeeStructuresInput
     studentFees?: StudentFeeCreateNestedManyWithoutFeeStructureInput
     clientAdmin: ClientAdminCreateNestedOneWithoutFeeStructuresInput
   }
@@ -54986,6 +55199,8 @@ export namespace Prisma {
     studentId: number
     totalAmount: number
     paymentType: $Enums.PaymentType
+    installmentCount?: number | null
+    installmentTypeId?: number | null
     clientAdminId: string
     studentFees?: StudentFeeUncheckedCreateNestedManyWithoutFeeStructureInput
   }
@@ -55356,8 +55571,7 @@ export namespace Prisma {
 
   export type CourseFeeStructureUpdateWithoutCourseInput = {
     totalAmount?: FloatFieldUpdateOperationsInput | number
-    paymentType?: EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
-    installmentCount?: NullableIntFieldUpdateOperationsInput | number | null
+    paymentType?: CourseFeeStructureUpdatepaymentTypeInput | string[]
     installments?: InstallmentDetailUpdateManyWithoutCourseFeeStructureNestedInput
     clientAdmin?: ClientAdminUpdateOneRequiredWithoutCourseFeeStructuresNestedInput
   }
@@ -55365,8 +55579,7 @@ export namespace Prisma {
   export type CourseFeeStructureUncheckedUpdateWithoutCourseInput = {
     id?: IntFieldUpdateOperationsInput | number
     totalAmount?: FloatFieldUpdateOperationsInput | number
-    paymentType?: EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
-    installmentCount?: NullableIntFieldUpdateOperationsInput | number | null
+    paymentType?: CourseFeeStructureUpdatepaymentTypeInput | string[]
     clientAdminId?: StringFieldUpdateOperationsInput | string
     installments?: InstallmentDetailUncheckedUpdateManyWithoutCourseFeeStructureNestedInput
   }
@@ -55685,12 +55898,14 @@ export namespace Prisma {
   export type InstallmentDetailCreateWithoutCourseFeeStructureInput = {
     number: number
     amount: number
+    feeStructures?: FeeStructureCreateNestedManyWithoutInstallmentInput
   }
 
   export type InstallmentDetailUncheckedCreateWithoutCourseFeeStructureInput = {
     id?: number
     number: number
     amount: number
+    feeStructures?: FeeStructureUncheckedCreateNestedManyWithoutInstallmentInput
   }
 
   export type InstallmentDetailCreateOrConnectWithoutCourseFeeStructureInput = {
@@ -57565,10 +57780,40 @@ export namespace Prisma {
     courseFeeStructures?: CourseFeeStructureUncheckedUpdateManyWithoutClientAdminNestedInput
   }
 
-  export type CourseFeeStructureCreateWithoutInstallmentsInput = {
+  export type FeeStructureCreateWithoutInstallmentInput = {
     totalAmount: number
     paymentType: $Enums.PaymentType
     installmentCount?: number | null
+    student: StudentCreateNestedOneWithoutFeeStructuresInput
+    course: CourseCreateNestedOneWithoutFeeStructuresInput
+    studentFees?: StudentFeeCreateNestedManyWithoutFeeStructureInput
+    clientAdmin: ClientAdminCreateNestedOneWithoutFeeStructuresInput
+  }
+
+  export type FeeStructureUncheckedCreateWithoutInstallmentInput = {
+    id?: number
+    studentId: number
+    courseId: number
+    totalAmount: number
+    paymentType: $Enums.PaymentType
+    installmentCount?: number | null
+    clientAdminId: string
+    studentFees?: StudentFeeUncheckedCreateNestedManyWithoutFeeStructureInput
+  }
+
+  export type FeeStructureCreateOrConnectWithoutInstallmentInput = {
+    where: FeeStructureWhereUniqueInput
+    create: XOR<FeeStructureCreateWithoutInstallmentInput, FeeStructureUncheckedCreateWithoutInstallmentInput>
+  }
+
+  export type FeeStructureCreateManyInstallmentInputEnvelope = {
+    data: FeeStructureCreateManyInstallmentInput | FeeStructureCreateManyInstallmentInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type CourseFeeStructureCreateWithoutInstallmentsInput = {
+    totalAmount: number
+    paymentType?: CourseFeeStructureCreatepaymentTypeInput | string[]
     course: CourseCreateNestedOneWithoutCourseFeeStructureInput
     clientAdmin: ClientAdminCreateNestedOneWithoutCourseFeeStructuresInput
   }
@@ -57577,14 +57822,29 @@ export namespace Prisma {
     id?: number
     courseId: number
     totalAmount: number
-    paymentType: $Enums.PaymentType
-    installmentCount?: number | null
+    paymentType?: CourseFeeStructureCreatepaymentTypeInput | string[]
     clientAdminId: string
   }
 
   export type CourseFeeStructureCreateOrConnectWithoutInstallmentsInput = {
     where: CourseFeeStructureWhereUniqueInput
     create: XOR<CourseFeeStructureCreateWithoutInstallmentsInput, CourseFeeStructureUncheckedCreateWithoutInstallmentsInput>
+  }
+
+  export type FeeStructureUpsertWithWhereUniqueWithoutInstallmentInput = {
+    where: FeeStructureWhereUniqueInput
+    update: XOR<FeeStructureUpdateWithoutInstallmentInput, FeeStructureUncheckedUpdateWithoutInstallmentInput>
+    create: XOR<FeeStructureCreateWithoutInstallmentInput, FeeStructureUncheckedCreateWithoutInstallmentInput>
+  }
+
+  export type FeeStructureUpdateWithWhereUniqueWithoutInstallmentInput = {
+    where: FeeStructureWhereUniqueInput
+    data: XOR<FeeStructureUpdateWithoutInstallmentInput, FeeStructureUncheckedUpdateWithoutInstallmentInput>
+  }
+
+  export type FeeStructureUpdateManyWithWhereWithoutInstallmentInput = {
+    where: FeeStructureScalarWhereInput
+    data: XOR<FeeStructureUpdateManyMutationInput, FeeStructureUncheckedUpdateManyWithoutInstallmentInput>
   }
 
   export type CourseFeeStructureUpsertWithoutInstallmentsInput = {
@@ -57600,8 +57860,7 @@ export namespace Prisma {
 
   export type CourseFeeStructureUpdateWithoutInstallmentsInput = {
     totalAmount?: FloatFieldUpdateOperationsInput | number
-    paymentType?: EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
-    installmentCount?: NullableIntFieldUpdateOperationsInput | number | null
+    paymentType?: CourseFeeStructureUpdatepaymentTypeInput | string[]
     course?: CourseUpdateOneRequiredWithoutCourseFeeStructureNestedInput
     clientAdmin?: ClientAdminUpdateOneRequiredWithoutCourseFeeStructuresNestedInput
   }
@@ -57610,8 +57869,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     courseId?: IntFieldUpdateOperationsInput | number
     totalAmount?: FloatFieldUpdateOperationsInput | number
-    paymentType?: EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
-    installmentCount?: NullableIntFieldUpdateOperationsInput | number | null
+    paymentType?: CourseFeeStructureUpdatepaymentTypeInput | string[]
     clientAdminId?: StringFieldUpdateOperationsInput | string
   }
 
@@ -58696,6 +58954,24 @@ export namespace Prisma {
     create: XOR<CourseCreateWithoutFeeStructuresInput, CourseUncheckedCreateWithoutFeeStructuresInput>
   }
 
+  export type InstallmentDetailCreateWithoutFeeStructuresInput = {
+    number: number
+    amount: number
+    CourseFeeStructure: CourseFeeStructureCreateNestedOneWithoutInstallmentsInput
+  }
+
+  export type InstallmentDetailUncheckedCreateWithoutFeeStructuresInput = {
+    id?: number
+    CourseFeeStructureId: number
+    number: number
+    amount: number
+  }
+
+  export type InstallmentDetailCreateOrConnectWithoutFeeStructuresInput = {
+    where: InstallmentDetailWhereUniqueInput
+    create: XOR<InstallmentDetailCreateWithoutFeeStructuresInput, InstallmentDetailUncheckedCreateWithoutFeeStructuresInput>
+  }
+
   export type StudentFeeCreateWithoutFeeStructureInput = {
     dueDate: Date | string
     amountDue: number
@@ -58950,6 +59226,30 @@ export namespace Prisma {
     certificates?: CertificateUncheckedUpdateManyWithoutCourseNestedInput
     financialRecords?: FinancialRecordUncheckedUpdateManyWithoutCourseNestedInput
     batchCourses?: BatchCourseUncheckedUpdateManyWithoutCourseNestedInput
+  }
+
+  export type InstallmentDetailUpsertWithoutFeeStructuresInput = {
+    update: XOR<InstallmentDetailUpdateWithoutFeeStructuresInput, InstallmentDetailUncheckedUpdateWithoutFeeStructuresInput>
+    create: XOR<InstallmentDetailCreateWithoutFeeStructuresInput, InstallmentDetailUncheckedCreateWithoutFeeStructuresInput>
+    where?: InstallmentDetailWhereInput
+  }
+
+  export type InstallmentDetailUpdateToOneWithWhereWithoutFeeStructuresInput = {
+    where?: InstallmentDetailWhereInput
+    data: XOR<InstallmentDetailUpdateWithoutFeeStructuresInput, InstallmentDetailUncheckedUpdateWithoutFeeStructuresInput>
+  }
+
+  export type InstallmentDetailUpdateWithoutFeeStructuresInput = {
+    number?: IntFieldUpdateOperationsInput | number
+    amount?: FloatFieldUpdateOperationsInput | number
+    CourseFeeStructure?: CourseFeeStructureUpdateOneRequiredWithoutInstallmentsNestedInput
+  }
+
+  export type InstallmentDetailUncheckedUpdateWithoutFeeStructuresInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    CourseFeeStructureId?: IntFieldUpdateOperationsInput | number
+    number?: IntFieldUpdateOperationsInput | number
+    amount?: FloatFieldUpdateOperationsInput | number
   }
 
   export type StudentFeeUpsertWithWhereUniqueWithoutFeeStructureInput = {
@@ -59283,8 +59583,10 @@ export namespace Prisma {
   export type FeeStructureCreateWithoutStudentFeesInput = {
     totalAmount: number
     paymentType: $Enums.PaymentType
+    installmentCount?: number | null
     student: StudentCreateNestedOneWithoutFeeStructuresInput
     course: CourseCreateNestedOneWithoutFeeStructuresInput
+    installment?: InstallmentDetailCreateNestedOneWithoutFeeStructuresInput
     clientAdmin: ClientAdminCreateNestedOneWithoutFeeStructuresInput
   }
 
@@ -59294,6 +59596,8 @@ export namespace Prisma {
     courseId: number
     totalAmount: number
     paymentType: $Enums.PaymentType
+    installmentCount?: number | null
+    installmentTypeId?: number | null
     clientAdminId: string
   }
 
@@ -59586,8 +59890,10 @@ export namespace Prisma {
   export type FeeStructureUpdateWithoutStudentFeesInput = {
     totalAmount?: FloatFieldUpdateOperationsInput | number
     paymentType?: EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
+    installmentCount?: NullableIntFieldUpdateOperationsInput | number | null
     student?: StudentUpdateOneRequiredWithoutFeeStructuresNestedInput
     course?: CourseUpdateOneRequiredWithoutFeeStructuresNestedInput
+    installment?: InstallmentDetailUpdateOneWithoutFeeStructuresNestedInput
     clientAdmin?: ClientAdminUpdateOneRequiredWithoutFeeStructuresNestedInput
   }
 
@@ -59597,6 +59903,8 @@ export namespace Prisma {
     courseId?: IntFieldUpdateOperationsInput | number
     totalAmount?: FloatFieldUpdateOperationsInput | number
     paymentType?: EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
+    installmentCount?: NullableIntFieldUpdateOperationsInput | number | null
+    installmentTypeId?: NullableIntFieldUpdateOperationsInput | number | null
     clientAdminId?: StringFieldUpdateOperationsInput | string
   }
 
@@ -63332,6 +63640,8 @@ export namespace Prisma {
     courseId: number
     totalAmount: number
     paymentType: $Enums.PaymentType
+    installmentCount?: number | null
+    installmentTypeId?: number | null
   }
 
   export type StudentFeeCreateManyClientAdminInput = {
@@ -63450,8 +63760,7 @@ export namespace Prisma {
     id?: number
     courseId: number
     totalAmount: number
-    paymentType: $Enums.PaymentType
-    installmentCount?: number | null
+    paymentType?: CourseFeeStructureCreatepaymentTypeInput | string[]
   }
 
   export type RoleUserUpdateWithoutClientAdminInput = {
@@ -63858,8 +64167,10 @@ export namespace Prisma {
   export type FeeStructureUpdateWithoutClientAdminInput = {
     totalAmount?: FloatFieldUpdateOperationsInput | number
     paymentType?: EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
+    installmentCount?: NullableIntFieldUpdateOperationsInput | number | null
     student?: StudentUpdateOneRequiredWithoutFeeStructuresNestedInput
     course?: CourseUpdateOneRequiredWithoutFeeStructuresNestedInput
+    installment?: InstallmentDetailUpdateOneWithoutFeeStructuresNestedInput
     studentFees?: StudentFeeUpdateManyWithoutFeeStructureNestedInput
   }
 
@@ -63869,6 +64180,8 @@ export namespace Prisma {
     courseId?: IntFieldUpdateOperationsInput | number
     totalAmount?: FloatFieldUpdateOperationsInput | number
     paymentType?: EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
+    installmentCount?: NullableIntFieldUpdateOperationsInput | number | null
+    installmentTypeId?: NullableIntFieldUpdateOperationsInput | number | null
     studentFees?: StudentFeeUncheckedUpdateManyWithoutFeeStructureNestedInput
   }
 
@@ -63878,6 +64191,8 @@ export namespace Prisma {
     courseId?: IntFieldUpdateOperationsInput | number
     totalAmount?: FloatFieldUpdateOperationsInput | number
     paymentType?: EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
+    installmentCount?: NullableIntFieldUpdateOperationsInput | number | null
+    installmentTypeId?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
   export type StudentFeeUpdateWithoutClientAdminInput = {
@@ -64220,8 +64535,7 @@ export namespace Prisma {
 
   export type CourseFeeStructureUpdateWithoutClientAdminInput = {
     totalAmount?: FloatFieldUpdateOperationsInput | number
-    paymentType?: EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
-    installmentCount?: NullableIntFieldUpdateOperationsInput | number | null
+    paymentType?: CourseFeeStructureUpdatepaymentTypeInput | string[]
     course?: CourseUpdateOneRequiredWithoutCourseFeeStructureNestedInput
     installments?: InstallmentDetailUpdateManyWithoutCourseFeeStructureNestedInput
   }
@@ -64230,8 +64544,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     courseId?: IntFieldUpdateOperationsInput | number
     totalAmount?: FloatFieldUpdateOperationsInput | number
-    paymentType?: EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
-    installmentCount?: NullableIntFieldUpdateOperationsInput | number | null
+    paymentType?: CourseFeeStructureUpdatepaymentTypeInput | string[]
     installments?: InstallmentDetailUncheckedUpdateManyWithoutCourseFeeStructureNestedInput
   }
 
@@ -64239,8 +64552,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     courseId?: IntFieldUpdateOperationsInput | number
     totalAmount?: FloatFieldUpdateOperationsInput | number
-    paymentType?: EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
-    installmentCount?: NullableIntFieldUpdateOperationsInput | number | null
+    paymentType?: CourseFeeStructureUpdatepaymentTypeInput | string[]
   }
 
   export type FollowUpCreateManyEnquiryInput = {
@@ -64306,6 +64618,8 @@ export namespace Prisma {
     courseId: number
     totalAmount: number
     paymentType: $Enums.PaymentType
+    installmentCount?: number | null
+    installmentTypeId?: number | null
     clientAdminId: string
   }
 
@@ -64462,7 +64776,9 @@ export namespace Prisma {
   export type FeeStructureUpdateWithoutStudentInput = {
     totalAmount?: FloatFieldUpdateOperationsInput | number
     paymentType?: EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
+    installmentCount?: NullableIntFieldUpdateOperationsInput | number | null
     course?: CourseUpdateOneRequiredWithoutFeeStructuresNestedInput
+    installment?: InstallmentDetailUpdateOneWithoutFeeStructuresNestedInput
     studentFees?: StudentFeeUpdateManyWithoutFeeStructureNestedInput
     clientAdmin?: ClientAdminUpdateOneRequiredWithoutFeeStructuresNestedInput
   }
@@ -64472,6 +64788,8 @@ export namespace Prisma {
     courseId?: IntFieldUpdateOperationsInput | number
     totalAmount?: FloatFieldUpdateOperationsInput | number
     paymentType?: EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
+    installmentCount?: NullableIntFieldUpdateOperationsInput | number | null
+    installmentTypeId?: NullableIntFieldUpdateOperationsInput | number | null
     clientAdminId?: StringFieldUpdateOperationsInput | string
     studentFees?: StudentFeeUncheckedUpdateManyWithoutFeeStructureNestedInput
   }
@@ -64481,6 +64799,8 @@ export namespace Prisma {
     courseId?: IntFieldUpdateOperationsInput | number
     totalAmount?: FloatFieldUpdateOperationsInput | number
     paymentType?: EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
+    installmentCount?: NullableIntFieldUpdateOperationsInput | number | null
+    installmentTypeId?: NullableIntFieldUpdateOperationsInput | number | null
     clientAdminId?: StringFieldUpdateOperationsInput | string
   }
 
@@ -64763,6 +65083,8 @@ export namespace Prisma {
     studentId: number
     totalAmount: number
     paymentType: $Enums.PaymentType
+    installmentCount?: number | null
+    installmentTypeId?: number | null
     clientAdminId: string
   }
 
@@ -64893,7 +65215,9 @@ export namespace Prisma {
   export type FeeStructureUpdateWithoutCourseInput = {
     totalAmount?: FloatFieldUpdateOperationsInput | number
     paymentType?: EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
+    installmentCount?: NullableIntFieldUpdateOperationsInput | number | null
     student?: StudentUpdateOneRequiredWithoutFeeStructuresNestedInput
+    installment?: InstallmentDetailUpdateOneWithoutFeeStructuresNestedInput
     studentFees?: StudentFeeUpdateManyWithoutFeeStructureNestedInput
     clientAdmin?: ClientAdminUpdateOneRequiredWithoutFeeStructuresNestedInput
   }
@@ -64903,6 +65227,8 @@ export namespace Prisma {
     studentId?: IntFieldUpdateOperationsInput | number
     totalAmount?: FloatFieldUpdateOperationsInput | number
     paymentType?: EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
+    installmentCount?: NullableIntFieldUpdateOperationsInput | number | null
+    installmentTypeId?: NullableIntFieldUpdateOperationsInput | number | null
     clientAdminId?: StringFieldUpdateOperationsInput | string
     studentFees?: StudentFeeUncheckedUpdateManyWithoutFeeStructureNestedInput
   }
@@ -64912,6 +65238,8 @@ export namespace Prisma {
     studentId?: IntFieldUpdateOperationsInput | number
     totalAmount?: FloatFieldUpdateOperationsInput | number
     paymentType?: EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
+    installmentCount?: NullableIntFieldUpdateOperationsInput | number | null
+    installmentTypeId?: NullableIntFieldUpdateOperationsInput | number | null
     clientAdminId?: StringFieldUpdateOperationsInput | string
   }
 
@@ -65177,12 +65505,14 @@ export namespace Prisma {
   export type InstallmentDetailUpdateWithoutCourseFeeStructureInput = {
     number?: IntFieldUpdateOperationsInput | number
     amount?: FloatFieldUpdateOperationsInput | number
+    feeStructures?: FeeStructureUpdateManyWithoutInstallmentNestedInput
   }
 
   export type InstallmentDetailUncheckedUpdateWithoutCourseFeeStructureInput = {
     id?: IntFieldUpdateOperationsInput | number
     number?: IntFieldUpdateOperationsInput | number
     amount?: FloatFieldUpdateOperationsInput | number
+    feeStructures?: FeeStructureUncheckedUpdateManyWithoutInstallmentNestedInput
   }
 
   export type InstallmentDetailUncheckedUpdateManyWithoutCourseFeeStructureInput = {
@@ -65588,6 +65918,47 @@ export namespace Prisma {
     studentId?: IntFieldUpdateOperationsInput | number
     pcNumber?: IntFieldUpdateOperationsInput | number
     assignedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    clientAdminId?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type FeeStructureCreateManyInstallmentInput = {
+    id?: number
+    studentId: number
+    courseId: number
+    totalAmount: number
+    paymentType: $Enums.PaymentType
+    installmentCount?: number | null
+    clientAdminId: string
+  }
+
+  export type FeeStructureUpdateWithoutInstallmentInput = {
+    totalAmount?: FloatFieldUpdateOperationsInput | number
+    paymentType?: EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
+    installmentCount?: NullableIntFieldUpdateOperationsInput | number | null
+    student?: StudentUpdateOneRequiredWithoutFeeStructuresNestedInput
+    course?: CourseUpdateOneRequiredWithoutFeeStructuresNestedInput
+    studentFees?: StudentFeeUpdateManyWithoutFeeStructureNestedInput
+    clientAdmin?: ClientAdminUpdateOneRequiredWithoutFeeStructuresNestedInput
+  }
+
+  export type FeeStructureUncheckedUpdateWithoutInstallmentInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    studentId?: IntFieldUpdateOperationsInput | number
+    courseId?: IntFieldUpdateOperationsInput | number
+    totalAmount?: FloatFieldUpdateOperationsInput | number
+    paymentType?: EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
+    installmentCount?: NullableIntFieldUpdateOperationsInput | number | null
+    clientAdminId?: StringFieldUpdateOperationsInput | string
+    studentFees?: StudentFeeUncheckedUpdateManyWithoutFeeStructureNestedInput
+  }
+
+  export type FeeStructureUncheckedUpdateManyWithoutInstallmentInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    studentId?: IntFieldUpdateOperationsInput | number
+    courseId?: IntFieldUpdateOperationsInput | number
+    totalAmount?: FloatFieldUpdateOperationsInput | number
+    paymentType?: EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
+    installmentCount?: NullableIntFieldUpdateOperationsInput | number | null
     clientAdminId?: StringFieldUpdateOperationsInput | string
   }
 

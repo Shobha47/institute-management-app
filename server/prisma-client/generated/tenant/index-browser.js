@@ -241,7 +241,6 @@ exports.Prisma.CourseFeeStructureScalarFieldEnum = {
   courseId: 'courseId',
   totalAmount: 'totalAmount',
   paymentType: 'paymentType',
-  installmentCount: 'installmentCount',
   clientAdminId: 'clientAdminId'
 };
 
@@ -338,6 +337,8 @@ exports.Prisma.FeeStructureScalarFieldEnum = {
   courseId: 'courseId',
   totalAmount: 'totalAmount',
   paymentType: 'paymentType',
+  installmentCount: 'installmentCount',
+  installmentTypeId: 'installmentTypeId',
   clientAdminId: 'clientAdminId'
 };
 
