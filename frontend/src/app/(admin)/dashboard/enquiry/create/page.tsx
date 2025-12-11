@@ -72,10 +72,7 @@ export default function EnquiryForm() {
     { code: "AU", label: "+61" },
   ];
   const firstInputRef = useRef<HTMLInputElement>(null);
-
-  useEffect(() => {
-    firstInputRef.current?.focus();
-  }, []);
+  const jumpInputRef = useRef<HTMLInputElement>(null);
 
   // 🟢 Restore data from Zustand when page opens
   useEffect(() => {
@@ -84,6 +81,25 @@ export default function EnquiryForm() {
         ...prev,
         ...form, // merge stored values
       }));
+    }
+  }, []);
+
+  useEffect(() => {
+    if (Object.values(form).length > 0) {
+      console.log("JUMPINPTREF");
+      console.log(
+        "JUMPINPTREF",
+        Object.values(form) !== null,
+        Object.values(form),
+        Object.values(form).length >= 0,
+      );
+      jumpInputRef.current?.focus();
+    } else {
+      console.log("firstInputRef", !Object.values(form) !== null);
+
+      console.log("firstInputRef");
+
+      firstInputRef.current?.focus();
     }
   }, []);
 
@@ -148,14 +164,6 @@ export default function EnquiryForm() {
       contact: "",
     }));
   };
-
-  const options = [
-    { value: "linkedin", label: "LinkedIn" },
-    { value: "indeed", label: "Indeed" },
-    { value: "instagram", label: "Instagram" },
-    { value: "other", label: "Other" },
-  ];
-
   const validate = () => {
     const newErrors: Partial<EnquiryData> = {};
 
@@ -243,6 +251,7 @@ export default function EnquiryForm() {
       source: "",
       contact: "",
     });
+    firstInputRef.current?.focus();
   };
 
   const handleEnter = (e: React.KeyboardEvent<HTMLElement>) => {
@@ -421,6 +430,7 @@ export default function EnquiryForm() {
             <Label>Select Course </Label>
             <div className="relative" data-master="course">
               <Select
+                ref={jumpInputRef}
                 options={courseList.map((course) => ({
                   label: course.name,
                   value: course.name,

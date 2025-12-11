@@ -26,7 +26,9 @@ export default function BatchTable() {
   const labs = useSelector((state: RootState) => state.lab.labs);
   const [loading, setLoading] = useState<boolean>(false);
   const [sortField, setSortField] = useState("createdAt");
-  const [leadStatus, setLeadStatus] = useState<"HOT" | "WARM" | "COLD" | null>(null);
+  const [leadStatus, setLeadStatus] = useState<"HOT" | "WARM" | "COLD" | null>(
+    null,
+  );
   const [sortOrder, setSortOrder] = useState<"asc" | "desc">("desc");
   // 1. Separate state to track immediate input changes
   const [searchInput, setSearchInput] = useState("");
@@ -46,24 +48,24 @@ export default function BatchTable() {
   //           e.preventDefault();
   //           setShowForm(!showForm);
   //           break;
-  
+
   //         // case "F4":
   //         //   e.preventDefault();
   //         //   router.push("/dashboard/batch");
   //         //   break;
-  
+
   //         // case "F8":
   //         //   e.preventDefault();
   //         //   router.push("/dashboard/lab");
   //         //   break;
-  
+
   //         // case "F9":
   //         //   e.preventDefault();
   //         //   router.push("/dashboard/course");
   //         //   break;
   //       }
   //     };
-  
+
   //     window.addEventListener("keydown", handleKeyDown);
   //     return () => window.removeEventListener("keydown", handleKeyDown);
   //   }, []);
@@ -80,7 +82,7 @@ export default function BatchTable() {
   //         setShowForm(false);
   //       }
   //       };
-      
+
   //       window.addEventListener("keydown", handleKeyDown);
   //       return () => window.removeEventListener("keydown", handleKeyDown);
   //     }, []);
@@ -118,17 +120,6 @@ export default function BatchTable() {
           leadStatus, // 👈 Add this
         });
 
-        const responseLab = await getLab({
-          token,
-          page: currentPage,
-          limit: 10,
-          search: searchQuery,
-          sortField,
-          sortOrder,
-          leadStatus, // 👈 Add this
-        });
-
-        dispatch(setLab(responseLab.labs));
         dispatch(setBatches(response.batch || []));
         setTotalPages(response.totalPages || 1);
       } catch (error) {
@@ -141,7 +132,35 @@ export default function BatchTable() {
     fetchData();
   }, [currentPage, searchQuery, sortField, sortOrder, leadStatus]);
 
-  console.log("Query data:", currentPage, searchQuery, totalPages)
+  useEffect(() => {
+    const fetchLab = async () => {
+      const token = sessionStorage.getItem("token");
+      if (!token) {
+        console.error("Token missing from sessionStorage");
+        return;
+      }
+
+      setLoading(true);
+      try {
+        const responseLab = await getLab({
+          token,
+          page: currentPage,
+          limit: 10,
+          search: searchQuery,
+          sortField,
+          sortOrder,
+          leadStatus, // 👈 Add this
+        });
+
+        dispatch(setLab(responseLab.labs));
+      } catch (error) {
+        console.error("ERROR IN FETCHING LAB DATA IN BATCHTABLE");
+      }
+    };
+    fetchLab();
+  }, [totalPages]);
+
+  console.log("Query data:", currentPage, searchQuery, totalPages);
 
   // const handleSearchChange = (e: ChangeEvent<HTMLInputElement>) => {
   //   setSearchQuery(e.target.value);
@@ -161,7 +180,7 @@ export default function BatchTable() {
     setShowForm(!showForm);
   };
 
-  const handleCloseModal = () => {       
+  const handleCloseModal = () => {
     setShowForm(false);
   };
 
@@ -169,12 +188,13 @@ export default function BatchTable() {
     const order = field === sortField && sortOrder === "asc" ? "desc" : "asc";
     setSortField(field);
     setSortOrder(order);
-    setLeadStatus(leadStatus)
+    setLeadStatus(leadStatus);
   };
 
   const handleLeadStatus = (field: string) => {
     const currentIndex = leadStatusOptions.indexOf(leadStatus);
-    const nextStatus = leadStatusOptions[(currentIndex + 1) % leadStatusOptions.length];
+    const nextStatus =
+      leadStatusOptions[(currentIndex + 1) % leadStatusOptions.length];
     setLeadStatus(nextStatus);
     setCurrentPage(1); // Reset pagination on status change
   };

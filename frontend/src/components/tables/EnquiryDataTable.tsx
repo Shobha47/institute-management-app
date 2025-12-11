@@ -317,7 +317,7 @@ export default function EnquiryDataTable({
                     </span>
                   </button>
                 </TableCell>
-                <TableCell
+                {/* <TableCell
                   isHeader
                   className="text-theme-xs px-5 py-3 text-start font-medium text-gray-500 dark:text-gray-400"
                 >
@@ -333,7 +333,7 @@ export default function EnquiryDataTable({
                         : "▼"}
                     </span>
                   </button>
-                </TableCell>
+                </TableCell> */}
                 <ShowForRoles allowedRoles={["ADMIN", "FACULTY"]}>
                   <TableCell
                     isHeader
@@ -352,7 +352,7 @@ export default function EnquiryDataTable({
                   isHeader
                   className="text-theme-xs px-5 py-3 text-start font-medium text-gray-500 dark:text-gray-400"
                 >
-                  Update
+                  Edit
                 </TableCell>
               </TableRow>
             </TableHeader>
@@ -413,14 +413,13 @@ export default function EnquiryDataTable({
                         {item.leadStatus}
                       </Badge>
                     </TableCell>
-                    <TableCell className="text-theme-sm px-5 py-3 text-start text-gray-500 dark:text-gray-400">
-                      {/* {new Date(item.createdAt).toISOString().split("T")[0]} */}
+                    {/* <TableCell className="text-theme-sm px-5 py-3 text-start text-gray-500 dark:text-gray-400">
                       {new Date(item.createdAt).toLocaleDateString("en-US", {
                         year: "numeric",
                         month: "short",
                         day: "numeric",
                       })}
-                    </TableCell>
+                    </TableCell> */}
 
                     <ShowForRoles allowedRoles={["ADMIN", "FACULTY"]}>
                       <TableCell className="text-theme-sm px-5 py-3 text-gray-500 dark:text-gray-400">
@@ -436,7 +435,7 @@ export default function EnquiryDataTable({
                     </ShowForRoles>
 
                     <TableCell className="text-theme-sm px-5 py-3 text-gray-500 dark:text-gray-400">
-                      <div className="flex gap-2">
+                      <div className="flex gap-3">
                         {/* 🟢 WON Button */}
                         {/* <Button
                           size="sm"
@@ -472,7 +471,7 @@ export default function EnquiryDataTable({
                             item.leadStatus === "WON" ||
                             item.leadStatus === "WARM"
                           }
-                          className="rounded bg-gray-600 text-[12px]"
+                          className="rounded bg-gray-200 text-[10px]"
                           content="WON"
                         >
                           <span
@@ -495,7 +494,38 @@ export default function EnquiryDataTable({
                               item.leadStatus === "WARM"
                             }
                           >
-                            <TaskIcon />
+                            {/* <TaskIcon /> */}
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              x="0px"
+                              y="0px"
+                              width="24"
+                              height="24"
+                              viewBox="0,0,256,256"
+                            >
+                              <g
+                                fill="#1cc24c"
+                                fillRule="nonzero"
+                                stroke="none"
+                                strokeWidth="1"
+                                strokeLinecap="butt"
+                                strokeLinejoin="miter"
+                                strokeMiterlimit="10"
+                                strokeDasharray=""
+                                strokeDashoffset="0"
+                                fontFamily="none"
+                                fontWeight="none"
+                                fontSize="none"
+                              >
+                                <g transform="scale(10.66667,10.66667)">
+                                  <path
+                                    d="M5.3,10.8c-1,-1 -2.6,-1 -3.5,0c-0.9,1 -1,2.6 0,3.5l4.6,4.6c1.4,1.4 3.8,1.4 5.2,0l0.9,-0.9z"
+                                    opacity="0.35"
+                                  ></path>
+                                  <path d="M22.3,4.7c-1,-1 -2.6,-1 -3.5,0l-9.8,9.8l3.5,3.5l9.7,-9.7c1,-1 1,-2.6 0.1,-3.6z"></path>
+                                </g>
+                              </g>
+                            </svg>
                           </span>
                         </Tooltip>
 
@@ -504,12 +534,12 @@ export default function EnquiryDataTable({
                             item.leadStatus === "WON" ||
                             item.leadStatus === "WARM"
                           }
-                          className="rounded bg-gray-600 text-[12px]"
+                          className="rounded bg-gray-200 text-[10px]"
                           color="danger"
                           content="HOLD"
                         >
                           <span
-                            className={`text-lg text-yellow-600 active:opacity-50 dark:text-yellow-200 ${
+                            className={`text-lg text-yellow-400 active:opacity-50 dark:text-yellow-200 ${
                               item.leadStatus === "WON" ||
                               item.leadStatus === "WARM"
                                 ? "pointer-events-none cursor-not-allowed opacity-50"
@@ -528,7 +558,22 @@ export default function EnquiryDataTable({
                               item.leadStatus === "WARM"
                             }
                           >
-                            <TrashBinIcon />
+                            {/* <TrashBinIcon /> */}
+                            <svg
+                              width="22"
+                              height="22"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              xmlns="http://www.w3.org/2000/svg"
+                            >
+                              <path
+                                d="M12 8.00008V12.0001M12 16.0001H12.01M3 7.94153V16.0586C3 16.4013 3 16.5726 3.05048 16.7254C3.09515 16.8606 3.16816 16.9847 3.26463 17.0893C3.37369 17.2077 3.52345 17.2909 3.82297 17.4573L11.223 21.5684C11.5066 21.726 11.6484 21.8047 11.7985 21.8356C11.9315 21.863 12.0685 21.863 12.2015 21.8356C12.3516 21.8047 12.4934 21.726 12.777 21.5684L20.177 17.4573C20.4766 17.2909 20.6263 17.2077 20.7354 17.0893C20.8318 16.9847 20.9049 16.8606 20.9495 16.7254C21 16.5726 21 16.4013 21 16.0586V7.94153C21 7.59889 21 7.42756 20.9495 7.27477C20.9049 7.13959 20.8318 7.01551 20.7354 6.91082C20.6263 6.79248 20.4766 6.70928 20.177 6.54288L12.777 2.43177C12.4934 2.27421 12.3516 2.19543 12.2015 2.16454C12.0685 2.13721 11.9315 2.13721 11.7985 2.16454C11.6484 2.19543 11.5066 2.27421 11.223 2.43177L3.82297 6.54288C3.52345 6.70928 3.37369 6.79248 3.26463 6.91082C3.16816 7.01551 3.09515 7.13959 3.05048 7.27477C3 7.42756 3 7.59889 3 7.94153Z"
+                                stroke="currentColor"
+                                strokeWidth="2"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                              />
+                            </svg>
                           </span>
                         </Tooltip>
 
@@ -537,7 +582,7 @@ export default function EnquiryDataTable({
                             item.leadStatus === "WON" ||
                             item.leadStatus === "WARM"
                           }
-                          className="rounded bg-gray-600 text-[12px]"
+                          className="rounded bg-gray-200 text-[10px]"
                           content="LOST"
                         >
                           <span
@@ -556,7 +601,22 @@ export default function EnquiryDataTable({
                               handleLostEnquiryHandler(item.id);
                             }}
                           >
-                            <PencilIcon />
+                            {/* <PencilIcon /> */}
+                            <svg
+                              width="22"
+                              height="22"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              xmlns="http://www.w3.org/2000/svg"
+                            >
+                              <path
+                                d="M14 2.26953V6.40007C14 6.96012 14 7.24015 14.109 7.45406C14.2049 7.64222 14.3578 7.7952 14.546 7.89108C14.7599 8.00007 15.0399 8.00007 15.6 8.00007H19.7305M9.5 12L14.5 17M14.5 12L9.5 17M14 2H8.8C7.11984 2 6.27976 2 5.63803 2.32698C5.07354 2.6146 4.6146 3.07354 4.32698 3.63803C4 4.27976 4 5.11984 4 6.8V17.2C4 18.8802 4 19.7202 4.32698 20.362C4.6146 20.9265 5.07354 21.3854 5.63803 21.673C6.27976 22 7.11984 22 8.8 22H15.2C16.8802 22 17.7202 22 18.362 21.673C18.9265 21.3854 19.3854 20.9265 19.673 20.362C20 19.7202 20 18.8802 20 17.2V8L14 2Z"
+                                stroke="currentColor"
+                                strokeWidth="2"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                              />
+                            </svg>
                           </span>
                         </Tooltip>
                       </div>
@@ -564,7 +624,7 @@ export default function EnquiryDataTable({
 
                     <TableCell className="text-theme-sm px-5 py-3 text-gray-500 dark:text-gray-400">
                       <Tooltip
-                        className="rounded bg-gray-600 text-[12px]"
+                        className="rounded bg-gray-200 text-[10px]"
                         content="Edit Enquiry"
                       >
                         <span
@@ -586,7 +646,22 @@ export default function EnquiryDataTable({
                             item.leadStatus === "WARM"
                           }
                         >
-                          <PencilIcon />
+                          {/* <PencilIcon /> */}
+                          <svg
+                            width="22"
+                            height="22"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path
+                              d="M21 18L19.9999 19.094C19.4695 19.6741 18.7502 20 18.0002 20C17.2501 20 16.5308 19.6741 16.0004 19.094C15.4693 18.5151 14.75 18.1901 14.0002 18.1901C13.2504 18.1901 12.5312 18.5151 12 19.094M3.00003 20H4.67457C5.16376 20 5.40835 20 5.63852 19.9447C5.84259 19.8957 6.03768 19.8149 6.21663 19.7053C6.41846 19.5816 6.59141 19.4086 6.93732 19.0627L19.5001 6.49998C20.3285 5.67156 20.3285 4.32841 19.5001 3.49998C18.6716 2.67156 17.3285 2.67156 16.5001 3.49998L3.93729 16.0627C3.59139 16.4086 3.41843 16.5816 3.29475 16.7834C3.18509 16.9624 3.10428 17.1574 3.05529 17.3615C3.00003 17.5917 3.00003 17.8363 3.00003 18.3255V20Z"
+                              stroke="currentColor"
+                              strokeWidth="2"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            />
+                          </svg>
                         </span>
                       </Tooltip>
                     </TableCell>

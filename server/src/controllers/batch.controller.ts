@@ -1,4 +1,4 @@
-import { Request, Response } from 'express';
+import { Request, Response } from "express";
 
 export async function addBatchController(req: Request, res: Response) {
   const { name, labTimeSlotId, facultyId } = req.body;
@@ -11,29 +11,29 @@ export async function addBatchController(req: Request, res: Response) {
     const tenantPrisma = req.tenantPrisma;
     const user = req.user;
 
-    if (!tenantPrisma || !user || typeof user === 'string') {
-      return res.status(401).json({ error: 'Unauthorized request' });
+    if (!tenantPrisma || !user || typeof user === "string") {
+      return res.status(401).json({ error: "Unauthorized request" });
     }
 
     const clientAdmin = await tenantPrisma.clientAdmin.findUnique({
-      where: { email: user.email }
+      where: { email: user.email },
     });
 
     if (!clientAdmin) {
-      return res.status(404).json({ error: 'Client admin not found' });
+      return res.status(404).json({ error: "Client admin not found" });
     }
 
     // ✅ Check existing batch for same timeslot
     const existing = await tenantPrisma.batch.findFirst({
       where: {
         labTimeSlotId,
-        clientAdminId: clientAdmin.id
-      }
+        clientAdminId: clientAdmin.id,
+      },
     });
 
     if (existing) {
       return res.status(409).json({
-        error: "Batch already exists for this lab and time slot ❌"
+        error: "Batch already exists for this lab and time slot ❌",
       });
     }
 
@@ -42,7 +42,7 @@ export async function addBatchController(req: Request, res: Response) {
         name,
         labTimeSlot: { connect: { id: labTimeSlotId } },
         faculty: facultyId ? { connect: { id: facultyId } } : undefined,
-        clientAdmin: { connect: { id: clientAdmin.id } }
+        clientAdmin: { connect: { id: clientAdmin.id } },
       },
       include: {
         labTimeSlot: true,
@@ -51,23 +51,22 @@ export async function addBatchController(req: Request, res: Response) {
           include: {
             course: true,
             batch: true,
-          }
-        }
-      }
+          },
+        },
+      },
     });
 
     return res.status(201).json({
       message: "Batch created successfully ✅",
-      batch
+      batch,
     });
-
   } catch (err: any) {
     console.error("Error creating batch:", err);
 
     // ✅ Prisma unique constraint error friendly response
     if (err.code === "P2002") {
       return res.status(409).json({
-        error: "Batch already exists for this lab and time slot ❌"
+        error: "Batch already exists for this lab and time slot ❌",
       });
     }
 
@@ -76,7 +75,6 @@ export async function addBatchController(req: Request, res: Response) {
 }
 
 export async function getBatchController(req: Request, res: Response) {
-
   try {
     // 1. Use values injected by middleware
     const tenantPrisma = req.tenantPrisma;
@@ -84,12 +82,11 @@ export async function getBatchController(req: Request, res: Response) {
 
     console.log("Get tenant user in getFacultyController", user);
 
-
-    if (!tenantPrisma || !user || typeof user === 'string') {
-      return res.status(401).json({ error: 'Unauthorized request' });
+    if (!tenantPrisma || !user || typeof user === "string") {
+      return res.status(401).json({ error: "Unauthorized request" });
     }
 
-    const email = user.email;   
+    const email = user.email;
 
     // 2. Get client admin (we assume there's only one per tenant for now)
     // const clientAdmin = await tenantPrisma.clientAdmin.findUnique({ where: { email: email } });
@@ -102,7 +99,7 @@ export async function getBatchController(req: Request, res: Response) {
     // 2. Get client admin (we assume there's only one per tenant for now)
     const allClientAdmin = await tenantPrisma.clientAdmin.findMany();
     if (!allClientAdmin) {
-      return res.status(404).json({ error: 'Client admin not found' });
+      return res.status(404).json({ error: "Client admin not found" });
     }
 
     console.log("get allClientAdmin in getFacultyController:", allClientAdmin);
@@ -113,7 +110,7 @@ export async function getBatchController(req: Request, res: Response) {
       limit,
       search,
       sortField, // default sort by created date
-      sortOrder,       // default descending
+      sortOrder, // default descending
       leadStatus, // 👈 Add this
     } = req.query;
 
@@ -127,14 +124,11 @@ export async function getBatchController(req: Request, res: Response) {
     const limitNum = parseInt(limit as string, 10) || 10;
     const skip = (pageNum - 1) * limitNum;
 
-
     // ✅ Build search filter
     const where: any = {};
     if (search) {
       where.OR = [
         { name: { contains: search, mode: "insensitive" } },
-        { email: { contains: search, mode: "insensitive" } },
-        { contact: { contains: search, mode: "insensitive" } },
         // Add more searchable fields as needed
       ];
     }
@@ -156,23 +150,29 @@ export async function getBatchController(req: Request, res: Response) {
         studentCourses: {
           include: {
             student: true,
-            course: true
+            course: true,
           },
         },
         batchCourses: {
           include: {
             course: true,
             batch: true,
-          }
+          },
         },
         labTimeSlot: true,
-      }
+      },
     });
 
     // ✅ Total count (for frontend pagination)
     const totalPages = await tenantPrisma.batch.count({ where });
 
-    console.log("Faculty Fetched Successfully", batch, totalPages, pageNum, limitNum);
+    console.log(
+      "Faculty Fetched Successfully",
+      batch,
+      totalPages,
+      pageNum,
+      limitNum
+    );
 
     return res.status(200).json({
       message: "Faculty fetched successfully",
@@ -184,7 +184,7 @@ export async function getBatchController(req: Request, res: Response) {
 
     //return res.status(201).json({ message: 'Enquiry Fetched successfully', enquiry });
   } catch (err) {
-    console.error('Error Fetched Faculty:', err);
-    return res.status(500).json({ error: 'Internal server error' });
+    console.error("Error Fetched Faculty:", err);
+    return res.status(500).json({ error: "Internal server error" });
   }
 }

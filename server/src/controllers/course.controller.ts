@@ -22,6 +22,8 @@ export async function addCourseToExistingStudent(req: Request, res: Response) {
     admissionDate, // 📅 Start date of course
     feeAmount, // 💵 New
     paymentType, // e.g., 'ONE_TIME' or 'INSTALLMENT'
+
+    installmentTypeId,
   } = req.body;
 
   const studentId = parseInt(req.body.studentId); // ✅ Fix type
@@ -33,7 +35,9 @@ export async function addCourseToExistingStudent(req: Request, res: Response) {
     studentId,
     admissionDate, // 📅 Start date of course
     feeAmount, // 💵 New
-    paymentType
+    paymentType,
+
+    installmentTypeId
   );
 
   if (
@@ -42,7 +46,8 @@ export async function addCourseToExistingStudent(req: Request, res: Response) {
     !admissionDate ||
     !batchId ||
     !feeAmount ||
-    !paymentType
+    !paymentType ||
+    !installmentTypeId
   ) {
     return res.status(400).json({ error: "Missing required fields" });
   }
@@ -171,6 +176,32 @@ export async function addCourseToExistingStudent(req: Request, res: Response) {
       });
     }
 
+    const courseFeeStructure = await tenantPrisma.courseFeeStructure.findUnique(
+      {
+        where: {
+          id: Number(courseId),
+        },
+        include: {
+          installments: {
+            where: {
+              id: Number(installmentTypeId),
+            },
+          },
+        },
+      }
+    );
+
+    console.log(
+      "GET CPURSE FEE STURCURE FOR STUDENT INPORTANT:",
+      courseFeeStructure
+    );
+
+    if (!courseFeeStructure) {
+      return res
+        .status(402)
+        .json({ message: "Course Fee Structure not Found!" });
+    }
+
     // 🔗 5. Attach student to course
     const studentCourse = await tenantPrisma.studentCourse.create({
       data: {
@@ -185,6 +216,8 @@ export async function addCourseToExistingStudent(req: Request, res: Response) {
       },
     });
 
+    console.log("GET STUDENT COURSE IN ADD COURSE TO STUDENT:", studentCourse);
+
     // 💰 6. Create FeeStructure
     const feeStructure = await tenantPrisma.feeStructure.create({
       data: {
@@ -193,6 +226,8 @@ export async function addCourseToExistingStudent(req: Request, res: Response) {
         totalAmount: parseFloat(feeAmount), // from req.body
         paymentType, // from req.body ('ONE_TIME' or 'INSTALLMENT')
         clientAdminId,
+
+        installmentTypeId: Number(installmentTypeId || null),
       },
     });
 
@@ -399,7 +434,7 @@ export async function updateCourseController(req: Request, res: Response) {
     description,
     totalAmount,
     paymentType,
-    installmentCount,
+    installments,
   } = req.body;
 
   const { id } = req.params;
@@ -409,7 +444,7 @@ export async function updateCourseController(req: Request, res: Response) {
       error: "name, durationWeeks, totalAmount & paymentType are required",
     });
   }
-  console.log("GET UPDATE COURSE DATA:", req.body);
+  console.log("GET UPDATE COURSE DATA In UPDATE COURSE CONTROLLER:", req.body);
 
   try {
     const tenantPrisma = req.tenantPrisma;
@@ -436,6 +471,9 @@ export async function updateCourseController(req: Request, res: Response) {
     const getFeeStructure = await tenantPrisma.courseFeeStructure.findUnique({
       where: {
         courseId: Number(id),
+      },
+      include: {
+        installments: true,
       },
     });
 
@@ -468,11 +506,59 @@ export async function updateCourseController(req: Request, res: Response) {
       },
     });
 
-    // console.log(
-    //   "GET UPDATED COURSE AND FE STRUCTURE:",
-    //   updateCourse,
-    //   feeStructure
-    // );
+    // await tenantPrisma.$transaction(async (tx) => {
+    //   if (paymentType.includes("INSTALLMENT") && installments.length >= 0) {
+    //     await tx.installmentDetail.updateMany({
+    //       where: {
+    //         CourseFeeStructureId: Number(feeStructure.id),
+    //       },
+    //       data: installments.map(
+    //         (i: { installment: Number; addAmount: Number }) => ({
+    //           CourseFeeStructureId: feeStructure.id,
+    //           number: Number(i.installment),
+    //           amount: Number(i.addAmount),
+    //         })
+    //       ),
+    //     });
+    //   }
+    // });
+
+    await tenantPrisma.$transaction(async (tx) => {
+      if (paymentType.includes("INSTALLMENT") && installments.length > 0) {
+        // Delete old installments
+        await tx.installmentDetail.deleteMany({
+          where: {
+            CourseFeeStructureId: Number(feeStructure.id),
+          },
+        });
+
+        // Insert new installments
+        await tx.installmentDetail.createMany({
+          data: installments.map((i: any) => ({
+            CourseFeeStructureId: feeStructure.id,
+            number: Number(i.installment),
+            amount: Number(i.addAmount),
+          })),
+        });
+      }
+    });
+
+    const getNewFeeStructure = await tenantPrisma.courseFeeStructure.findUnique(
+      {
+        where: {
+          courseId: course.id,
+        },
+        include: {
+          installments: true,
+        },
+      }
+    );
+
+    console.log(
+      "GET UPDATED COURSE DATA IN UPDATE COURES CONTROLLER NOW:",
+      course,
+      getNewFeeStructure
+    );
 
     return res.status(201).json({
       message: "Course created successfully ✅",

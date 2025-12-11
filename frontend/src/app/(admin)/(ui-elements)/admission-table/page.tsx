@@ -40,7 +40,7 @@ export default function AdmissionTable() {
 
   // 3. Debounce effect to update searchQuery only after user stops typing for 500ms
   // Update searchInput immediately on typing
-  const handleSearchChange = (e: ChangeEvent<HTMLInputElement>) => { 
+  const handleSearchChange = (e: ChangeEvent<HTMLInputElement>) => {
     setSearchInput(e.target.value);
   };
 
@@ -77,6 +77,27 @@ export default function AdmissionTable() {
           leadStatus, // 👈 Add this
         });
 
+        dispatch(setEnquiries(response.enquiry || []));
+        dispatch(setFilteredEnquiries(response.filteredEnquiries || []));
+        setTotalPages(response.totalPages || 1);
+      } catch (error) {
+        console.error("Error fetching enquiries:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchData();
+  }, [currentPage, searchQuery, sortField, sortOrder, leadStatus]);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      const token = sessionStorage.getItem("token");
+      if (!token) {
+        console.error("Token missing from sessionStorage");
+        return;
+      }
+      try {
         const responseCourse = await getCourse({
           token,
           page: currentPage,
@@ -100,19 +121,11 @@ export default function AdmissionTable() {
         });
 
         dispatch(setBatches(responseBatch.batch));
-
-        dispatch(setEnquiries(response.enquiry || []));
-        dispatch(setFilteredEnquiries(response.filteredEnquiries || []));
-        setTotalPages(response.totalPages || 1);
-      } catch (error) {
-        console.error("Error fetching enquiries:", error);
-      } finally {
-        setLoading(false);
-      }
+      } catch (error) {}
     };
 
     fetchData();
-  }, [currentPage, searchQuery, sortField, sortOrder, leadStatus]);
+  }, [totalPages]);
 
   console.log("Enquiry Query data:", currentPage, searchQuery, totalPages);
 

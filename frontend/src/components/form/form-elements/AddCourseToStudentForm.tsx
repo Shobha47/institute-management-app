@@ -27,6 +27,7 @@ interface NewCourseData {
   admissionDate: any;
   feeAmount: string;
   paymentType: string;
+  installmentTypeId: string;
 }
 
 export default function CourseForm({
@@ -46,6 +47,7 @@ export default function CourseForm({
     admissionDate: "",
     feeAmount: "",
     paymentType: "",
+    installmentTypeId: "",
   });
   const dispatch = useDispatch();
   const [facultyList, setFacultyList] = useState([]);
@@ -80,21 +82,8 @@ export default function CourseForm({
   ];
   console.log("useEffect triggered — studentDetails:", studentDetails);
 
-  const options = [
-    { value: "aadhar card", label: "Aadhar Card" },
-    { value: "pan card", label: "Pan Card" },
-    { value: "other", label: "Other" },
-  ];
-
-  const paymentTypeOption = [
-    { value: "ONE_TIME", label: "One Time" },
-    { value: "INSTALLMENT", label: "Installment" },
-  ];
-
-  const batchOptions = batch.map((b: any) => ({
-    value: b.id.toString(),
-    label: `${b.name} | ${b.labTimeSlot.startTime} - ${b.labTimeSlot.endTime} | PCs: ${b.labTimeSlot.availablePCs}`,
-  }));
+  const [paymentTypeOption, setpaymentTypeOption] = useState<any>([]);
+  const [installmentTypeOption, setInstallmentTypeOption] = useState<any>([]);
 
   const {
     data: courseData,
@@ -205,6 +194,62 @@ export default function CourseForm({
       ...prev,
       [field]: value,
     }));
+
+    // if (field === "courseId") {
+    //   const selectedCourse = courseList.find((c) => c.id.toString() === value);
+
+    //   console.log("Selected Course:", selectedCourse);
+
+    //   // ✅ Always set Fee + Payment Type if courseFeeStructure exists
+    //   if (selectedCourse?.courseFeeStructure) {
+    //     setpaymentTypeOption(selectedCourse.courseFeeStructure.paymentType);
+    //     setFilledCourseData((prev) => ({
+    //       ...prev,
+
+    //       feeAmount: installmentTypeOption.amount?.toString() || "",
+    //     }));
+    //   }
+    // }
+
+    if (field === "courseId") {
+      const selectedCourse = courseList.find((c) => c.id.toString() === value);
+
+      if (selectedCourse?.courseFeeStructure) {
+        const fee = selectedCourse.courseFeeStructure.totalAmount;
+        const paymentTypes = selectedCourse.courseFeeStructure.paymentType;
+        const installments = selectedCourse.courseFeeStructure.installments;
+
+        // ✅ Set payment type dropdown options
+        setpaymentTypeOption(paymentTypes || []);
+
+        console.log("GET SELECTED PAYMENTTUPE :", paymentTypeOption);
+
+        // ✅ Set installment dropdown options
+        setInstallmentTypeOption(installments || []);
+
+        // ✅ Auto-set default fee
+        setFilledCourseData((prev) => ({
+          ...prev,
+          feeAmount: fee?.toString() || "",
+          paymentType: "", // payment type unselected until user chooses
+          installmentTypeId: "", // clear installment
+        }));
+      }
+    }
+
+    if (field === "installmentTypeId") {
+      const selectedIns = installmentTypeOption.find(
+        (ins: any) => ins.id.toString() === value,
+      );
+
+      if (selectedIns) {
+        setFilledCourseData((prev) => ({
+          ...prev,
+          feeAmount: selectedIns.amount.toString(), // AUTO SET FEE
+        }));
+      }
+    }
+
     // Clear error on change
     setErrors((prev) => ({
       ...prev,
@@ -270,40 +315,42 @@ export default function CourseForm({
     //   setFilledEnquiryData(prev => ({ ...prev, batch: "" }));
     // }
 
+    // if (field === "courseId") {
+    //   const selectedCourse = courseList.find((c) => c.id.toString() === value);
+
+    //   // ✅ Auto Update Fee & Payment Type if courseFeeStructure is available
+    //   if (selectedCourse?.courseFeeStructure) {
+    //     setFilledCourseData((prev) => ({
+    //       ...prev,
+    //       feeAmount:
+    //         selectedCourse.courseFeeStructure.totalAmount?.toString() || "",
+    //       paymentType: selectedCourse.courseFeeStructure.paymentType || "",
+    //     }));
+    //   }
+    // }
+
     if (field === "courseId") {
       const selectedCourse = courseList.find((c) => c.id.toString() === value);
 
-      // // ✅ Set Batch List
-      // if (selectedCourse?.batches?.length) {
-      //   setBatchList(
-      //     selectedCourse.batches.map((b: any) => ({
-      //       value: b.id.toString(),
-      //       label: `${b.name} (${b.startTime} - ${b.endTime})`,
-      //     })),
-      //   );
-      // } else {
-      //   setBatchList([]);
-      // }
-
-      // // ✅ Set Faculty List
-      // if (selectedCourse?.faculties?.length) {
-      //   setFacultyList(
-      //     selectedCourse.faculties.map((f: any) => ({
-      //       value: f.id.toString(),
-      //       label: f.name,
-      //     })),
-      //   );
-      // } else {
-      //   setFacultyList([]);
-      // }
-
-      // ✅ Auto Update Fee & Payment Type if courseFeeStructure is available
       if (selectedCourse?.courseFeeStructure) {
+        const fee = selectedCourse.courseFeeStructure.totalAmount;
+        const paymentTypes = selectedCourse.courseFeeStructure.paymentType;
+        const installments = selectedCourse.courseFeeStructure.installments;
+
+        // ✅ Set payment type dropdown options
+        setpaymentTypeOption(paymentTypes || []);
+
+        console.log("GET SELECTED PAYMENTTUPE :", paymentTypeOption);
+
+        // ✅ Set installment dropdown options
+        setInstallmentTypeOption(installments || []);
+
+        // ✅ Auto-set default fee
         setFilledCourseData((prev) => ({
           ...prev,
-          feeAmount:
-            selectedCourse.courseFeeStructure.totalAmount?.toString() || "",
-          paymentType: selectedCourse.courseFeeStructure.paymentType || "",
+          feeAmount: fee?.toString() || "",
+          paymentType: "", // payment type unselected until user chooses
+          installmentTypeId: "", // clear installment
         }));
       }
     }
@@ -314,6 +361,8 @@ export default function CourseForm({
       [field]: "",
     }));
   };
+
+  console.log("GET SELECTED PAYMENTTUPE :", paymentTypeOption);
 
   const handleSubmit = async () => {
     if (!validate()) {
@@ -356,6 +405,7 @@ export default function CourseForm({
       admissionDate: filledCoursedata.admissionDate,
       feeAmount: filledCoursedata.feeAmount,
       paymentType: filledCoursedata.paymentType,
+      installmentTypeId: filledCoursedata.installmentTypeId,
     };
 
     try {
@@ -383,11 +433,15 @@ export default function CourseForm({
 
       setTimeout(() => {
         setAlert({ show: false, title: "", message: "", variant: "" });
+        onCloseModal();
       }, 3000);
     }
   };
 
-  console.log("get All Admission form editable data:", filledCoursedata);
+  console.log(
+    "get All Add New Course To Existing Student form editable data:",
+    filledCoursedata,
+  );
 
   return (
     <ModalCard title="Course Form" oncloseModal={onCloseModal}>
@@ -448,21 +502,7 @@ export default function CourseForm({
           )}
         </div>
 
-        <div>
-          <Label>Fee Amount</Label>
-          <Input
-            tabIndex={3}
-            type="text"
-            placeholder="Ex. Mumbai, Maharashtra"
-            value={filledCoursedata.feeAmount}
-            onChange={(e) => handleChange("feeAmount", e.target.value)}
-          />
-          {errors.feeAmount && (
-            <p className="text-sm text-red-500">{errors.feeAmount}</p>
-          )}
-        </div>
-
-        <div>
+        {/* <div>
           <Label>Payment Type</Label>
           <Input
             tabIndex={4}
@@ -473,6 +513,72 @@ export default function CourseForm({
           />
           {errors.paymentType && (
             <p className="text-sm text-red-500">{errors.paymentType}</p>
+          )}
+        </div> */}
+
+        <div>
+          <Label>Select Payment Type</Label>
+          <div className="relative" data-master="course">
+            <Select
+              tabIndex={10}
+              options={paymentTypeOption.map((course: any) => ({
+                label: course,
+                value: course,
+              }))}
+              placeholder="Select a course"
+              onChange={(value) => handleChange("paymentType", value)}
+              value={filledCoursedata.paymentType} // just the courseId string
+              className="dark:bg-dark-900"
+            />
+            <span className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-gray-500 dark:text-gray-400">
+              <ChevronDownIcon />
+            </span>
+          </div>
+          {errors.paymentType && (
+            <p className="text-sm text-red-500">{errors.paymentType}</p>
+          )}
+        </div>
+        {filledCoursedata.paymentType === "INSTALLMENT" &&
+          installmentTypeOption.length > 0 && (
+            <div>
+              <Label>Select Installment Type</Label>
+              <div className="relative" data-master="course">
+                <Select
+                  tabIndex={10}
+                  options={installmentTypeOption.map(
+                    (ins: { id: number; number: any; amount: any }) => ({
+                      label: `${ins.number} Installments - ₹${ins.amount}`,
+                      value: ins.id, // <-- important
+                    }),
+                  )}
+                  placeholder="Select a course"
+                  onChange={(value) => handleChange("installmentTypeId", value)}
+                  value={filledCoursedata.installmentTypeId} // just the courseId string
+                  className="dark:bg-dark-900"
+                />
+                <span className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-gray-500 dark:text-gray-400">
+                  <ChevronDownIcon />
+                </span>
+              </div>
+              {errors.installmentTypeId && (
+                <p className="text-sm text-red-500">
+                  {errors.installmentTypeId}
+                </p>
+              )}
+            </div>
+          )}
+
+        <div>
+          <Label>Fee Amount</Label>
+          <Input
+            tabIndex={3}
+            type="text"
+            placeholder="Ex. Mumbai, Maharashtra"
+            value={filledCoursedata.feeAmount}
+            readOnly
+          />
+          {errors.feeAmount && (
+            <p className="text-sm text-red-500">{errors.feeAmount}</p>
           )}
         </div>
 

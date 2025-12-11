@@ -72,6 +72,15 @@ export default function CourseForm() {
     firstInputRef.current?.focus();
   }, []);
 
+  useEffect(() => {
+    const newTypes: string[] = [];
+    newTypes.push("ONE_TIME");
+
+    setNewCourse((prev) => ({ ...prev, paymentType: newTypes }));
+
+    setOneTime(true);
+  }, []);
+
   // 🟢 Restore data from Zustand when page opens
   // 🟢 Restore saved form when opening Course Create
   useEffect(() => {
@@ -105,18 +114,39 @@ export default function CourseForm() {
   // };
 
   const handleTypesCheck = (value: "ONE_TIME" | "INSTALLMENT") => {
+    // toggle the UI checkboxes
     if (value === "ONE_TIME") {
-      setOneTime(!oneTime);
-    } else if (value === "INSTALLMENT") {
-      setInstallment(!installment);
+      setOneTime((prev) => !prev);
+    } else {
+      setInstallment((prev) => !prev);
     }
 
-    const newTypes: string[] = [];
-    if (oneTime || value === "ONE_TIME") newTypes.push("ONE_TIME");
-    if (installment || value === "INSTALLMENT") newTypes.push("INSTALLMENT");
+    setNewCourse((prev) => {
+      const updated = [];
 
-    setNewCourse((prev) => ({ ...prev, paymentType: newTypes }));
+      const ot = value === "ONE_TIME" ? !oneTime : oneTime;
+      const inst = value === "INSTALLMENT" ? !installment : installment;
+
+      if (ot) updated.push("ONE_TIME");
+      if (inst) updated.push("INSTALLMENT");
+
+      return { ...prev, paymentType: updated };
+    });
   };
+
+  // const handleTypesCheck = (value: "ONE_TIME" | "INSTALLMENT") => {
+  //   if (value === "ONE_TIME") {
+  //     setOneTime(!oneTime);
+  //   } else if (value === "INSTALLMENT") {
+  //     setInstallment(!installment);
+  //   }
+
+  //   const newTypes: string[] = [];
+  //   if (oneTime || value === "ONE_TIME") newTypes.push("ONE_TIME");
+  //   if (installment || value === "INSTALLMENT") newTypes.push("INSTALLMENT");
+
+  //   setNewCourse((prev) => ({ ...prev, paymentType: newTypes }));
+  // };
 
   const validate = () => {
     const newErrors: Partial<CourseData> = {};

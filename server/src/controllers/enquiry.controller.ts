@@ -351,6 +351,56 @@ export async function getEnquiryController(req: Request, res: Response) {
   }
 }
 
+export async function getEnquiryByIdController(req: Request, res: Response) {
+  const { id } = req.params;
+
+  if (!id) {
+    return res
+      .status(400)
+      .json({ error: "Missing tenant Id or Enquiry details" });
+  }
+
+  console.log("Enquiry Id", id);
+
+  try {
+    // 1. Use values injected by middleware
+    const tenantPrisma = req.tenantPrisma;
+    const user = req.user;
+
+    console.log("Get tenant user from Enquiry Controller", user);
+
+    if (!tenantPrisma || !user || typeof user === "string") {
+      return res.status(401).json({ error: "Unauthorized request" });
+    }
+
+    const email = user.email;
+
+    // 2. Get client admin (we assume there's only one per tenant for now)
+    const clientAdmin = await tenantPrisma.clientAdmin.findUnique({
+      where: { email: email },
+    });
+    if (!clientAdmin) {
+      return res.status(404).json({ error: "Client admin not found" });
+    }
+
+    // 3. Create student under that admin
+    const enquiry = await tenantPrisma.enquiry.findUnique({
+      where: {
+        id: id,
+      },
+    });
+
+    console.log("Enquiry Fetched Successfully", enquiry);
+
+    return res
+      .status(201)
+      .json({ message: "Enquiry Fetched successfully", enquiry });
+  } catch (err) {
+    console.error("Error deleted Enquiry:", err);
+    return res.status(500).json({ error: "Internal server error" });
+  }
+}
+
 export async function deleteEnquiryController(req: Request, res: Response) {
   const { id } = req.params;
 
@@ -536,12 +586,10 @@ export async function lostdEnquiryController(req: Request, res: Response) {
 
     console.log("🔄 New Follow-up created successfully:", finalFollowUp);
 
-    return res
-      .status(201)
-      .json({
-        message: "FollowUp Updated Created Successfully",
-        finalFollowUp,
-      });
+    return res.status(201).json({
+      message: "FollowUp Updated Created Successfully",
+      finalFollowUp,
+    });
   } catch (err) {
     console.error("Error followUp Updated:", err);
     return res.status(500).json({ error: "Internal server error" });
@@ -612,12 +660,10 @@ export async function holdEnquiryController(req: Request, res: Response) {
 
     console.log("🔄 New Follow-up created successfully:", finalFollowUp);
 
-    return res
-      .status(201)
-      .json({
-        message: "FollowUp Updated Created Successfully",
-        finalFollowUp,
-      });
+    return res.status(201).json({
+      message: "FollowUp Updated Created Successfully",
+      finalFollowUp,
+    });
   } catch (err) {
     console.error("Error followUp Updated:", err);
     return res.status(500).json({ error: "Internal server error" });

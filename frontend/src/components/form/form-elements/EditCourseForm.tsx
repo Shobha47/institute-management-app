@@ -8,29 +8,35 @@ import ModalCard from "@/components/common/ModalCard";
 import Button from "@/components/ui/button/Button";
 import Alert from "@/components/ui/alert/Alert";
 import { useEditCourse } from "@/hooks/useEditCourse";
+import Checkbox from "../input/Checkbox";
 
 interface DefaultInputsProps {
   onCloseModal: () => void;
   batchData: CourseData;
 }
-
 interface CourseData {
   id: string;
-  installmentCount:
-    | ((string | number | readonly string[]) & (string | number))
-    | undefined;
   description: string;
   durationWeeks: string;
-  name: string; // ✅ this matches backend
-  paymentType: string;
+  name: string;
+  paymentType: any; // should ideally be string[]
   totalAmount: string;
 
-  // 👇 ADD THIS
+  installments?: InstallmentDetail[]; // FIXED (matches the UI not backend)
+
   courseFeeStructure?: {
-    paymentType: string;
-    totalAmount: number;
-    installmentCount: number | null;
+    paymentType: any[];
+    totalAmount: string;
+    installments?: {
+      number: number;
+      amount: number;
+    }[]; // ✅ FIXED
   };
+}
+
+interface InstallmentDetail {
+  installment: string;
+  addAmount: string;
 }
 
 export default function EditCourseForm({
@@ -44,7 +50,7 @@ export default function EditCourseForm({
     durationWeeks: "",
     paymentType: "",
     totalAmount: "",
-    installmentCount: "",
+    installments: [],
   });
 
   // New state for alert
@@ -62,7 +68,13 @@ export default function EditCourseForm({
 
   console.log("GET BATCH DATA IN EDIT COURSE FORM:", batchData);
 
+  // Installments State (Array)
+  const [installments, setInstallments] = useState<InstallmentDetail[]>([
+    { installment: "2", addAmount: "" },
+  ]);
   const [errors, setErrors] = useState<Partial<CourseData>>({});
+  const [oneTime, setOneTime] = useState<boolean>(false);
+  const [installment, setInstallment] = useState<boolean>(false);
   const { mutate: editCourse } = useEditCourse();
   const countries = [
     { code: "IN", label: "+91" },
@@ -90,17 +102,8 @@ export default function EditCourseForm({
     }));
   };
 
-  const paymentType = [
-    { value: "ONE_TIME", label: "One Time" },
-    { value: "INSTALLMENT", label: "Installment" },
-  ];
-
   const validate = () => {
     const newErrors: Partial<CourseData> = {};
-
-    if (!newCourse.description.trim()) {
-      newErrors.description = "Name is required.";
-    }
 
     if (!newCourse.durationWeeks.trim()) {
       newErrors.durationWeeks = "Name is required.";
@@ -114,7 +117,7 @@ export default function EditCourseForm({
       newErrors.totalAmount = "totalAmount is required.";
     }
 
-    if (!newCourse.paymentType.trim()) {
+    if (!newCourse.paymentType) {
       newErrors.paymentType = "paymentType is required.";
     }
 
@@ -124,49 +127,201 @@ export default function EditCourseForm({
     return Object.keys(newErrors).length === 0;
   };
 
-  // const handleChange = (field: keyof CourseData, value: string) => {
-  //   setNewCourse((prev) => ({
-  //     ...prev,
-  //     [field]: value,
-  //   }));
-  //   // Clear error on change
-  //   setErrors((prev) => ({
-  //     ...prev,
-  //     [field]: "",
-  //   }));
-  // };
+  // useEffect(() => {
+  //   if (batchData) {
+  //     setNewCourse({
+  //       id: batchData.id || "",
+  //       description: batchData.description || "",
+  //       durationWeeks: batchData.durationWeeks?.toString() || "",
+  //       name: batchData.name || "",
+  //       paymentType: batchData?.courseFeeStructure?.paymentType || "",
+  //       totalAmount:
+  //         batchData?.courseFeeStructure?.totalAmount?.toString() || "",
+  //     });
+  //   }
+  // }, [batchData]);
 
   useEffect(() => {
-    if (batchData) {
-      setNewCourse({
-        id: batchData.id || "",
-        description: batchData.description || "",
-        durationWeeks: batchData.durationWeeks?.toString() || "",
-        name: batchData.name || "",
-        paymentType: batchData?.courseFeeStructure?.paymentType || "",
-        totalAmount:
-          batchData?.courseFeeStructure?.totalAmount?.toString() || "",
-        installmentCount:
-          batchData?.courseFeeStructure?.installmentCount?.toString() || "",
-      });
-    }
+    if (!batchData) return;
+
+    // PaymentType (Array)
+    const pt = Array.isArray(batchData?.courseFeeStructure?.paymentType)
+      ? batchData.courseFeeStructure.paymentType
+      : [];
+
+    // Map installments
+    const mappedInstallments =
+      batchData?.courseFeeStructure?.installments?.map((ins) => ({
+        installment: String(ins.number),
+        addAmount: String(ins.amount),
+      })) || [];
+
+    setNewCourse({
+      id: String(batchData.id || ""),
+      name: batchData.name || "",
+      description: batchData.description || "",
+      durationWeeks: String(batchData.durationWeeks || ""),
+      totalAmount: String(batchData?.courseFeeStructure?.totalAmount || ""),
+      paymentType: pt,
+      installments: mappedInstallments,
+    });
+
+    setOneTime(pt.includes("ONE_TIME"));
+    setInstallment(pt.includes("INSTALLMENT"));
+
+    setInstallments(
+      mappedInstallments.length > 0
+        ? mappedInstallments
+        : [{ installment: "1", addAmount: "" }],
+    );
   }, [batchData]);
 
-  //   const handleChange = (field: keyof CourseData, value: string) => {
-  //     setNewCourse((prev) => ({
-  //       ...prev,
-  //       [field]: value,
-  //       ...(field === "paymentType" && value === "ONE_TIME"
-  //         ? { installmentCount: "" }
-  //         : {}),
-  //     }));
+  // const handleTypesCheck = (value: "ONE_TIME" | "INSTALLMENT") => {
+  //   // toggle the UI checkboxes
+  //   if (value === "ONE_TIME") {
+  //     setOneTime((prev) => !prev);
+  //   } else {
+  //     setInstallment((prev) => !prev);
+  //   }
 
-  //     // Clear error on change
-  //     setErrors((prev) => ({
-  //       ...prev,
-  //       [field]: "",
-  //     }));
-  //   };
+  //   setNewCourse((prev) => {
+  //     const updated = [];
+
+  //     const ot = value === "ONE_TIME" ? !oneTime : oneTime;
+  //     const inst = value === "INSTALLMENT" ? !installment : installment;
+
+  //     if (ot) updated.push("ONE_TIME");
+  //     if (inst) updated.push("INSTALLMENT");
+
+  //     return { ...prev, paymentType: updated };
+  //   });
+  // };
+
+  const handleTypesCheck = (value: "ONE_TIME" | "INSTALLMENT") => {
+    if (value === "ONE_TIME") {
+      const newOneTime = !oneTime;
+      setOneTime(newOneTime);
+
+      setNewCourse((prev) => {
+        let updatedTypes = [];
+
+        if (newOneTime) updatedTypes.push("ONE_TIME");
+        if (installment) updatedTypes.push("INSTALLMENT");
+
+        return { ...prev, paymentType: updatedTypes };
+      });
+
+      return;
+    }
+
+    // ----- INSTALLMENT checkbox toggle -----
+    const newInstallment = !installment;
+    setInstallment(newInstallment);
+
+    // If INSTALLMENT is unchecked → clear installments
+    if (!newInstallment) {
+      setInstallments([]); // clear UI installments
+
+      setNewCourse((prev) => ({
+        ...prev,
+        installments: [], // clear inside form data
+        paymentType: oneTime ? ["ONE_TIME"] : [], // keep ONE_TIME if selected
+      }));
+
+      return;
+    }
+
+    // If INSTALLMENT is checked again → keep existing installments or initialize one
+    setInstallments((prev) =>
+      prev.length ? prev : [{ installment: "2", addAmount: "" }],
+    );
+
+    setNewCourse((prev) => {
+      let updatedTypes = [];
+
+      if (oneTime) updatedTypes.push("ONE_TIME");
+      updatedTypes.push("INSTALLMENT");
+
+      return {
+        ...prev,
+        paymentType: updatedTypes,
+      };
+    });
+  };
+
+  // Handle input change
+  const updateInstallment = (
+    index: number,
+    field: keyof InstallmentDetail,
+    value: string,
+  ) => {
+    setInstallments((prev) =>
+      prev.map((item, i) => (i === index ? { ...item, [field]: value } : item)),
+    );
+
+    const updatedInstallments = [...installments];
+    updatedInstallments[index] = {
+      ...updatedInstallments[index],
+      [field]: value,
+    };
+    // setNewCourse((prev) => ({
+    //   ...prev,
+    //   installments: updatedInstallments,
+    // }));
+
+    setNewCourse((prev) => ({
+      ...prev,
+      installments: updatedInstallments.map((i, idx) =>
+        idx === index ? { ...i, [field]: value } : i,
+      ),
+    }));
+  };
+
+  // Add new installment
+  const addInstallment = () => {
+    setInstallments((prev) => [
+      ...prev,
+      { installment: String(prev.length + 1 + 1), addAmount: "" },
+    ]);
+  };
+
+  // Remove installment
+  // const removeInstallment = (index: number) => {
+  //   setInstallments((prev) => prev.filter((_, i) => i !== index));
+  // };
+  const removeInstallment = (index: number) => {
+    // remove selected installment from UI
+    const filtered = installments.filter((_, i) => i !== index);
+
+    // If after removing → no installments left
+    if (filtered.length === 0) {
+      // Reset installments UI
+      setInstallments([{ installment: "1", addAmount: "" }]);
+
+      // Reset form
+      setNewCourse((prev) => ({
+        ...prev,
+        paymentType: "", // clear selected payment type
+        installments: [], // clear installments from newCourse
+        totalAmount: "", // optional reset
+      }));
+
+      // Reset checkbox states
+      setOneTime(false);
+      setInstallment(false);
+
+      return;
+    }
+
+    // If still some installments remain
+    setInstallments(filtered);
+
+    // Sync newCourse installments
+    setNewCourse((prev) => ({
+      ...prev,
+      installments: filtered,
+    }));
+  };
 
   const handleChange = (field: keyof CourseData, value: string) => {
     setNewCourse((prev) => {
@@ -176,10 +331,6 @@ export default function EditCourseForm({
       };
 
       // if payment type changed to ONE_TIME → reset installmentCount
-
-      if (field === "paymentType" && value === "ONE_TIME") {
-        updated.installmentCount = "";
-      }
 
       return updated;
     });
@@ -239,7 +390,6 @@ export default function EditCourseForm({
             name: "",
             paymentType: "",
             totalAmount: "",
-            installmentCount: "",
           });
 
           setAlert({
@@ -264,7 +414,7 @@ export default function EditCourseForm({
   console.log("GET NEW UPDATED COURSE DATA;", newCourse);
 
   return (
-    <ModalCard title="Update Course" oncloseModal={onCloseModal}>
+    <ModalCard title="Edit Course" oncloseModal={onCloseModal}>
       <div className="space-y-6">
         {alert.show && (
           <Alert
@@ -303,20 +453,6 @@ export default function EditCourseForm({
         </div>
 
         <div>
-          <Label>Description</Label>
-          <Input
-            type="text"
-            tabIndex={3}
-            placeholder="Course..."
-            value={newCourse.description}
-            onChange={(e) => handleChange("description", e.target.value)}
-          />
-          {errors.description && (
-            <p className="text-sm text-red-500">{errors.description}</p>
-          )}
-        </div>
-
-        <div>
           <Label>Course Amount</Label>
           <Input
             type="text"
@@ -331,39 +467,90 @@ export default function EditCourseForm({
         </div>
 
         <div>
-          <Label>Select Payment Type</Label>
-          <div className="relative">
-            <Select
-              options={paymentType}
-              placeholder="Select an option"
-              value={newCourse.paymentType || ""}
-              onChange={(value) => handleChange("paymentType", value)}
-              className="dark:bg-dark-900"
-              tabIndex={5}
+          <Label> Payment Type *</Label>
+
+          <div className="flex gap-4">
+            <Checkbox
+              className="h-5 w-5"
+              checked={oneTime}
+              onChange={(value) => handleTypesCheck("ONE_TIME")}
             />
-            <span className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-gray-500 dark:text-gray-400">
-              <ChevronDownIcon />
-            </span>
+            <Label> ONE_TIME</Label>
+
+            <Checkbox
+              className="h-5 w-5"
+              checked={installment}
+              onChange={(value) => handleTypesCheck("INSTALLMENT")}
+            />
+            <Label> INSTALLMENTS</Label>
           </div>
-          {errors.paymentType && (
-            <p className="text-sm text-red-500">{errors.paymentType}</p>
-          )}
         </div>
 
-        <div>
-          <Label>Installment Count</Label>
-          <Input
-            type="text"
-            placeholder="3"
-            tabIndex={6}
-            disabled={newCourse.paymentType !== "INSTALLMENT"}
-            value={newCourse.installmentCount}
-            onChange={(e) => handleChange("installmentCount", e.target.value)}
-          />
-          {errors.installmentCount && (
-            <p className="text-sm text-red-500">{errors.installmentCount}</p>
-          )}
-        </div>
+        {oneTime === true && (
+          <div className="mt-4">
+            <Label>One Time Payment</Label>
+
+            <div className="mb-3 flex items-center gap-3">
+              <Input
+                type="text"
+                className="w-32"
+                value="ONE_TIME"
+                placeholder="Installment No."
+                disabled
+              />
+
+              <Input
+                type="text"
+                className="w-48"
+                value={newCourse.totalAmount}
+                placeholder="Amount"
+                readOnly
+              />
+            </div>
+          </div>
+        )}
+
+        {installment === true && (
+          <div className="mt-4">
+            <Label>Installments Payments</Label>
+
+            {installments.map((item, index) => (
+              <div key={index} className="mb-3 flex items-center gap-3">
+                <Input
+                  type="text"
+                  className="w-32"
+                  value={item.installment}
+                  placeholder="Installment No."
+                  disabled
+                />
+
+                <Input
+                  type="text"
+                  className="w-48"
+                  value={item.addAmount}
+                  placeholder="Amount"
+                  onChange={(e) =>
+                    updateInstallment(index, "addAmount", e.target.value)
+                  }
+                />
+
+                {index !== 0 && (
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={() => removeInstallment(index)}
+                  >
+                    ✕
+                  </Button>
+                )}
+              </div>
+            ))}
+
+            <Button size="sm" variant="outline" onClick={addInstallment}>
+              + Add Installment
+            </Button>
+          </div>
+        )}
 
         <div className="mt-6 flex items-center gap-3 px-2 lg:justify-end">
           <Button

@@ -22,6 +22,7 @@ import AdmissionForm from "../form/form-elements/AdmissionForm";
 import { useFollowUp } from "@/hooks/useQueryFetchFollow";
 
 import { RootState } from "@/store";
+import { useRouter } from "next/navigation";
 
 type FollowUpModalType =
   | "createNew"
@@ -65,6 +66,7 @@ export default function AdmissionDataTable({
     source: "",
     contact: "",
   });
+  const router = useRouter();
   const [showModal, setShowModal] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const filteredEnquiriesData = useSelector(
@@ -95,6 +97,10 @@ export default function AdmissionDataTable({
     setSelectedEnquiryData(enquiry);
     setShowForm(true); // You can use this to show your EnquiryDetails or UpdateEnquiryModal
     console.log(`Reopening enquiry ${enquiry.name} as ${status}`);
+  };
+
+  const handleEditAdmission = (id: string) => {
+    router.push(`/dashboard/admission/edit/${id}`);
   };
 
   const handleMarkAsWon = (enquiry: any) => {
@@ -337,7 +343,7 @@ export default function AdmissionDataTable({
 
                     <TableCell className="text-theme-sm px-4 py-3 text-gray-500 dark:text-gray-400">
                       <Button
-                        onClick={() => handleAdmission(item.id)}
+                        onClick={() => handleEditAdmission(item.id)}
                         size="sm"
                         className="rounded bg-gray-800 px-4 py-2 text-sm text-white transition hover:bg-gray-900"
                       >
