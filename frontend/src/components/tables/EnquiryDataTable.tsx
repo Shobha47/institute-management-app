@@ -111,63 +111,6 @@ export default function EnquiryDataTable({
     console.log(`Reopening enquiry ${enquiry.name} as ${status}`);
   };
 
-  const handleMarkAsWon = (enquiry: any) => {
-    const token = sessionStorage.getItem("token");
-    if (!token) return;
-
-    // Here you would call a backend mutation to mark enquiry as converted
-    admissionStudent(
-      {
-        token,
-        id: enquiry.id,
-        name: "",
-        contact: "",
-        courseId: "",
-        batchId: "",
-        admissionDate: "",
-        feeAmount: "",
-        paymentType: "",
-        fatherName: "",
-        dob: "",
-        gender: "",
-      },
-      {
-        onSuccess: () => {
-          alert(`Enquiry for ${enquiry.name} marked as WON and converted.`);
-          // Optionally refetch or remove from table
-          fetchEnquiries({ token });
-        },
-        onError: (err) => {
-          console.error(err);
-          alert("Failed to mark enquiry as WON");
-        },
-      },
-    );
-  };
-
-  const handleStatusChange = (id: string, status: "WON" | "LOST" | "HOLD") => {
-    const token = sessionStorage.getItem("token");
-    if (!token) {
-      console.error("No token found in sessionStorage");
-      return;
-    }
-
-    // Find enquiry
-    const enquiry = enquiries.find((e) => e.id === id);
-    if (!enquiry) {
-      console.error("No enquiry found for ID:", id);
-      return;
-    }
-
-    if (status === "WON") {
-      // ✅ Close enquiry permanently
-      handleMarkAsWon(enquiry);
-    } else if (status === "LOST" || status === "HOLD") {
-      // 🔄 Reopen Enquiry modal (editable form)
-      handleReopenEnquiry(enquiry, status);
-    }
-  };
-
   const handleCreateFollowUpForEnquiry = (enquiryId: string) => {
     setSelectedEnquiryId(enquiryId);
     setModalType("createNew");
@@ -391,7 +334,11 @@ export default function EnquiryDataTable({
                       {item.email ? item.email : "-"}
                     </TableCell>
                     <TableCell className="text-theme-sm px-5 py-3 text-start text-gray-500 dark:text-gray-400">
-                      {item.course ? item.course : "-"}
+                      <span>
+                        {item.enquiryCourse.map((c: any, index: any) => (
+                          <div key={index}>{c.course.name}</div>
+                        ))}
+                      </span>
                     </TableCell>
                     <TableCell className="text-theme-sm px-5 py-3 text-start text-gray-500 dark:text-gray-400">
                       <Badge

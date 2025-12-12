@@ -24,11 +24,12 @@ import Label from "@/components/form/Label";
 import PhoneInput from "@/components/form/group-input/PhoneInput";
 import PageBreadcrumb from "@/components/common/PageBreadCrumb";
 import { focusNextInput } from "@/app/utils/focusNext";
+import MultiSelect from "@/components/form/MultiSelect";
 
 interface EnquiryData {
   name: string;
   email: string;
-  course: string;
+  courseId: string[];
   source: string;
   contact: string;
 }
@@ -38,7 +39,7 @@ export default function EnquiryForm() {
   const [newEnquiry, setNewEnquiry] = useState<EnquiryData>({
     name: "",
     email: "",
-    course: "",
+    courseId: [],
     source: "",
     contact: "",
   });
@@ -71,6 +72,7 @@ export default function EnquiryForm() {
     { code: "CA", label: "+1" },
     { code: "AU", label: "+61" },
   ];
+
   const firstInputRef = useRef<HTMLInputElement>(null);
   const jumpInputRef = useRef<HTMLInputElement>(null);
 
@@ -195,7 +197,7 @@ export default function EnquiryForm() {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleChange = (field: keyof EnquiryData, value: string) => {
+  const handleChange = (field: keyof EnquiryData, value: string | string[]) => {
     setNewEnquiry((prev) => ({
       ...prev,
       [field]: value,
@@ -247,7 +249,7 @@ export default function EnquiryForm() {
     setNewEnquiry({
       name: "",
       email: "",
-      course: "",
+      courseId: [],
       source: "",
       contact: "",
     });
@@ -298,7 +300,7 @@ export default function EnquiryForm() {
         setNewEnquiry({
           name: "",
           email: "",
-          course: "",
+          courseId: [],
           source: "",
           contact: "",
         });
@@ -427,26 +429,21 @@ export default function EnquiryForm() {
           {errors.course && <p className="text-red-500 text-sm">{errors.course}</p>}
         </div> */}
           <div>
-            <Label>Select Course </Label>
             <div className="relative" data-master="course">
-              <Select
-                ref={jumpInputRef}
-                options={courseList.map((course) => ({
-                  label: course.name,
-                  value: course.name,
-                }))}
-                placeholder="Select a course"
-                onChange={(value) => handleChange("course", value)}
-                value={newEnquiry.course} // Bind selected course
-                className="dark:bg-dark-900"
+              <MultiSelect
                 tabIndex={4}
+                label="Select Courses"
+                options={courseList.map((course) => ({
+                  value: String(course.id),
+                  text: course.name,
+                  selected: newEnquiry.courseId.includes(String(course.id)),
+                }))}
+                defaultSelected={newEnquiry.courseId}
+                onChange={(value) => handleChange("courseId", value)}
               />
-              <span className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-gray-500 dark:text-gray-400">
-                <ChevronDownIcon />
-              </span>
             </div>
-            {errors.course && (
-              <p className="text-sm text-red-500">{errors.course}</p>
+            {errors.courseId && (
+              <p className="text-sm text-red-500">{errors.courseId}</p>
             )}
           </div>
           <div>

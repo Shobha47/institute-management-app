@@ -16,8 +16,8 @@ export async function addStudentController(req: Request, res: Response) {
     idProofType,
     idProofNumber,
     admissionDate,
-    feeAmount, // 💵 New
-    paymentType, // e.g., 'ONE_TIME' or 'INSTALLMENT'
+    feeAmount,
+    paymentType,
     religion,
     fatherName,
     motherName,
@@ -81,16 +81,6 @@ export async function addStudentController(req: Request, res: Response) {
 
     const clientAdminId = clientAdmin.id;
 
-    // ✅ get uploaded file info
-    // const photoFile = req.file;
-    // let photoUrl: string | null = null;
-
-    // if (photoFile) {
-    //   const photoUrl = `/uploads/students/${photoFile.filename}`;
-    //   console.log("Photo URL:", photoUrl);
-    //   // Save the URL or path in the database
-    // }
-
     const photoFile = req.file;
     let photoUrl: string | null = null;
 
@@ -100,7 +90,6 @@ export async function addStudentController(req: Request, res: Response) {
     }
 
     // 🔍 1. Check if course with the given name exists
-    // ✅ Validate Course, Batch & Faculty
     const courseExists = await tenantPrisma.course.findUnique({
       where: { id: Number(courseId) },
     });
@@ -151,8 +140,6 @@ export async function addStudentController(req: Request, res: Response) {
 
     const parsedDOB = new Date(dob.split("/").reverse().join("-"));
 
-    // 👤 4. Create student
-    // 👤 4. Create student
     // ✅ Create Student Record
     const student = await tenantPrisma.student.create({
       data: {
@@ -272,9 +259,6 @@ export async function addStudentController(req: Request, res: Response) {
         clientAdminId,
       },
     });
-
-    // 🖥️ 8. Allocate PC in Lab Time Slot
-    // 🖥️ Allocate PC if batch has lab time slot
     // 🧩 Inside addStudentController, replace allocation section with:
     if (batchExists.labTimeSlotId) {
       await tenantPrisma.$transaction(async (tx) => {
@@ -345,11 +329,7 @@ export async function addStudentController(req: Request, res: Response) {
       dbUrl: user.dbUrl,
     });
 
-    console.log("✅ Student admission created successfully.");
-
     const getAllStudent = await tenantPrisma.student.findMany();
-
-    console.log("✅ Student, course and fee created successfully.");
 
     return res.status(201).json({
       message: "Student admission created successfully",
@@ -360,6 +340,317 @@ export async function addStudentController(req: Request, res: Response) {
     });
   } catch (err) {
     console.error("❌ Error creating student:", err);
+    return res.status(500).json({ error: "Internal server error" });
+  }
+}
+
+export async function addStudentControllerNew(req: Request, res: Response) {
+  const {
+    id, // enquiry id
+    name,
+    contact,
+    email,
+    residentialAddress,
+    permenantAddress,
+    idProofType,
+    idProofNumber,
+    admissionDate,
+    religion,
+    fatherName,
+    motherName,
+    dob,
+    gender,
+    parentsContact,
+    courseData, // ⬅⬅ NOW ARRAY (for single or multi)
+  } = req.body;
+
+  console.log("Student data:", req.body);
+
+  if (
+    !name ||
+    !contact ||
+    !email ||
+    !idProofType ||
+    !idProofNumber ||
+    !id ||
+    !residentialAddress ||
+    !permenantAddress ||
+    !religion ||
+    !fatherName ||
+    !motherName ||
+    !parentsContact ||
+    !admissionDate ||
+    !dob ||
+    !gender
+  ) {
+    return res.status(400).json({ error: "Missing required student info" });
+  }
+
+  let courseDataParsed: any[] = [];
+
+  if (req.body.courseData) {
+    try {
+      courseDataParsed = JSON.parse(req.body.courseData);
+    } catch (err) {
+      return res.status(400).json({ error: "Invalid courseData format" });
+    }
+  }
+
+  if (!Array.isArray(courseDataParsed) || courseDataParsed.length === 0) {
+    return res.status(400).json({ error: "Missing course data" });
+  }
+
+  console.log("GET COURSE PARSED DATA:", courseDataParsed);
+
+  try {
+    const tenantPrisma = req.tenantPrisma;
+    const user = req.user;
+
+    if (!tenantPrisma || !user || typeof user === "string") {
+      return res.status(401).json({ error: "Unauthorized request" });
+    }
+
+    const clientAdmin = await tenantPrisma.clientAdmin.findUnique({
+      where: { email: user.email },
+    });
+
+    if (!clientAdmin) {
+      return res.status(404).json({ error: "Client admin not found" });
+    }
+
+    const clientAdminId = clientAdmin.id;
+
+    // 📸 Photo upload
+    let photoUrl: string | null = null;
+    if (req.file) {
+      photoUrl = `/uploads/students/${req.file.filename}`;
+    }
+
+    // 🎓 Generate student code + serial number
+    const lastStudent = await tenantPrisma.student.findFirst({
+      orderBy: { id: "desc" },
+      select: { studentCode: true, serialNumber: true },
+    });
+
+    let studentCode = "SD001";
+    let serialNumber = 1;
+
+    if (lastStudent?.studentCode) {
+      const next = parseInt(lastStudent.studentCode.slice(2)) + 1;
+      studentCode = `SD${String(next).padStart(3, "0")}`;
+    }
+
+    if (lastStudent?.serialNumber) {
+      serialNumber = lastStudent.serialNumber + 1;
+    }
+
+    const parsedDOB = new Date(dob.split("/").reverse().join("-"));
+
+    // 👤 Create student ONCE
+    const student = await tenantPrisma.student.create({
+      data: {
+        serialNumber,
+        studentCode,
+        fullName: name,
+        contact,
+        email,
+        residentialAddress,
+        permenantAddress,
+        idProofType,
+        idProofNumber,
+        admissionDate: new Date(admissionDate),
+        religion,
+        fatherName,
+        motherName,
+        parentsContact,
+        dob,
+        gender,
+        photoUrl,
+        clientAdminId,
+      },
+    });
+
+    let allStudentCourses: any[] = [];
+    let allFees: any[] = [];
+
+    // 🔁 LOOP FOR SINGLE OR MULTIPLE COURSES
+    for (const c of courseDataParsed) {
+      const {
+        courseId,
+        batchId,
+        feeAmount,
+        paymentType,
+        installmentTypeId,
+        installments, // optional for INSTALLMENT
+      } = c;
+
+      // 1️⃣ Validate course + batch
+      const courseExists = await tenantPrisma.course.findUnique({
+        where: { id: Number(courseId) },
+      });
+      if (!courseExists)
+        return res.status(404).json({ error: `Course ${courseId} not found` });
+
+      const batchExists = await tenantPrisma.batch.findUnique({
+        where: { id: Number(batchId) },
+      });
+      if (!batchExists)
+        return res.status(404).json({ error: `Batch ${batchId} not found` });
+
+      // 2️⃣ Ensure BatchCourse relation
+      let batchCourse = await tenantPrisma.batchCourse.findFirst({
+        where: { batchId: Number(batchId), courseId: Number(courseId) },
+      });
+
+      if (!batchCourse) {
+        batchCourse = await tenantPrisma.batchCourse.create({
+          data: {
+            batchId: Number(batchId),
+            courseId: Number(courseId),
+          },
+        });
+      }
+
+      // 3️⃣ Calculate Course End Date
+      const startDate = new Date(admissionDate);
+      let endDate = new Date(startDate);
+
+      if (courseExists.durationWeeks) {
+        endDate.setDate(startDate.getDate() + courseExists.durationWeeks * 7);
+      }
+
+      // 4️⃣ Create StudentCourse
+      const studentCourse = await tenantPrisma.studentCourse.create({
+        data: {
+          studentId: student.id,
+          courseId: Number(courseId),
+          batchId: Number(batchId),
+          studentCode,
+          startDate,
+          endDate,
+          status: "ACTIVE",
+          clientAdminId,
+        },
+      });
+
+      allStudentCourses.push(studentCourse);
+
+      // 5️⃣ Fee Structure
+      const feeStructure = await tenantPrisma.feeStructure.create({
+        data: {
+          studentId: student.id,
+          courseId: Number(courseId),
+          totalAmount: parseFloat(feeAmount),
+          paymentType,
+          installmentTypeId:
+            paymentType === "INSTALLMENT" ? Number(installmentTypeId) : null,
+          clientAdminId,
+        },
+      });
+
+      let studentFeeRecords: any[] = [];
+
+      // 6️⃣ Handle Installments / One-time
+      if (paymentType === "INSTALLMENT" && installments?.length) {
+        for (const inst of installments) {
+          const instRec = await tenantPrisma.studentFee.create({
+            data: {
+              studentId: student.id,
+              courseId: Number(courseId),
+              dueDate: new Date(inst.dueDate),
+              amountDue: inst.amount,
+              amountPaid: 0,
+              paymentMode: "CASH",
+              receiptNo: `RCP${Date.now()}`,
+              paymentStatus: "PENDING",
+              clientAdminId,
+            },
+          });
+          studentFeeRecords.push(instRec);
+        }
+      } else {
+        // ONE-TIME
+        const dueDate = new Date(admissionDate);
+        dueDate.setDate(dueDate.getDate() + 21);
+
+        const instRec = await tenantPrisma.studentFee.create({
+          data: {
+            studentId: student.id,
+            courseId: Number(courseId),
+            dueDate,
+            amountDue: parseFloat(feeAmount),
+            amountPaid: 0,
+            paymentMode: "CASH",
+            receiptNo: `RCP${Date.now()}`,
+            paymentStatus: "PENDING",
+            clientAdminId,
+          },
+        });
+        studentFeeRecords.push(instRec);
+      }
+
+      allFees.push(studentFeeRecords);
+
+      // 7️⃣ Allocate PC → only for the batch’s lab slot
+      if (batchExists.labTimeSlotId) {
+        await tenantPrisma.$transaction(async (tx) => {
+          const labTimeSlot = await tx.labTimeSlot.findUnique({
+            where: { id: batchExists.labTimeSlotId },
+            include: { allocations: true, lab: true },
+          });
+
+          if (!labTimeSlot) throw new Error("Lab timeslot not found");
+
+          const used = labTimeSlot.allocations.length;
+          const total = labTimeSlot.lab.totalPCs;
+
+          if (used >= total) {
+            throw new Error("No free PCs in the lab time slot");
+          }
+
+          await tx.labAllocation.create({
+            data: {
+              labTimeSlotId: labTimeSlot.id,
+              studentId: student.id,
+              pcNumber: used + 1,
+              clientAdminId,
+            },
+          });
+
+          await tx.labTimeSlot.update({
+            where: { id: labTimeSlot.id },
+            data: { availablePCs: { decrement: 1 } },
+          });
+        });
+      }
+    }
+
+    // 8️⃣ Update Enquiry
+    if (id) {
+      await tenantPrisma.enquiry.update({
+        where: { id },
+        data: { studentId: student.id, isConverted: true },
+      });
+    }
+
+    // 9️⃣ Log activity
+    await logActivity({
+      clientAdminId,
+      entity: "Student",
+      entityId: student.id.toString(),
+      action: "CREATE",
+      message: `New student admitted: ${student.fullName}`,
+      dbUrl: user.dbUrl,
+    });
+
+    return res.status(201).json({
+      message: "Student admitted successfully",
+      student,
+      studentCourses: allStudentCourses,
+      fees: allFees,
+    });
+  } catch (err) {
+    console.error("❌ Admission Error:", err);
     return res.status(500).json({ error: "Internal server error" });
   }
 }

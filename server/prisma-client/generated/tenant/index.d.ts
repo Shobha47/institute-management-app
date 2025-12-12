@@ -34,6 +34,11 @@ export type ActivityLog = $Result.DefaultSelection<Prisma.$ActivityLogPayload>
  */
 export type Enquiry = $Result.DefaultSelection<Prisma.$EnquiryPayload>
 /**
+ * Model EnquiryCourse
+ * 
+ */
+export type EnquiryCourse = $Result.DefaultSelection<Prisma.$EnquiryCoursePayload>
+/**
  * Model FollowUp
  * 
  */
@@ -418,6 +423,16 @@ export class PrismaClient<
     * ```
     */
   get enquiry(): Prisma.EnquiryDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.enquiryCourse`: Exposes CRUD operations for the **EnquiryCourse** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more EnquiryCourses
+    * const enquiryCourses = await prisma.enquiryCourse.findMany()
+    * ```
+    */
+  get enquiryCourse(): Prisma.EnquiryCourseDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.followUp`: Exposes CRUD operations for the **FollowUp** model.
@@ -1112,6 +1127,7 @@ export namespace Prisma {
     RoleUser: 'RoleUser',
     ActivityLog: 'ActivityLog',
     Enquiry: 'Enquiry',
+    EnquiryCourse: 'EnquiryCourse',
     FollowUp: 'FollowUp',
     Notification: 'Notification',
     Student: 'Student',
@@ -1155,7 +1171,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "clientAdmin" | "roleUser" | "activityLog" | "enquiry" | "followUp" | "notification" | "student" | "course" | "courseFeeStructure" | "batch" | "batchCourse" | "faculty" | "lab" | "labTimeSlot" | "paymentStructureType" | "installmentDetail" | "labAllocation" | "studentCourse" | "feeStructure" | "studentFeeLog" | "studentFee" | "stationeryItem" | "stationeryIssue" | "attendanceRecord" | "studentTask" | "studentTest" | "courseCompletion" | "certificate" | "financialRecord"
+      modelProps: "clientAdmin" | "roleUser" | "activityLog" | "enquiry" | "enquiryCourse" | "followUp" | "notification" | "student" | "course" | "courseFeeStructure" | "batch" | "batchCourse" | "faculty" | "lab" | "labTimeSlot" | "paymentStructureType" | "installmentDetail" | "labAllocation" | "studentCourse" | "feeStructure" | "studentFeeLog" | "studentFee" | "stationeryItem" | "stationeryIssue" | "attendanceRecord" | "studentTask" | "studentTest" | "courseCompletion" | "certificate" | "financialRecord"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1452,6 +1468,80 @@ export namespace Prisma {
           count: {
             args: Prisma.EnquiryCountArgs<ExtArgs>
             result: $Utils.Optional<EnquiryCountAggregateOutputType> | number
+          }
+        }
+      }
+      EnquiryCourse: {
+        payload: Prisma.$EnquiryCoursePayload<ExtArgs>
+        fields: Prisma.EnquiryCourseFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.EnquiryCourseFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EnquiryCoursePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.EnquiryCourseFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EnquiryCoursePayload>
+          }
+          findFirst: {
+            args: Prisma.EnquiryCourseFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EnquiryCoursePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.EnquiryCourseFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EnquiryCoursePayload>
+          }
+          findMany: {
+            args: Prisma.EnquiryCourseFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EnquiryCoursePayload>[]
+          }
+          create: {
+            args: Prisma.EnquiryCourseCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EnquiryCoursePayload>
+          }
+          createMany: {
+            args: Prisma.EnquiryCourseCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.EnquiryCourseCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EnquiryCoursePayload>[]
+          }
+          delete: {
+            args: Prisma.EnquiryCourseDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EnquiryCoursePayload>
+          }
+          update: {
+            args: Prisma.EnquiryCourseUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EnquiryCoursePayload>
+          }
+          deleteMany: {
+            args: Prisma.EnquiryCourseDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.EnquiryCourseUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.EnquiryCourseUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EnquiryCoursePayload>[]
+          }
+          upsert: {
+            args: Prisma.EnquiryCourseUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EnquiryCoursePayload>
+          }
+          aggregate: {
+            args: Prisma.EnquiryCourseAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateEnquiryCourse>
+          }
+          groupBy: {
+            args: Prisma.EnquiryCourseGroupByArgs<ExtArgs>
+            result: $Utils.Optional<EnquiryCourseGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.EnquiryCourseCountArgs<ExtArgs>
+            result: $Utils.Optional<EnquiryCourseCountAggregateOutputType> | number
           }
         }
       }
@@ -3405,6 +3495,7 @@ export namespace Prisma {
     roleUser?: RoleUserOmit
     activityLog?: ActivityLogOmit
     enquiry?: EnquiryOmit
+    enquiryCourse?: EnquiryCourseOmit
     followUp?: FollowUpOmit
     notification?: NotificationOmit
     student?: StudentOmit
@@ -3514,6 +3605,7 @@ export namespace Prisma {
     faculties: number
     batches: number
     courses: number
+    enquiryCourse: number
     labs: number
     labTimeSlots: number
     labAllocations: number
@@ -3539,6 +3631,7 @@ export namespace Prisma {
     faculties?: boolean | ClientAdminCountOutputTypeCountFacultiesArgs
     batches?: boolean | ClientAdminCountOutputTypeCountBatchesArgs
     courses?: boolean | ClientAdminCountOutputTypeCountCoursesArgs
+    enquiryCourse?: boolean | ClientAdminCountOutputTypeCountEnquiryCourseArgs
     labs?: boolean | ClientAdminCountOutputTypeCountLabsArgs
     labTimeSlots?: boolean | ClientAdminCountOutputTypeCountLabTimeSlotsArgs
     labAllocations?: boolean | ClientAdminCountOutputTypeCountLabAllocationsArgs
@@ -3596,6 +3689,13 @@ export namespace Prisma {
    */
   export type ClientAdminCountOutputTypeCountCoursesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: CourseWhereInput
+  }
+
+  /**
+   * ClientAdminCountOutputType without action
+   */
+  export type ClientAdminCountOutputTypeCountEnquiryCourseArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: EnquiryCourseWhereInput
   }
 
   /**
@@ -3731,10 +3831,12 @@ export namespace Prisma {
 
   export type EnquiryCountOutputType = {
     followUps: number
+    enquiryCourse: number
   }
 
   export type EnquiryCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     followUps?: boolean | EnquiryCountOutputTypeCountFollowUpsArgs
+    enquiryCourse?: boolean | EnquiryCountOutputTypeCountEnquiryCourseArgs
   }
 
   // Custom InputTypes
@@ -3753,6 +3855,13 @@ export namespace Prisma {
    */
   export type EnquiryCountOutputTypeCountFollowUpsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: FollowUpWhereInput
+  }
+
+  /**
+   * EnquiryCountOutputType without action
+   */
+  export type EnquiryCountOutputTypeCountEnquiryCourseArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: EnquiryCourseWhereInput
   }
 
 
@@ -3883,6 +3992,7 @@ export namespace Prisma {
 
   export type CourseCountOutputType = {
     studentCourses: number
+    enquiryCourse: number
     feeStructures: number
     stationery: number
     studentFees: number
@@ -3896,6 +4006,7 @@ export namespace Prisma {
 
   export type CourseCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     studentCourses?: boolean | CourseCountOutputTypeCountStudentCoursesArgs
+    enquiryCourse?: boolean | CourseCountOutputTypeCountEnquiryCourseArgs
     feeStructures?: boolean | CourseCountOutputTypeCountFeeStructuresArgs
     stationery?: boolean | CourseCountOutputTypeCountStationeryArgs
     studentFees?: boolean | CourseCountOutputTypeCountStudentFeesArgs
@@ -3923,6 +4034,13 @@ export namespace Prisma {
    */
   export type CourseCountOutputTypeCountStudentCoursesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: StudentCourseWhereInput
+  }
+
+  /**
+   * CourseCountOutputType without action
+   */
+  export type CourseCountOutputTypeCountEnquiryCourseArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: EnquiryCourseWhereInput
   }
 
   /**
@@ -4653,6 +4771,7 @@ export namespace Prisma {
     faculties?: boolean | ClientAdmin$facultiesArgs<ExtArgs>
     batches?: boolean | ClientAdmin$batchesArgs<ExtArgs>
     courses?: boolean | ClientAdmin$coursesArgs<ExtArgs>
+    enquiryCourse?: boolean | ClientAdmin$enquiryCourseArgs<ExtArgs>
     labs?: boolean | ClientAdmin$labsArgs<ExtArgs>
     labTimeSlots?: boolean | ClientAdmin$labTimeSlotsArgs<ExtArgs>
     labAllocations?: boolean | ClientAdmin$labAllocationsArgs<ExtArgs>
@@ -4752,6 +4871,7 @@ export namespace Prisma {
     faculties?: boolean | ClientAdmin$facultiesArgs<ExtArgs>
     batches?: boolean | ClientAdmin$batchesArgs<ExtArgs>
     courses?: boolean | ClientAdmin$coursesArgs<ExtArgs>
+    enquiryCourse?: boolean | ClientAdmin$enquiryCourseArgs<ExtArgs>
     labs?: boolean | ClientAdmin$labsArgs<ExtArgs>
     labTimeSlots?: boolean | ClientAdmin$labTimeSlotsArgs<ExtArgs>
     labAllocations?: boolean | ClientAdmin$labAllocationsArgs<ExtArgs>
@@ -4782,6 +4902,7 @@ export namespace Prisma {
       faculties: Prisma.$FacultyPayload<ExtArgs>[]
       batches: Prisma.$BatchPayload<ExtArgs>[]
       courses: Prisma.$CoursePayload<ExtArgs>[]
+      enquiryCourse: Prisma.$EnquiryCoursePayload<ExtArgs>[]
       labs: Prisma.$LabPayload<ExtArgs>[]
       labTimeSlots: Prisma.$LabTimeSlotPayload<ExtArgs>[]
       labAllocations: Prisma.$LabAllocationPayload<ExtArgs>[]
@@ -5221,6 +5342,7 @@ export namespace Prisma {
     faculties<T extends ClientAdmin$facultiesArgs<ExtArgs> = {}>(args?: Subset<T, ClientAdmin$facultiesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FacultyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     batches<T extends ClientAdmin$batchesArgs<ExtArgs> = {}>(args?: Subset<T, ClientAdmin$batchesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BatchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     courses<T extends ClientAdmin$coursesArgs<ExtArgs> = {}>(args?: Subset<T, ClientAdmin$coursesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CoursePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    enquiryCourse<T extends ClientAdmin$enquiryCourseArgs<ExtArgs> = {}>(args?: Subset<T, ClientAdmin$enquiryCourseArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EnquiryCoursePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     labs<T extends ClientAdmin$labsArgs<ExtArgs> = {}>(args?: Subset<T, ClientAdmin$labsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LabPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     labTimeSlots<T extends ClientAdmin$labTimeSlotsArgs<ExtArgs> = {}>(args?: Subset<T, ClientAdmin$labTimeSlotsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LabTimeSlotPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     labAllocations<T extends ClientAdmin$labAllocationsArgs<ExtArgs> = {}>(args?: Subset<T, ClientAdmin$labAllocationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LabAllocationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -5770,6 +5892,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: CourseScalarFieldEnum | CourseScalarFieldEnum[]
+  }
+
+  /**
+   * ClientAdmin.enquiryCourse
+   */
+  export type ClientAdmin$enquiryCourseArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EnquiryCourse
+     */
+    select?: EnquiryCourseSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EnquiryCourse
+     */
+    omit?: EnquiryCourseOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EnquiryCourseInclude<ExtArgs> | null
+    where?: EnquiryCourseWhereInput
+    orderBy?: EnquiryCourseOrderByWithRelationInput | EnquiryCourseOrderByWithRelationInput[]
+    cursor?: EnquiryCourseWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: EnquiryCourseScalarFieldEnum | EnquiryCourseScalarFieldEnum[]
   }
 
   /**
@@ -8725,6 +8871,7 @@ export namespace Prisma {
     clientAdminId?: boolean
     followUps?: boolean | Enquiry$followUpsArgs<ExtArgs>
     student?: boolean | Enquiry$studentArgs<ExtArgs>
+    enquiryCourse?: boolean | Enquiry$enquiryCourseArgs<ExtArgs>
     notification?: boolean | Enquiry$notificationArgs<ExtArgs>
     clientAdmin?: boolean | ClientAdminDefaultArgs<ExtArgs>
     _count?: boolean | EnquiryCountOutputTypeDefaultArgs<ExtArgs>
@@ -8783,6 +8930,7 @@ export namespace Prisma {
   export type EnquiryInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     followUps?: boolean | Enquiry$followUpsArgs<ExtArgs>
     student?: boolean | Enquiry$studentArgs<ExtArgs>
+    enquiryCourse?: boolean | Enquiry$enquiryCourseArgs<ExtArgs>
     notification?: boolean | Enquiry$notificationArgs<ExtArgs>
     clientAdmin?: boolean | ClientAdminDefaultArgs<ExtArgs>
     _count?: boolean | EnquiryCountOutputTypeDefaultArgs<ExtArgs>
@@ -8801,6 +8949,7 @@ export namespace Prisma {
     objects: {
       followUps: Prisma.$FollowUpPayload<ExtArgs>[]
       student: Prisma.$StudentPayload<ExtArgs> | null
+      enquiryCourse: Prisma.$EnquiryCoursePayload<ExtArgs>[]
       notification: Prisma.$NotificationPayload<ExtArgs> | null
       clientAdmin: Prisma.$ClientAdminPayload<ExtArgs>
     }
@@ -9213,6 +9362,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     followUps<T extends Enquiry$followUpsArgs<ExtArgs> = {}>(args?: Subset<T, Enquiry$followUpsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FollowUpPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     student<T extends Enquiry$studentArgs<ExtArgs> = {}>(args?: Subset<T, Enquiry$studentArgs<ExtArgs>>): Prisma__StudentClient<$Result.GetResult<Prisma.$StudentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    enquiryCourse<T extends Enquiry$enquiryCourseArgs<ExtArgs> = {}>(args?: Subset<T, Enquiry$enquiryCourseArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EnquiryCoursePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     notification<T extends Enquiry$notificationArgs<ExtArgs> = {}>(args?: Subset<T, Enquiry$notificationArgs<ExtArgs>>): Prisma__NotificationClient<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     clientAdmin<T extends ClientAdminDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ClientAdminDefaultArgs<ExtArgs>>): Prisma__ClientAdminClient<$Result.GetResult<Prisma.$ClientAdminPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     /**
@@ -9695,6 +9845,30 @@ export namespace Prisma {
   }
 
   /**
+   * Enquiry.enquiryCourse
+   */
+  export type Enquiry$enquiryCourseArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EnquiryCourse
+     */
+    select?: EnquiryCourseSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EnquiryCourse
+     */
+    omit?: EnquiryCourseOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EnquiryCourseInclude<ExtArgs> | null
+    where?: EnquiryCourseWhereInput
+    orderBy?: EnquiryCourseOrderByWithRelationInput | EnquiryCourseOrderByWithRelationInput[]
+    cursor?: EnquiryCourseWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: EnquiryCourseScalarFieldEnum | EnquiryCourseScalarFieldEnum[]
+  }
+
+  /**
    * Enquiry.notification
    */
   export type Enquiry$notificationArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -9729,6 +9903,1105 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: EnquiryInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model EnquiryCourse
+   */
+
+  export type AggregateEnquiryCourse = {
+    _count: EnquiryCourseCountAggregateOutputType | null
+    _avg: EnquiryCourseAvgAggregateOutputType | null
+    _sum: EnquiryCourseSumAggregateOutputType | null
+    _min: EnquiryCourseMinAggregateOutputType | null
+    _max: EnquiryCourseMaxAggregateOutputType | null
+  }
+
+  export type EnquiryCourseAvgAggregateOutputType = {
+    id: number | null
+    courseId: number | null
+  }
+
+  export type EnquiryCourseSumAggregateOutputType = {
+    id: number | null
+    courseId: number | null
+  }
+
+  export type EnquiryCourseMinAggregateOutputType = {
+    id: number | null
+    enquiryId: string | null
+    courseId: number | null
+    clientAdminId: string | null
+  }
+
+  export type EnquiryCourseMaxAggregateOutputType = {
+    id: number | null
+    enquiryId: string | null
+    courseId: number | null
+    clientAdminId: string | null
+  }
+
+  export type EnquiryCourseCountAggregateOutputType = {
+    id: number
+    enquiryId: number
+    courseId: number
+    clientAdminId: number
+    _all: number
+  }
+
+
+  export type EnquiryCourseAvgAggregateInputType = {
+    id?: true
+    courseId?: true
+  }
+
+  export type EnquiryCourseSumAggregateInputType = {
+    id?: true
+    courseId?: true
+  }
+
+  export type EnquiryCourseMinAggregateInputType = {
+    id?: true
+    enquiryId?: true
+    courseId?: true
+    clientAdminId?: true
+  }
+
+  export type EnquiryCourseMaxAggregateInputType = {
+    id?: true
+    enquiryId?: true
+    courseId?: true
+    clientAdminId?: true
+  }
+
+  export type EnquiryCourseCountAggregateInputType = {
+    id?: true
+    enquiryId?: true
+    courseId?: true
+    clientAdminId?: true
+    _all?: true
+  }
+
+  export type EnquiryCourseAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which EnquiryCourse to aggregate.
+     */
+    where?: EnquiryCourseWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EnquiryCourses to fetch.
+     */
+    orderBy?: EnquiryCourseOrderByWithRelationInput | EnquiryCourseOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: EnquiryCourseWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EnquiryCourses from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EnquiryCourses.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned EnquiryCourses
+    **/
+    _count?: true | EnquiryCourseCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: EnquiryCourseAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: EnquiryCourseSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: EnquiryCourseMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: EnquiryCourseMaxAggregateInputType
+  }
+
+  export type GetEnquiryCourseAggregateType<T extends EnquiryCourseAggregateArgs> = {
+        [P in keyof T & keyof AggregateEnquiryCourse]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateEnquiryCourse[P]>
+      : GetScalarType<T[P], AggregateEnquiryCourse[P]>
+  }
+
+
+
+
+  export type EnquiryCourseGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: EnquiryCourseWhereInput
+    orderBy?: EnquiryCourseOrderByWithAggregationInput | EnquiryCourseOrderByWithAggregationInput[]
+    by: EnquiryCourseScalarFieldEnum[] | EnquiryCourseScalarFieldEnum
+    having?: EnquiryCourseScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: EnquiryCourseCountAggregateInputType | true
+    _avg?: EnquiryCourseAvgAggregateInputType
+    _sum?: EnquiryCourseSumAggregateInputType
+    _min?: EnquiryCourseMinAggregateInputType
+    _max?: EnquiryCourseMaxAggregateInputType
+  }
+
+  export type EnquiryCourseGroupByOutputType = {
+    id: number
+    enquiryId: string
+    courseId: number
+    clientAdminId: string
+    _count: EnquiryCourseCountAggregateOutputType | null
+    _avg: EnquiryCourseAvgAggregateOutputType | null
+    _sum: EnquiryCourseSumAggregateOutputType | null
+    _min: EnquiryCourseMinAggregateOutputType | null
+    _max: EnquiryCourseMaxAggregateOutputType | null
+  }
+
+  type GetEnquiryCourseGroupByPayload<T extends EnquiryCourseGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<EnquiryCourseGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof EnquiryCourseGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], EnquiryCourseGroupByOutputType[P]>
+            : GetScalarType<T[P], EnquiryCourseGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type EnquiryCourseSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    enquiryId?: boolean
+    courseId?: boolean
+    clientAdminId?: boolean
+    enquiry?: boolean | EnquiryDefaultArgs<ExtArgs>
+    course?: boolean | CourseDefaultArgs<ExtArgs>
+    clientAdmin?: boolean | ClientAdminDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["enquiryCourse"]>
+
+  export type EnquiryCourseSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    enquiryId?: boolean
+    courseId?: boolean
+    clientAdminId?: boolean
+    enquiry?: boolean | EnquiryDefaultArgs<ExtArgs>
+    course?: boolean | CourseDefaultArgs<ExtArgs>
+    clientAdmin?: boolean | ClientAdminDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["enquiryCourse"]>
+
+  export type EnquiryCourseSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    enquiryId?: boolean
+    courseId?: boolean
+    clientAdminId?: boolean
+    enquiry?: boolean | EnquiryDefaultArgs<ExtArgs>
+    course?: boolean | CourseDefaultArgs<ExtArgs>
+    clientAdmin?: boolean | ClientAdminDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["enquiryCourse"]>
+
+  export type EnquiryCourseSelectScalar = {
+    id?: boolean
+    enquiryId?: boolean
+    courseId?: boolean
+    clientAdminId?: boolean
+  }
+
+  export type EnquiryCourseOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "enquiryId" | "courseId" | "clientAdminId", ExtArgs["result"]["enquiryCourse"]>
+  export type EnquiryCourseInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    enquiry?: boolean | EnquiryDefaultArgs<ExtArgs>
+    course?: boolean | CourseDefaultArgs<ExtArgs>
+    clientAdmin?: boolean | ClientAdminDefaultArgs<ExtArgs>
+  }
+  export type EnquiryCourseIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    enquiry?: boolean | EnquiryDefaultArgs<ExtArgs>
+    course?: boolean | CourseDefaultArgs<ExtArgs>
+    clientAdmin?: boolean | ClientAdminDefaultArgs<ExtArgs>
+  }
+  export type EnquiryCourseIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    enquiry?: boolean | EnquiryDefaultArgs<ExtArgs>
+    course?: boolean | CourseDefaultArgs<ExtArgs>
+    clientAdmin?: boolean | ClientAdminDefaultArgs<ExtArgs>
+  }
+
+  export type $EnquiryCoursePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "EnquiryCourse"
+    objects: {
+      enquiry: Prisma.$EnquiryPayload<ExtArgs>
+      course: Prisma.$CoursePayload<ExtArgs>
+      clientAdmin: Prisma.$ClientAdminPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      enquiryId: string
+      courseId: number
+      clientAdminId: string
+    }, ExtArgs["result"]["enquiryCourse"]>
+    composites: {}
+  }
+
+  type EnquiryCourseGetPayload<S extends boolean | null | undefined | EnquiryCourseDefaultArgs> = $Result.GetResult<Prisma.$EnquiryCoursePayload, S>
+
+  type EnquiryCourseCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<EnquiryCourseFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: EnquiryCourseCountAggregateInputType | true
+    }
+
+  export interface EnquiryCourseDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['EnquiryCourse'], meta: { name: 'EnquiryCourse' } }
+    /**
+     * Find zero or one EnquiryCourse that matches the filter.
+     * @param {EnquiryCourseFindUniqueArgs} args - Arguments to find a EnquiryCourse
+     * @example
+     * // Get one EnquiryCourse
+     * const enquiryCourse = await prisma.enquiryCourse.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends EnquiryCourseFindUniqueArgs>(args: SelectSubset<T, EnquiryCourseFindUniqueArgs<ExtArgs>>): Prisma__EnquiryCourseClient<$Result.GetResult<Prisma.$EnquiryCoursePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one EnquiryCourse that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {EnquiryCourseFindUniqueOrThrowArgs} args - Arguments to find a EnquiryCourse
+     * @example
+     * // Get one EnquiryCourse
+     * const enquiryCourse = await prisma.enquiryCourse.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends EnquiryCourseFindUniqueOrThrowArgs>(args: SelectSubset<T, EnquiryCourseFindUniqueOrThrowArgs<ExtArgs>>): Prisma__EnquiryCourseClient<$Result.GetResult<Prisma.$EnquiryCoursePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first EnquiryCourse that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EnquiryCourseFindFirstArgs} args - Arguments to find a EnquiryCourse
+     * @example
+     * // Get one EnquiryCourse
+     * const enquiryCourse = await prisma.enquiryCourse.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends EnquiryCourseFindFirstArgs>(args?: SelectSubset<T, EnquiryCourseFindFirstArgs<ExtArgs>>): Prisma__EnquiryCourseClient<$Result.GetResult<Prisma.$EnquiryCoursePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first EnquiryCourse that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EnquiryCourseFindFirstOrThrowArgs} args - Arguments to find a EnquiryCourse
+     * @example
+     * // Get one EnquiryCourse
+     * const enquiryCourse = await prisma.enquiryCourse.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends EnquiryCourseFindFirstOrThrowArgs>(args?: SelectSubset<T, EnquiryCourseFindFirstOrThrowArgs<ExtArgs>>): Prisma__EnquiryCourseClient<$Result.GetResult<Prisma.$EnquiryCoursePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more EnquiryCourses that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EnquiryCourseFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all EnquiryCourses
+     * const enquiryCourses = await prisma.enquiryCourse.findMany()
+     * 
+     * // Get first 10 EnquiryCourses
+     * const enquiryCourses = await prisma.enquiryCourse.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const enquiryCourseWithIdOnly = await prisma.enquiryCourse.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends EnquiryCourseFindManyArgs>(args?: SelectSubset<T, EnquiryCourseFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EnquiryCoursePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a EnquiryCourse.
+     * @param {EnquiryCourseCreateArgs} args - Arguments to create a EnquiryCourse.
+     * @example
+     * // Create one EnquiryCourse
+     * const EnquiryCourse = await prisma.enquiryCourse.create({
+     *   data: {
+     *     // ... data to create a EnquiryCourse
+     *   }
+     * })
+     * 
+     */
+    create<T extends EnquiryCourseCreateArgs>(args: SelectSubset<T, EnquiryCourseCreateArgs<ExtArgs>>): Prisma__EnquiryCourseClient<$Result.GetResult<Prisma.$EnquiryCoursePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many EnquiryCourses.
+     * @param {EnquiryCourseCreateManyArgs} args - Arguments to create many EnquiryCourses.
+     * @example
+     * // Create many EnquiryCourses
+     * const enquiryCourse = await prisma.enquiryCourse.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends EnquiryCourseCreateManyArgs>(args?: SelectSubset<T, EnquiryCourseCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many EnquiryCourses and returns the data saved in the database.
+     * @param {EnquiryCourseCreateManyAndReturnArgs} args - Arguments to create many EnquiryCourses.
+     * @example
+     * // Create many EnquiryCourses
+     * const enquiryCourse = await prisma.enquiryCourse.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many EnquiryCourses and only return the `id`
+     * const enquiryCourseWithIdOnly = await prisma.enquiryCourse.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends EnquiryCourseCreateManyAndReturnArgs>(args?: SelectSubset<T, EnquiryCourseCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EnquiryCoursePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a EnquiryCourse.
+     * @param {EnquiryCourseDeleteArgs} args - Arguments to delete one EnquiryCourse.
+     * @example
+     * // Delete one EnquiryCourse
+     * const EnquiryCourse = await prisma.enquiryCourse.delete({
+     *   where: {
+     *     // ... filter to delete one EnquiryCourse
+     *   }
+     * })
+     * 
+     */
+    delete<T extends EnquiryCourseDeleteArgs>(args: SelectSubset<T, EnquiryCourseDeleteArgs<ExtArgs>>): Prisma__EnquiryCourseClient<$Result.GetResult<Prisma.$EnquiryCoursePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one EnquiryCourse.
+     * @param {EnquiryCourseUpdateArgs} args - Arguments to update one EnquiryCourse.
+     * @example
+     * // Update one EnquiryCourse
+     * const enquiryCourse = await prisma.enquiryCourse.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends EnquiryCourseUpdateArgs>(args: SelectSubset<T, EnquiryCourseUpdateArgs<ExtArgs>>): Prisma__EnquiryCourseClient<$Result.GetResult<Prisma.$EnquiryCoursePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more EnquiryCourses.
+     * @param {EnquiryCourseDeleteManyArgs} args - Arguments to filter EnquiryCourses to delete.
+     * @example
+     * // Delete a few EnquiryCourses
+     * const { count } = await prisma.enquiryCourse.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends EnquiryCourseDeleteManyArgs>(args?: SelectSubset<T, EnquiryCourseDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more EnquiryCourses.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EnquiryCourseUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many EnquiryCourses
+     * const enquiryCourse = await prisma.enquiryCourse.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends EnquiryCourseUpdateManyArgs>(args: SelectSubset<T, EnquiryCourseUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more EnquiryCourses and returns the data updated in the database.
+     * @param {EnquiryCourseUpdateManyAndReturnArgs} args - Arguments to update many EnquiryCourses.
+     * @example
+     * // Update many EnquiryCourses
+     * const enquiryCourse = await prisma.enquiryCourse.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more EnquiryCourses and only return the `id`
+     * const enquiryCourseWithIdOnly = await prisma.enquiryCourse.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends EnquiryCourseUpdateManyAndReturnArgs>(args: SelectSubset<T, EnquiryCourseUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EnquiryCoursePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one EnquiryCourse.
+     * @param {EnquiryCourseUpsertArgs} args - Arguments to update or create a EnquiryCourse.
+     * @example
+     * // Update or create a EnquiryCourse
+     * const enquiryCourse = await prisma.enquiryCourse.upsert({
+     *   create: {
+     *     // ... data to create a EnquiryCourse
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the EnquiryCourse we want to update
+     *   }
+     * })
+     */
+    upsert<T extends EnquiryCourseUpsertArgs>(args: SelectSubset<T, EnquiryCourseUpsertArgs<ExtArgs>>): Prisma__EnquiryCourseClient<$Result.GetResult<Prisma.$EnquiryCoursePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of EnquiryCourses.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EnquiryCourseCountArgs} args - Arguments to filter EnquiryCourses to count.
+     * @example
+     * // Count the number of EnquiryCourses
+     * const count = await prisma.enquiryCourse.count({
+     *   where: {
+     *     // ... the filter for the EnquiryCourses we want to count
+     *   }
+     * })
+    **/
+    count<T extends EnquiryCourseCountArgs>(
+      args?: Subset<T, EnquiryCourseCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], EnquiryCourseCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a EnquiryCourse.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EnquiryCourseAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends EnquiryCourseAggregateArgs>(args: Subset<T, EnquiryCourseAggregateArgs>): Prisma.PrismaPromise<GetEnquiryCourseAggregateType<T>>
+
+    /**
+     * Group by EnquiryCourse.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EnquiryCourseGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends EnquiryCourseGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: EnquiryCourseGroupByArgs['orderBy'] }
+        : { orderBy?: EnquiryCourseGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, EnquiryCourseGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetEnquiryCourseGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the EnquiryCourse model
+   */
+  readonly fields: EnquiryCourseFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for EnquiryCourse.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__EnquiryCourseClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    enquiry<T extends EnquiryDefaultArgs<ExtArgs> = {}>(args?: Subset<T, EnquiryDefaultArgs<ExtArgs>>): Prisma__EnquiryClient<$Result.GetResult<Prisma.$EnquiryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    course<T extends CourseDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CourseDefaultArgs<ExtArgs>>): Prisma__CourseClient<$Result.GetResult<Prisma.$CoursePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    clientAdmin<T extends ClientAdminDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ClientAdminDefaultArgs<ExtArgs>>): Prisma__ClientAdminClient<$Result.GetResult<Prisma.$ClientAdminPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the EnquiryCourse model
+   */
+  interface EnquiryCourseFieldRefs {
+    readonly id: FieldRef<"EnquiryCourse", 'Int'>
+    readonly enquiryId: FieldRef<"EnquiryCourse", 'String'>
+    readonly courseId: FieldRef<"EnquiryCourse", 'Int'>
+    readonly clientAdminId: FieldRef<"EnquiryCourse", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * EnquiryCourse findUnique
+   */
+  export type EnquiryCourseFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EnquiryCourse
+     */
+    select?: EnquiryCourseSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EnquiryCourse
+     */
+    omit?: EnquiryCourseOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EnquiryCourseInclude<ExtArgs> | null
+    /**
+     * Filter, which EnquiryCourse to fetch.
+     */
+    where: EnquiryCourseWhereUniqueInput
+  }
+
+  /**
+   * EnquiryCourse findUniqueOrThrow
+   */
+  export type EnquiryCourseFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EnquiryCourse
+     */
+    select?: EnquiryCourseSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EnquiryCourse
+     */
+    omit?: EnquiryCourseOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EnquiryCourseInclude<ExtArgs> | null
+    /**
+     * Filter, which EnquiryCourse to fetch.
+     */
+    where: EnquiryCourseWhereUniqueInput
+  }
+
+  /**
+   * EnquiryCourse findFirst
+   */
+  export type EnquiryCourseFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EnquiryCourse
+     */
+    select?: EnquiryCourseSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EnquiryCourse
+     */
+    omit?: EnquiryCourseOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EnquiryCourseInclude<ExtArgs> | null
+    /**
+     * Filter, which EnquiryCourse to fetch.
+     */
+    where?: EnquiryCourseWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EnquiryCourses to fetch.
+     */
+    orderBy?: EnquiryCourseOrderByWithRelationInput | EnquiryCourseOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for EnquiryCourses.
+     */
+    cursor?: EnquiryCourseWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EnquiryCourses from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EnquiryCourses.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of EnquiryCourses.
+     */
+    distinct?: EnquiryCourseScalarFieldEnum | EnquiryCourseScalarFieldEnum[]
+  }
+
+  /**
+   * EnquiryCourse findFirstOrThrow
+   */
+  export type EnquiryCourseFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EnquiryCourse
+     */
+    select?: EnquiryCourseSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EnquiryCourse
+     */
+    omit?: EnquiryCourseOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EnquiryCourseInclude<ExtArgs> | null
+    /**
+     * Filter, which EnquiryCourse to fetch.
+     */
+    where?: EnquiryCourseWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EnquiryCourses to fetch.
+     */
+    orderBy?: EnquiryCourseOrderByWithRelationInput | EnquiryCourseOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for EnquiryCourses.
+     */
+    cursor?: EnquiryCourseWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EnquiryCourses from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EnquiryCourses.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of EnquiryCourses.
+     */
+    distinct?: EnquiryCourseScalarFieldEnum | EnquiryCourseScalarFieldEnum[]
+  }
+
+  /**
+   * EnquiryCourse findMany
+   */
+  export type EnquiryCourseFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EnquiryCourse
+     */
+    select?: EnquiryCourseSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EnquiryCourse
+     */
+    omit?: EnquiryCourseOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EnquiryCourseInclude<ExtArgs> | null
+    /**
+     * Filter, which EnquiryCourses to fetch.
+     */
+    where?: EnquiryCourseWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EnquiryCourses to fetch.
+     */
+    orderBy?: EnquiryCourseOrderByWithRelationInput | EnquiryCourseOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing EnquiryCourses.
+     */
+    cursor?: EnquiryCourseWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EnquiryCourses from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EnquiryCourses.
+     */
+    skip?: number
+    distinct?: EnquiryCourseScalarFieldEnum | EnquiryCourseScalarFieldEnum[]
+  }
+
+  /**
+   * EnquiryCourse create
+   */
+  export type EnquiryCourseCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EnquiryCourse
+     */
+    select?: EnquiryCourseSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EnquiryCourse
+     */
+    omit?: EnquiryCourseOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EnquiryCourseInclude<ExtArgs> | null
+    /**
+     * The data needed to create a EnquiryCourse.
+     */
+    data: XOR<EnquiryCourseCreateInput, EnquiryCourseUncheckedCreateInput>
+  }
+
+  /**
+   * EnquiryCourse createMany
+   */
+  export type EnquiryCourseCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many EnquiryCourses.
+     */
+    data: EnquiryCourseCreateManyInput | EnquiryCourseCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * EnquiryCourse createManyAndReturn
+   */
+  export type EnquiryCourseCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EnquiryCourse
+     */
+    select?: EnquiryCourseSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the EnquiryCourse
+     */
+    omit?: EnquiryCourseOmit<ExtArgs> | null
+    /**
+     * The data used to create many EnquiryCourses.
+     */
+    data: EnquiryCourseCreateManyInput | EnquiryCourseCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EnquiryCourseIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * EnquiryCourse update
+   */
+  export type EnquiryCourseUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EnquiryCourse
+     */
+    select?: EnquiryCourseSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EnquiryCourse
+     */
+    omit?: EnquiryCourseOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EnquiryCourseInclude<ExtArgs> | null
+    /**
+     * The data needed to update a EnquiryCourse.
+     */
+    data: XOR<EnquiryCourseUpdateInput, EnquiryCourseUncheckedUpdateInput>
+    /**
+     * Choose, which EnquiryCourse to update.
+     */
+    where: EnquiryCourseWhereUniqueInput
+  }
+
+  /**
+   * EnquiryCourse updateMany
+   */
+  export type EnquiryCourseUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update EnquiryCourses.
+     */
+    data: XOR<EnquiryCourseUpdateManyMutationInput, EnquiryCourseUncheckedUpdateManyInput>
+    /**
+     * Filter which EnquiryCourses to update
+     */
+    where?: EnquiryCourseWhereInput
+    /**
+     * Limit how many EnquiryCourses to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * EnquiryCourse updateManyAndReturn
+   */
+  export type EnquiryCourseUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EnquiryCourse
+     */
+    select?: EnquiryCourseSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the EnquiryCourse
+     */
+    omit?: EnquiryCourseOmit<ExtArgs> | null
+    /**
+     * The data used to update EnquiryCourses.
+     */
+    data: XOR<EnquiryCourseUpdateManyMutationInput, EnquiryCourseUncheckedUpdateManyInput>
+    /**
+     * Filter which EnquiryCourses to update
+     */
+    where?: EnquiryCourseWhereInput
+    /**
+     * Limit how many EnquiryCourses to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EnquiryCourseIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * EnquiryCourse upsert
+   */
+  export type EnquiryCourseUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EnquiryCourse
+     */
+    select?: EnquiryCourseSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EnquiryCourse
+     */
+    omit?: EnquiryCourseOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EnquiryCourseInclude<ExtArgs> | null
+    /**
+     * The filter to search for the EnquiryCourse to update in case it exists.
+     */
+    where: EnquiryCourseWhereUniqueInput
+    /**
+     * In case the EnquiryCourse found by the `where` argument doesn't exist, create a new EnquiryCourse with this data.
+     */
+    create: XOR<EnquiryCourseCreateInput, EnquiryCourseUncheckedCreateInput>
+    /**
+     * In case the EnquiryCourse was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<EnquiryCourseUpdateInput, EnquiryCourseUncheckedUpdateInput>
+  }
+
+  /**
+   * EnquiryCourse delete
+   */
+  export type EnquiryCourseDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EnquiryCourse
+     */
+    select?: EnquiryCourseSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EnquiryCourse
+     */
+    omit?: EnquiryCourseOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EnquiryCourseInclude<ExtArgs> | null
+    /**
+     * Filter which EnquiryCourse to delete.
+     */
+    where: EnquiryCourseWhereUniqueInput
+  }
+
+  /**
+   * EnquiryCourse deleteMany
+   */
+  export type EnquiryCourseDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which EnquiryCourses to delete
+     */
+    where?: EnquiryCourseWhereInput
+    /**
+     * Limit how many EnquiryCourses to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * EnquiryCourse without action
+   */
+  export type EnquiryCourseDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EnquiryCourse
+     */
+    select?: EnquiryCourseSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EnquiryCourse
+     */
+    omit?: EnquiryCourseOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EnquiryCourseInclude<ExtArgs> | null
   }
 
 
@@ -13866,6 +15139,7 @@ export namespace Prisma {
     clientAdminId?: boolean
     courseFeeStructure?: boolean | Course$courseFeeStructureArgs<ExtArgs>
     studentCourses?: boolean | Course$studentCoursesArgs<ExtArgs>
+    enquiryCourse?: boolean | Course$enquiryCourseArgs<ExtArgs>
     feeStructures?: boolean | Course$feeStructuresArgs<ExtArgs>
     stationery?: boolean | Course$stationeryArgs<ExtArgs>
     studentFees?: boolean | Course$studentFeesArgs<ExtArgs>
@@ -13909,6 +15183,7 @@ export namespace Prisma {
   export type CourseInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     courseFeeStructure?: boolean | Course$courseFeeStructureArgs<ExtArgs>
     studentCourses?: boolean | Course$studentCoursesArgs<ExtArgs>
+    enquiryCourse?: boolean | Course$enquiryCourseArgs<ExtArgs>
     feeStructures?: boolean | Course$feeStructuresArgs<ExtArgs>
     stationery?: boolean | Course$stationeryArgs<ExtArgs>
     studentFees?: boolean | Course$studentFeesArgs<ExtArgs>
@@ -13933,6 +15208,7 @@ export namespace Prisma {
     objects: {
       courseFeeStructure: Prisma.$CourseFeeStructurePayload<ExtArgs> | null
       studentCourses: Prisma.$StudentCoursePayload<ExtArgs>[]
+      enquiryCourse: Prisma.$EnquiryCoursePayload<ExtArgs>[]
       feeStructures: Prisma.$FeeStructurePayload<ExtArgs>[]
       stationery: Prisma.$StationeryIssuePayload<ExtArgs>[]
       studentFees: Prisma.$StudentFeePayload<ExtArgs>[]
@@ -14346,6 +15622,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     courseFeeStructure<T extends Course$courseFeeStructureArgs<ExtArgs> = {}>(args?: Subset<T, Course$courseFeeStructureArgs<ExtArgs>>): Prisma__CourseFeeStructureClient<$Result.GetResult<Prisma.$CourseFeeStructurePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     studentCourses<T extends Course$studentCoursesArgs<ExtArgs> = {}>(args?: Subset<T, Course$studentCoursesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StudentCoursePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    enquiryCourse<T extends Course$enquiryCourseArgs<ExtArgs> = {}>(args?: Subset<T, Course$enquiryCourseArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EnquiryCoursePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     feeStructures<T extends Course$feeStructuresArgs<ExtArgs> = {}>(args?: Subset<T, Course$feeStructuresArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FeeStructurePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     stationery<T extends Course$stationeryArgs<ExtArgs> = {}>(args?: Subset<T, Course$stationeryArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StationeryIssuePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     studentFees<T extends Course$studentFeesArgs<ExtArgs> = {}>(args?: Subset<T, Course$studentFeesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StudentFeePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -14826,6 +16103,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: StudentCourseScalarFieldEnum | StudentCourseScalarFieldEnum[]
+  }
+
+  /**
+   * Course.enquiryCourse
+   */
+  export type Course$enquiryCourseArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EnquiryCourse
+     */
+    select?: EnquiryCourseSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EnquiryCourse
+     */
+    omit?: EnquiryCourseOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EnquiryCourseInclude<ExtArgs> | null
+    where?: EnquiryCourseWhereInput
+    orderBy?: EnquiryCourseOrderByWithRelationInput | EnquiryCourseOrderByWithRelationInput[]
+    cursor?: EnquiryCourseWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: EnquiryCourseScalarFieldEnum | EnquiryCourseScalarFieldEnum[]
   }
 
   /**
@@ -39835,6 +41136,16 @@ export namespace Prisma {
   export type EnquiryScalarFieldEnum = (typeof EnquiryScalarFieldEnum)[keyof typeof EnquiryScalarFieldEnum]
 
 
+  export const EnquiryCourseScalarFieldEnum: {
+    id: 'id',
+    enquiryId: 'enquiryId',
+    courseId: 'courseId',
+    clientAdminId: 'clientAdminId'
+  };
+
+  export type EnquiryCourseScalarFieldEnum = (typeof EnquiryCourseScalarFieldEnum)[keyof typeof EnquiryCourseScalarFieldEnum]
+
+
   export const FollowUpScalarFieldEnum: {
     id: 'id',
     enquiryId: 'enquiryId',
@@ -40400,6 +41711,7 @@ export namespace Prisma {
     faculties?: FacultyListRelationFilter
     batches?: BatchListRelationFilter
     courses?: CourseListRelationFilter
+    enquiryCourse?: EnquiryCourseListRelationFilter
     labs?: LabListRelationFilter
     labTimeSlots?: LabTimeSlotListRelationFilter
     labAllocations?: LabAllocationListRelationFilter
@@ -40446,6 +41758,7 @@ export namespace Prisma {
     faculties?: FacultyOrderByRelationAggregateInput
     batches?: BatchOrderByRelationAggregateInput
     courses?: CourseOrderByRelationAggregateInput
+    enquiryCourse?: EnquiryCourseOrderByRelationAggregateInput
     labs?: LabOrderByRelationAggregateInput
     labTimeSlots?: LabTimeSlotOrderByRelationAggregateInput
     labAllocations?: LabAllocationOrderByRelationAggregateInput
@@ -40495,6 +41808,7 @@ export namespace Prisma {
     faculties?: FacultyListRelationFilter
     batches?: BatchListRelationFilter
     courses?: CourseListRelationFilter
+    enquiryCourse?: EnquiryCourseListRelationFilter
     labs?: LabListRelationFilter
     labTimeSlots?: LabTimeSlotListRelationFilter
     labAllocations?: LabAllocationListRelationFilter
@@ -40747,6 +42061,7 @@ export namespace Prisma {
     clientAdminId?: StringFilter<"Enquiry"> | string
     followUps?: FollowUpListRelationFilter
     student?: XOR<StudentNullableScalarRelationFilter, StudentWhereInput> | null
+    enquiryCourse?: EnquiryCourseListRelationFilter
     notification?: XOR<NotificationNullableScalarRelationFilter, NotificationWhereInput> | null
     clientAdmin?: XOR<ClientAdminScalarRelationFilter, ClientAdminWhereInput>
   }
@@ -40766,6 +42081,7 @@ export namespace Prisma {
     clientAdminId?: SortOrder
     followUps?: FollowUpOrderByRelationAggregateInput
     student?: StudentOrderByWithRelationInput
+    enquiryCourse?: EnquiryCourseOrderByRelationAggregateInput
     notification?: NotificationOrderByWithRelationInput
     clientAdmin?: ClientAdminOrderByWithRelationInput
   }
@@ -40788,6 +42104,7 @@ export namespace Prisma {
     clientAdminId?: StringFilter<"Enquiry"> | string
     followUps?: FollowUpListRelationFilter
     student?: XOR<StudentNullableScalarRelationFilter, StudentWhereInput> | null
+    enquiryCourse?: EnquiryCourseListRelationFilter
     notification?: XOR<NotificationNullableScalarRelationFilter, NotificationWhereInput> | null
     clientAdmin?: XOR<ClientAdminScalarRelationFilter, ClientAdminWhereInput>
   }, "id" | "studentId">
@@ -40828,6 +42145,65 @@ export namespace Prisma {
     isConverted?: BoolWithAggregatesFilter<"Enquiry"> | boolean
     studentId?: IntNullableWithAggregatesFilter<"Enquiry"> | number | null
     clientAdminId?: StringWithAggregatesFilter<"Enquiry"> | string
+  }
+
+  export type EnquiryCourseWhereInput = {
+    AND?: EnquiryCourseWhereInput | EnquiryCourseWhereInput[]
+    OR?: EnquiryCourseWhereInput[]
+    NOT?: EnquiryCourseWhereInput | EnquiryCourseWhereInput[]
+    id?: IntFilter<"EnquiryCourse"> | number
+    enquiryId?: StringFilter<"EnquiryCourse"> | string
+    courseId?: IntFilter<"EnquiryCourse"> | number
+    clientAdminId?: StringFilter<"EnquiryCourse"> | string
+    enquiry?: XOR<EnquiryScalarRelationFilter, EnquiryWhereInput>
+    course?: XOR<CourseScalarRelationFilter, CourseWhereInput>
+    clientAdmin?: XOR<ClientAdminScalarRelationFilter, ClientAdminWhereInput>
+  }
+
+  export type EnquiryCourseOrderByWithRelationInput = {
+    id?: SortOrder
+    enquiryId?: SortOrder
+    courseId?: SortOrder
+    clientAdminId?: SortOrder
+    enquiry?: EnquiryOrderByWithRelationInput
+    course?: CourseOrderByWithRelationInput
+    clientAdmin?: ClientAdminOrderByWithRelationInput
+  }
+
+  export type EnquiryCourseWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    enquiryId_courseId?: EnquiryCourseEnquiryIdCourseIdCompoundUniqueInput
+    AND?: EnquiryCourseWhereInput | EnquiryCourseWhereInput[]
+    OR?: EnquiryCourseWhereInput[]
+    NOT?: EnquiryCourseWhereInput | EnquiryCourseWhereInput[]
+    enquiryId?: StringFilter<"EnquiryCourse"> | string
+    courseId?: IntFilter<"EnquiryCourse"> | number
+    clientAdminId?: StringFilter<"EnquiryCourse"> | string
+    enquiry?: XOR<EnquiryScalarRelationFilter, EnquiryWhereInput>
+    course?: XOR<CourseScalarRelationFilter, CourseWhereInput>
+    clientAdmin?: XOR<ClientAdminScalarRelationFilter, ClientAdminWhereInput>
+  }, "id" | "enquiryId_courseId">
+
+  export type EnquiryCourseOrderByWithAggregationInput = {
+    id?: SortOrder
+    enquiryId?: SortOrder
+    courseId?: SortOrder
+    clientAdminId?: SortOrder
+    _count?: EnquiryCourseCountOrderByAggregateInput
+    _avg?: EnquiryCourseAvgOrderByAggregateInput
+    _max?: EnquiryCourseMaxOrderByAggregateInput
+    _min?: EnquiryCourseMinOrderByAggregateInput
+    _sum?: EnquiryCourseSumOrderByAggregateInput
+  }
+
+  export type EnquiryCourseScalarWhereWithAggregatesInput = {
+    AND?: EnquiryCourseScalarWhereWithAggregatesInput | EnquiryCourseScalarWhereWithAggregatesInput[]
+    OR?: EnquiryCourseScalarWhereWithAggregatesInput[]
+    NOT?: EnquiryCourseScalarWhereWithAggregatesInput | EnquiryCourseScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"EnquiryCourse"> | number
+    enquiryId?: StringWithAggregatesFilter<"EnquiryCourse"> | string
+    courseId?: IntWithAggregatesFilter<"EnquiryCourse"> | number
+    clientAdminId?: StringWithAggregatesFilter<"EnquiryCourse"> | string
   }
 
   export type FollowUpWhereInput = {
@@ -41153,6 +42529,7 @@ export namespace Prisma {
     clientAdminId?: StringFilter<"Course"> | string
     courseFeeStructure?: XOR<CourseFeeStructureNullableScalarRelationFilter, CourseFeeStructureWhereInput> | null
     studentCourses?: StudentCourseListRelationFilter
+    enquiryCourse?: EnquiryCourseListRelationFilter
     feeStructures?: FeeStructureListRelationFilter
     stationery?: StationeryIssueListRelationFilter
     studentFees?: StudentFeeListRelationFilter
@@ -41173,6 +42550,7 @@ export namespace Prisma {
     clientAdminId?: SortOrder
     courseFeeStructure?: CourseFeeStructureOrderByWithRelationInput
     studentCourses?: StudentCourseOrderByRelationAggregateInput
+    enquiryCourse?: EnquiryCourseOrderByRelationAggregateInput
     feeStructures?: FeeStructureOrderByRelationAggregateInput
     stationery?: StationeryIssueOrderByRelationAggregateInput
     studentFees?: StudentFeeOrderByRelationAggregateInput
@@ -41196,6 +42574,7 @@ export namespace Prisma {
     clientAdminId?: StringFilter<"Course"> | string
     courseFeeStructure?: XOR<CourseFeeStructureNullableScalarRelationFilter, CourseFeeStructureWhereInput> | null
     studentCourses?: StudentCourseListRelationFilter
+    enquiryCourse?: EnquiryCourseListRelationFilter
     feeStructures?: FeeStructureListRelationFilter
     stationery?: StationeryIssueListRelationFilter
     studentFees?: StudentFeeListRelationFilter
@@ -42861,6 +44240,7 @@ export namespace Prisma {
     faculties?: FacultyCreateNestedManyWithoutClientAdminInput
     batches?: BatchCreateNestedManyWithoutClientAdminInput
     courses?: CourseCreateNestedManyWithoutClientAdminInput
+    enquiryCourse?: EnquiryCourseCreateNestedManyWithoutClientAdminInput
     labs?: LabCreateNestedManyWithoutClientAdminInput
     labTimeSlots?: LabTimeSlotCreateNestedManyWithoutClientAdminInput
     labAllocations?: LabAllocationCreateNestedManyWithoutClientAdminInput
@@ -42907,6 +44287,7 @@ export namespace Prisma {
     faculties?: FacultyUncheckedCreateNestedManyWithoutClientAdminInput
     batches?: BatchUncheckedCreateNestedManyWithoutClientAdminInput
     courses?: CourseUncheckedCreateNestedManyWithoutClientAdminInput
+    enquiryCourse?: EnquiryCourseUncheckedCreateNestedManyWithoutClientAdminInput
     labs?: LabUncheckedCreateNestedManyWithoutClientAdminInput
     labTimeSlots?: LabTimeSlotUncheckedCreateNestedManyWithoutClientAdminInput
     labAllocations?: LabAllocationUncheckedCreateNestedManyWithoutClientAdminInput
@@ -42953,6 +44334,7 @@ export namespace Prisma {
     faculties?: FacultyUpdateManyWithoutClientAdminNestedInput
     batches?: BatchUpdateManyWithoutClientAdminNestedInput
     courses?: CourseUpdateManyWithoutClientAdminNestedInput
+    enquiryCourse?: EnquiryCourseUpdateManyWithoutClientAdminNestedInput
     labs?: LabUpdateManyWithoutClientAdminNestedInput
     labTimeSlots?: LabTimeSlotUpdateManyWithoutClientAdminNestedInput
     labAllocations?: LabAllocationUpdateManyWithoutClientAdminNestedInput
@@ -42999,6 +44381,7 @@ export namespace Prisma {
     faculties?: FacultyUncheckedUpdateManyWithoutClientAdminNestedInput
     batches?: BatchUncheckedUpdateManyWithoutClientAdminNestedInput
     courses?: CourseUncheckedUpdateManyWithoutClientAdminNestedInput
+    enquiryCourse?: EnquiryCourseUncheckedUpdateManyWithoutClientAdminNestedInput
     labs?: LabUncheckedUpdateManyWithoutClientAdminNestedInput
     labTimeSlots?: LabTimeSlotUncheckedUpdateManyWithoutClientAdminNestedInput
     labAllocations?: LabAllocationUncheckedUpdateManyWithoutClientAdminNestedInput
@@ -43284,6 +44667,7 @@ export namespace Prisma {
     isConverted?: boolean
     followUps?: FollowUpCreateNestedManyWithoutEnquiryInput
     student?: StudentCreateNestedOneWithoutEnquiryInput
+    enquiryCourse?: EnquiryCourseCreateNestedManyWithoutEnquiryInput
     notification?: NotificationCreateNestedOneWithoutEnquiryInput
     clientAdmin: ClientAdminCreateNestedOneWithoutEnquiriesInput
   }
@@ -43302,6 +44686,7 @@ export namespace Prisma {
     studentId?: number | null
     clientAdminId: string
     followUps?: FollowUpUncheckedCreateNestedManyWithoutEnquiryInput
+    enquiryCourse?: EnquiryCourseUncheckedCreateNestedManyWithoutEnquiryInput
     notification?: NotificationUncheckedCreateNestedOneWithoutEnquiryInput
   }
 
@@ -43318,6 +44703,7 @@ export namespace Prisma {
     isConverted?: BoolFieldUpdateOperationsInput | boolean
     followUps?: FollowUpUpdateManyWithoutEnquiryNestedInput
     student?: StudentUpdateOneWithoutEnquiryNestedInput
+    enquiryCourse?: EnquiryCourseUpdateManyWithoutEnquiryNestedInput
     notification?: NotificationUpdateOneWithoutEnquiryNestedInput
     clientAdmin?: ClientAdminUpdateOneRequiredWithoutEnquiriesNestedInput
   }
@@ -43336,6 +44722,7 @@ export namespace Prisma {
     studentId?: NullableIntFieldUpdateOperationsInput | number | null
     clientAdminId?: StringFieldUpdateOperationsInput | string
     followUps?: FollowUpUncheckedUpdateManyWithoutEnquiryNestedInput
+    enquiryCourse?: EnquiryCourseUncheckedUpdateManyWithoutEnquiryNestedInput
     notification?: NotificationUncheckedUpdateOneWithoutEnquiryNestedInput
   }
 
@@ -43379,6 +44766,50 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     isConverted?: BoolFieldUpdateOperationsInput | boolean
     studentId?: NullableIntFieldUpdateOperationsInput | number | null
+    clientAdminId?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type EnquiryCourseCreateInput = {
+    enquiry: EnquiryCreateNestedOneWithoutEnquiryCourseInput
+    course: CourseCreateNestedOneWithoutEnquiryCourseInput
+    clientAdmin: ClientAdminCreateNestedOneWithoutEnquiryCourseInput
+  }
+
+  export type EnquiryCourseUncheckedCreateInput = {
+    id?: number
+    enquiryId: string
+    courseId: number
+    clientAdminId: string
+  }
+
+  export type EnquiryCourseUpdateInput = {
+    enquiry?: EnquiryUpdateOneRequiredWithoutEnquiryCourseNestedInput
+    course?: CourseUpdateOneRequiredWithoutEnquiryCourseNestedInput
+    clientAdmin?: ClientAdminUpdateOneRequiredWithoutEnquiryCourseNestedInput
+  }
+
+  export type EnquiryCourseUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    enquiryId?: StringFieldUpdateOperationsInput | string
+    courseId?: IntFieldUpdateOperationsInput | number
+    clientAdminId?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type EnquiryCourseCreateManyInput = {
+    id?: number
+    enquiryId: string
+    courseId: number
+    clientAdminId: string
+  }
+
+  export type EnquiryCourseUpdateManyMutationInput = {
+
+  }
+
+  export type EnquiryCourseUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    enquiryId?: StringFieldUpdateOperationsInput | string
+    courseId?: IntFieldUpdateOperationsInput | number
     clientAdminId?: StringFieldUpdateOperationsInput | string
   }
 
@@ -43732,6 +45163,7 @@ export namespace Prisma {
     description?: string | null
     courseFeeStructure?: CourseFeeStructureCreateNestedOneWithoutCourseInput
     studentCourses?: StudentCourseCreateNestedManyWithoutCourseInput
+    enquiryCourse?: EnquiryCourseCreateNestedManyWithoutCourseInput
     feeStructures?: FeeStructureCreateNestedManyWithoutCourseInput
     stationery?: StationeryIssueCreateNestedManyWithoutCourseInput
     studentFees?: StudentFeeCreateNestedManyWithoutCourseInput
@@ -43752,6 +45184,7 @@ export namespace Prisma {
     clientAdminId: string
     courseFeeStructure?: CourseFeeStructureUncheckedCreateNestedOneWithoutCourseInput
     studentCourses?: StudentCourseUncheckedCreateNestedManyWithoutCourseInput
+    enquiryCourse?: EnquiryCourseUncheckedCreateNestedManyWithoutCourseInput
     feeStructures?: FeeStructureUncheckedCreateNestedManyWithoutCourseInput
     stationery?: StationeryIssueUncheckedCreateNestedManyWithoutCourseInput
     studentFees?: StudentFeeUncheckedCreateNestedManyWithoutCourseInput
@@ -43769,6 +45202,7 @@ export namespace Prisma {
     description?: NullableStringFieldUpdateOperationsInput | string | null
     courseFeeStructure?: CourseFeeStructureUpdateOneWithoutCourseNestedInput
     studentCourses?: StudentCourseUpdateManyWithoutCourseNestedInput
+    enquiryCourse?: EnquiryCourseUpdateManyWithoutCourseNestedInput
     feeStructures?: FeeStructureUpdateManyWithoutCourseNestedInput
     stationery?: StationeryIssueUpdateManyWithoutCourseNestedInput
     studentFees?: StudentFeeUpdateManyWithoutCourseNestedInput
@@ -43789,6 +45223,7 @@ export namespace Prisma {
     clientAdminId?: StringFieldUpdateOperationsInput | string
     courseFeeStructure?: CourseFeeStructureUncheckedUpdateOneWithoutCourseNestedInput
     studentCourses?: StudentCourseUncheckedUpdateManyWithoutCourseNestedInput
+    enquiryCourse?: EnquiryCourseUncheckedUpdateManyWithoutCourseNestedInput
     feeStructures?: FeeStructureUncheckedUpdateManyWithoutCourseNestedInput
     stationery?: StationeryIssueUncheckedUpdateManyWithoutCourseNestedInput
     studentFees?: StudentFeeUncheckedUpdateManyWithoutCourseNestedInput
@@ -45384,6 +46819,12 @@ export namespace Prisma {
     none?: CourseWhereInput
   }
 
+  export type EnquiryCourseListRelationFilter = {
+    every?: EnquiryCourseWhereInput
+    some?: EnquiryCourseWhereInput
+    none?: EnquiryCourseWhereInput
+  }
+
   export type LabListRelationFilter = {
     every?: LabWhereInput
     some?: LabWhereInput
@@ -45510,6 +46951,10 @@ export namespace Prisma {
   }
 
   export type CourseOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type EnquiryCourseOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -45944,16 +47389,84 @@ export namespace Prisma {
     _max?: NestedIntNullableFilter<$PrismaModel>
   }
 
-  export type EnumFollowUpStatusFilter<$PrismaModel = never> = {
-    equals?: $Enums.FollowUpStatus | EnumFollowUpStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.FollowUpStatus[] | ListEnumFollowUpStatusFieldRefInput<$PrismaModel>
-    notIn?: $Enums.FollowUpStatus[] | ListEnumFollowUpStatusFieldRefInput<$PrismaModel>
-    not?: NestedEnumFollowUpStatusFilter<$PrismaModel> | $Enums.FollowUpStatus
+  export type IntFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntFilter<$PrismaModel> | number
   }
 
   export type EnquiryScalarRelationFilter = {
     is?: EnquiryWhereInput
     isNot?: EnquiryWhereInput
+  }
+
+  export type CourseScalarRelationFilter = {
+    is?: CourseWhereInput
+    isNot?: CourseWhereInput
+  }
+
+  export type EnquiryCourseEnquiryIdCourseIdCompoundUniqueInput = {
+    enquiryId: string
+    courseId: number
+  }
+
+  export type EnquiryCourseCountOrderByAggregateInput = {
+    id?: SortOrder
+    enquiryId?: SortOrder
+    courseId?: SortOrder
+    clientAdminId?: SortOrder
+  }
+
+  export type EnquiryCourseAvgOrderByAggregateInput = {
+    id?: SortOrder
+    courseId?: SortOrder
+  }
+
+  export type EnquiryCourseMaxOrderByAggregateInput = {
+    id?: SortOrder
+    enquiryId?: SortOrder
+    courseId?: SortOrder
+    clientAdminId?: SortOrder
+  }
+
+  export type EnquiryCourseMinOrderByAggregateInput = {
+    id?: SortOrder
+    enquiryId?: SortOrder
+    courseId?: SortOrder
+    clientAdminId?: SortOrder
+  }
+
+  export type EnquiryCourseSumOrderByAggregateInput = {
+    id?: SortOrder
+    courseId?: SortOrder
+  }
+
+  export type IntWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedIntFilter<$PrismaModel>
+    _min?: NestedIntFilter<$PrismaModel>
+    _max?: NestedIntFilter<$PrismaModel>
+  }
+
+  export type EnumFollowUpStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.FollowUpStatus | EnumFollowUpStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.FollowUpStatus[] | ListEnumFollowUpStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.FollowUpStatus[] | ListEnumFollowUpStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumFollowUpStatusFilter<$PrismaModel> | $Enums.FollowUpStatus
   }
 
   export type FollowUpCountOrderByAggregateInput = {
@@ -46052,17 +47565,6 @@ export namespace Prisma {
     paymentId?: SortOrder
   }
 
-  export type IntFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntFilter<$PrismaModel> | number
-  }
-
   export type StudentCountOrderByAggregateInput = {
     id?: SortOrder
     serialNumber?: SortOrder
@@ -46139,22 +47641,6 @@ export namespace Prisma {
     serialNumber?: SortOrder
   }
 
-  export type IntWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
-    _count?: NestedIntFilter<$PrismaModel>
-    _avg?: NestedFloatFilter<$PrismaModel>
-    _sum?: NestedIntFilter<$PrismaModel>
-    _min?: NestedIntFilter<$PrismaModel>
-    _max?: NestedIntFilter<$PrismaModel>
-  }
-
   export type CourseFeeStructureNullableScalarRelationFilter = {
     is?: CourseFeeStructureWhereInput | null
     isNot?: CourseFeeStructureWhereInput | null
@@ -46221,11 +47707,6 @@ export namespace Prisma {
     hasEvery?: string[] | ListStringFieldRefInput<$PrismaModel>
     hasSome?: string[] | ListStringFieldRefInput<$PrismaModel>
     isEmpty?: boolean
-  }
-
-  export type CourseScalarRelationFilter = {
-    is?: CourseWhereInput
-    isNot?: CourseWhereInput
   }
 
   export type InstallmentDetailListRelationFilter = {
@@ -47411,6 +48892,13 @@ export namespace Prisma {
     connect?: CourseWhereUniqueInput | CourseWhereUniqueInput[]
   }
 
+  export type EnquiryCourseCreateNestedManyWithoutClientAdminInput = {
+    create?: XOR<EnquiryCourseCreateWithoutClientAdminInput, EnquiryCourseUncheckedCreateWithoutClientAdminInput> | EnquiryCourseCreateWithoutClientAdminInput[] | EnquiryCourseUncheckedCreateWithoutClientAdminInput[]
+    connectOrCreate?: EnquiryCourseCreateOrConnectWithoutClientAdminInput | EnquiryCourseCreateOrConnectWithoutClientAdminInput[]
+    createMany?: EnquiryCourseCreateManyClientAdminInputEnvelope
+    connect?: EnquiryCourseWhereUniqueInput | EnquiryCourseWhereUniqueInput[]
+  }
+
   export type LabCreateNestedManyWithoutClientAdminInput = {
     create?: XOR<LabCreateWithoutClientAdminInput, LabUncheckedCreateWithoutClientAdminInput> | LabCreateWithoutClientAdminInput[] | LabUncheckedCreateWithoutClientAdminInput[]
     connectOrCreate?: LabCreateOrConnectWithoutClientAdminInput | LabCreateOrConnectWithoutClientAdminInput[]
@@ -47563,6 +49051,13 @@ export namespace Prisma {
     connectOrCreate?: CourseCreateOrConnectWithoutClientAdminInput | CourseCreateOrConnectWithoutClientAdminInput[]
     createMany?: CourseCreateManyClientAdminInputEnvelope
     connect?: CourseWhereUniqueInput | CourseWhereUniqueInput[]
+  }
+
+  export type EnquiryCourseUncheckedCreateNestedManyWithoutClientAdminInput = {
+    create?: XOR<EnquiryCourseCreateWithoutClientAdminInput, EnquiryCourseUncheckedCreateWithoutClientAdminInput> | EnquiryCourseCreateWithoutClientAdminInput[] | EnquiryCourseUncheckedCreateWithoutClientAdminInput[]
+    connectOrCreate?: EnquiryCourseCreateOrConnectWithoutClientAdminInput | EnquiryCourseCreateOrConnectWithoutClientAdminInput[]
+    createMany?: EnquiryCourseCreateManyClientAdminInputEnvelope
+    connect?: EnquiryCourseWhereUniqueInput | EnquiryCourseWhereUniqueInput[]
   }
 
   export type LabUncheckedCreateNestedManyWithoutClientAdminInput = {
@@ -47765,6 +49260,20 @@ export namespace Prisma {
     update?: CourseUpdateWithWhereUniqueWithoutClientAdminInput | CourseUpdateWithWhereUniqueWithoutClientAdminInput[]
     updateMany?: CourseUpdateManyWithWhereWithoutClientAdminInput | CourseUpdateManyWithWhereWithoutClientAdminInput[]
     deleteMany?: CourseScalarWhereInput | CourseScalarWhereInput[]
+  }
+
+  export type EnquiryCourseUpdateManyWithoutClientAdminNestedInput = {
+    create?: XOR<EnquiryCourseCreateWithoutClientAdminInput, EnquiryCourseUncheckedCreateWithoutClientAdminInput> | EnquiryCourseCreateWithoutClientAdminInput[] | EnquiryCourseUncheckedCreateWithoutClientAdminInput[]
+    connectOrCreate?: EnquiryCourseCreateOrConnectWithoutClientAdminInput | EnquiryCourseCreateOrConnectWithoutClientAdminInput[]
+    upsert?: EnquiryCourseUpsertWithWhereUniqueWithoutClientAdminInput | EnquiryCourseUpsertWithWhereUniqueWithoutClientAdminInput[]
+    createMany?: EnquiryCourseCreateManyClientAdminInputEnvelope
+    set?: EnquiryCourseWhereUniqueInput | EnquiryCourseWhereUniqueInput[]
+    disconnect?: EnquiryCourseWhereUniqueInput | EnquiryCourseWhereUniqueInput[]
+    delete?: EnquiryCourseWhereUniqueInput | EnquiryCourseWhereUniqueInput[]
+    connect?: EnquiryCourseWhereUniqueInput | EnquiryCourseWhereUniqueInput[]
+    update?: EnquiryCourseUpdateWithWhereUniqueWithoutClientAdminInput | EnquiryCourseUpdateWithWhereUniqueWithoutClientAdminInput[]
+    updateMany?: EnquiryCourseUpdateManyWithWhereWithoutClientAdminInput | EnquiryCourseUpdateManyWithWhereWithoutClientAdminInput[]
+    deleteMany?: EnquiryCourseScalarWhereInput | EnquiryCourseScalarWhereInput[]
   }
 
   export type LabUpdateManyWithoutClientAdminNestedInput = {
@@ -48075,6 +49584,20 @@ export namespace Prisma {
     deleteMany?: CourseScalarWhereInput | CourseScalarWhereInput[]
   }
 
+  export type EnquiryCourseUncheckedUpdateManyWithoutClientAdminNestedInput = {
+    create?: XOR<EnquiryCourseCreateWithoutClientAdminInput, EnquiryCourseUncheckedCreateWithoutClientAdminInput> | EnquiryCourseCreateWithoutClientAdminInput[] | EnquiryCourseUncheckedCreateWithoutClientAdminInput[]
+    connectOrCreate?: EnquiryCourseCreateOrConnectWithoutClientAdminInput | EnquiryCourseCreateOrConnectWithoutClientAdminInput[]
+    upsert?: EnquiryCourseUpsertWithWhereUniqueWithoutClientAdminInput | EnquiryCourseUpsertWithWhereUniqueWithoutClientAdminInput[]
+    createMany?: EnquiryCourseCreateManyClientAdminInputEnvelope
+    set?: EnquiryCourseWhereUniqueInput | EnquiryCourseWhereUniqueInput[]
+    disconnect?: EnquiryCourseWhereUniqueInput | EnquiryCourseWhereUniqueInput[]
+    delete?: EnquiryCourseWhereUniqueInput | EnquiryCourseWhereUniqueInput[]
+    connect?: EnquiryCourseWhereUniqueInput | EnquiryCourseWhereUniqueInput[]
+    update?: EnquiryCourseUpdateWithWhereUniqueWithoutClientAdminInput | EnquiryCourseUpdateWithWhereUniqueWithoutClientAdminInput[]
+    updateMany?: EnquiryCourseUpdateManyWithWhereWithoutClientAdminInput | EnquiryCourseUpdateManyWithWhereWithoutClientAdminInput[]
+    deleteMany?: EnquiryCourseScalarWhereInput | EnquiryCourseScalarWhereInput[]
+  }
+
   export type LabUncheckedUpdateManyWithoutClientAdminNestedInput = {
     create?: XOR<LabCreateWithoutClientAdminInput, LabUncheckedCreateWithoutClientAdminInput> | LabCreateWithoutClientAdminInput[] | LabUncheckedCreateWithoutClientAdminInput[]
     connectOrCreate?: LabCreateOrConnectWithoutClientAdminInput | LabCreateOrConnectWithoutClientAdminInput[]
@@ -48368,6 +49891,13 @@ export namespace Prisma {
     connect?: StudentWhereUniqueInput
   }
 
+  export type EnquiryCourseCreateNestedManyWithoutEnquiryInput = {
+    create?: XOR<EnquiryCourseCreateWithoutEnquiryInput, EnquiryCourseUncheckedCreateWithoutEnquiryInput> | EnquiryCourseCreateWithoutEnquiryInput[] | EnquiryCourseUncheckedCreateWithoutEnquiryInput[]
+    connectOrCreate?: EnquiryCourseCreateOrConnectWithoutEnquiryInput | EnquiryCourseCreateOrConnectWithoutEnquiryInput[]
+    createMany?: EnquiryCourseCreateManyEnquiryInputEnvelope
+    connect?: EnquiryCourseWhereUniqueInput | EnquiryCourseWhereUniqueInput[]
+  }
+
   export type NotificationCreateNestedOneWithoutEnquiryInput = {
     create?: XOR<NotificationCreateWithoutEnquiryInput, NotificationUncheckedCreateWithoutEnquiryInput>
     connectOrCreate?: NotificationCreateOrConnectWithoutEnquiryInput
@@ -48385,6 +49915,13 @@ export namespace Prisma {
     connectOrCreate?: FollowUpCreateOrConnectWithoutEnquiryInput | FollowUpCreateOrConnectWithoutEnquiryInput[]
     createMany?: FollowUpCreateManyEnquiryInputEnvelope
     connect?: FollowUpWhereUniqueInput | FollowUpWhereUniqueInput[]
+  }
+
+  export type EnquiryCourseUncheckedCreateNestedManyWithoutEnquiryInput = {
+    create?: XOR<EnquiryCourseCreateWithoutEnquiryInput, EnquiryCourseUncheckedCreateWithoutEnquiryInput> | EnquiryCourseCreateWithoutEnquiryInput[] | EnquiryCourseUncheckedCreateWithoutEnquiryInput[]
+    connectOrCreate?: EnquiryCourseCreateOrConnectWithoutEnquiryInput | EnquiryCourseCreateOrConnectWithoutEnquiryInput[]
+    createMany?: EnquiryCourseCreateManyEnquiryInputEnvelope
+    connect?: EnquiryCourseWhereUniqueInput | EnquiryCourseWhereUniqueInput[]
   }
 
   export type NotificationUncheckedCreateNestedOneWithoutEnquiryInput = {
@@ -48423,6 +49960,20 @@ export namespace Prisma {
     delete?: StudentWhereInput | boolean
     connect?: StudentWhereUniqueInput
     update?: XOR<XOR<StudentUpdateToOneWithWhereWithoutEnquiryInput, StudentUpdateWithoutEnquiryInput>, StudentUncheckedUpdateWithoutEnquiryInput>
+  }
+
+  export type EnquiryCourseUpdateManyWithoutEnquiryNestedInput = {
+    create?: XOR<EnquiryCourseCreateWithoutEnquiryInput, EnquiryCourseUncheckedCreateWithoutEnquiryInput> | EnquiryCourseCreateWithoutEnquiryInput[] | EnquiryCourseUncheckedCreateWithoutEnquiryInput[]
+    connectOrCreate?: EnquiryCourseCreateOrConnectWithoutEnquiryInput | EnquiryCourseCreateOrConnectWithoutEnquiryInput[]
+    upsert?: EnquiryCourseUpsertWithWhereUniqueWithoutEnquiryInput | EnquiryCourseUpsertWithWhereUniqueWithoutEnquiryInput[]
+    createMany?: EnquiryCourseCreateManyEnquiryInputEnvelope
+    set?: EnquiryCourseWhereUniqueInput | EnquiryCourseWhereUniqueInput[]
+    disconnect?: EnquiryCourseWhereUniqueInput | EnquiryCourseWhereUniqueInput[]
+    delete?: EnquiryCourseWhereUniqueInput | EnquiryCourseWhereUniqueInput[]
+    connect?: EnquiryCourseWhereUniqueInput | EnquiryCourseWhereUniqueInput[]
+    update?: EnquiryCourseUpdateWithWhereUniqueWithoutEnquiryInput | EnquiryCourseUpdateWithWhereUniqueWithoutEnquiryInput[]
+    updateMany?: EnquiryCourseUpdateManyWithWhereWithoutEnquiryInput | EnquiryCourseUpdateManyWithWhereWithoutEnquiryInput[]
+    deleteMany?: EnquiryCourseScalarWhereInput | EnquiryCourseScalarWhereInput[]
   }
 
   export type NotificationUpdateOneWithoutEnquiryNestedInput = {
@@ -48465,6 +50016,20 @@ export namespace Prisma {
     deleteMany?: FollowUpScalarWhereInput | FollowUpScalarWhereInput[]
   }
 
+  export type EnquiryCourseUncheckedUpdateManyWithoutEnquiryNestedInput = {
+    create?: XOR<EnquiryCourseCreateWithoutEnquiryInput, EnquiryCourseUncheckedCreateWithoutEnquiryInput> | EnquiryCourseCreateWithoutEnquiryInput[] | EnquiryCourseUncheckedCreateWithoutEnquiryInput[]
+    connectOrCreate?: EnquiryCourseCreateOrConnectWithoutEnquiryInput | EnquiryCourseCreateOrConnectWithoutEnquiryInput[]
+    upsert?: EnquiryCourseUpsertWithWhereUniqueWithoutEnquiryInput | EnquiryCourseUpsertWithWhereUniqueWithoutEnquiryInput[]
+    createMany?: EnquiryCourseCreateManyEnquiryInputEnvelope
+    set?: EnquiryCourseWhereUniqueInput | EnquiryCourseWhereUniqueInput[]
+    disconnect?: EnquiryCourseWhereUniqueInput | EnquiryCourseWhereUniqueInput[]
+    delete?: EnquiryCourseWhereUniqueInput | EnquiryCourseWhereUniqueInput[]
+    connect?: EnquiryCourseWhereUniqueInput | EnquiryCourseWhereUniqueInput[]
+    update?: EnquiryCourseUpdateWithWhereUniqueWithoutEnquiryInput | EnquiryCourseUpdateWithWhereUniqueWithoutEnquiryInput[]
+    updateMany?: EnquiryCourseUpdateManyWithWhereWithoutEnquiryInput | EnquiryCourseUpdateManyWithWhereWithoutEnquiryInput[]
+    deleteMany?: EnquiryCourseScalarWhereInput | EnquiryCourseScalarWhereInput[]
+  }
+
   export type NotificationUncheckedUpdateOneWithoutEnquiryNestedInput = {
     create?: XOR<NotificationCreateWithoutEnquiryInput, NotificationUncheckedCreateWithoutEnquiryInput>
     connectOrCreate?: NotificationCreateOrConnectWithoutEnquiryInput
@@ -48473,6 +50038,56 @@ export namespace Prisma {
     delete?: NotificationWhereInput | boolean
     connect?: NotificationWhereUniqueInput
     update?: XOR<XOR<NotificationUpdateToOneWithWhereWithoutEnquiryInput, NotificationUpdateWithoutEnquiryInput>, NotificationUncheckedUpdateWithoutEnquiryInput>
+  }
+
+  export type EnquiryCreateNestedOneWithoutEnquiryCourseInput = {
+    create?: XOR<EnquiryCreateWithoutEnquiryCourseInput, EnquiryUncheckedCreateWithoutEnquiryCourseInput>
+    connectOrCreate?: EnquiryCreateOrConnectWithoutEnquiryCourseInput
+    connect?: EnquiryWhereUniqueInput
+  }
+
+  export type CourseCreateNestedOneWithoutEnquiryCourseInput = {
+    create?: XOR<CourseCreateWithoutEnquiryCourseInput, CourseUncheckedCreateWithoutEnquiryCourseInput>
+    connectOrCreate?: CourseCreateOrConnectWithoutEnquiryCourseInput
+    connect?: CourseWhereUniqueInput
+  }
+
+  export type ClientAdminCreateNestedOneWithoutEnquiryCourseInput = {
+    create?: XOR<ClientAdminCreateWithoutEnquiryCourseInput, ClientAdminUncheckedCreateWithoutEnquiryCourseInput>
+    connectOrCreate?: ClientAdminCreateOrConnectWithoutEnquiryCourseInput
+    connect?: ClientAdminWhereUniqueInput
+  }
+
+  export type EnquiryUpdateOneRequiredWithoutEnquiryCourseNestedInput = {
+    create?: XOR<EnquiryCreateWithoutEnquiryCourseInput, EnquiryUncheckedCreateWithoutEnquiryCourseInput>
+    connectOrCreate?: EnquiryCreateOrConnectWithoutEnquiryCourseInput
+    upsert?: EnquiryUpsertWithoutEnquiryCourseInput
+    connect?: EnquiryWhereUniqueInput
+    update?: XOR<XOR<EnquiryUpdateToOneWithWhereWithoutEnquiryCourseInput, EnquiryUpdateWithoutEnquiryCourseInput>, EnquiryUncheckedUpdateWithoutEnquiryCourseInput>
+  }
+
+  export type CourseUpdateOneRequiredWithoutEnquiryCourseNestedInput = {
+    create?: XOR<CourseCreateWithoutEnquiryCourseInput, CourseUncheckedCreateWithoutEnquiryCourseInput>
+    connectOrCreate?: CourseCreateOrConnectWithoutEnquiryCourseInput
+    upsert?: CourseUpsertWithoutEnquiryCourseInput
+    connect?: CourseWhereUniqueInput
+    update?: XOR<XOR<CourseUpdateToOneWithWhereWithoutEnquiryCourseInput, CourseUpdateWithoutEnquiryCourseInput>, CourseUncheckedUpdateWithoutEnquiryCourseInput>
+  }
+
+  export type ClientAdminUpdateOneRequiredWithoutEnquiryCourseNestedInput = {
+    create?: XOR<ClientAdminCreateWithoutEnquiryCourseInput, ClientAdminUncheckedCreateWithoutEnquiryCourseInput>
+    connectOrCreate?: ClientAdminCreateOrConnectWithoutEnquiryCourseInput
+    upsert?: ClientAdminUpsertWithoutEnquiryCourseInput
+    connect?: ClientAdminWhereUniqueInput
+    update?: XOR<XOR<ClientAdminUpdateToOneWithWhereWithoutEnquiryCourseInput, ClientAdminUpdateWithoutEnquiryCourseInput>, ClientAdminUncheckedUpdateWithoutEnquiryCourseInput>
+  }
+
+  export type IntFieldUpdateOperationsInput = {
+    set?: number
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
   }
 
   export type EnquiryCreateNestedOneWithoutFollowUpsInput = {
@@ -48757,14 +50372,6 @@ export namespace Prisma {
     connectOrCreate?: FinancialRecordCreateOrConnectWithoutStudentInput | FinancialRecordCreateOrConnectWithoutStudentInput[]
     createMany?: FinancialRecordCreateManyStudentInputEnvelope
     connect?: FinancialRecordWhereUniqueInput | FinancialRecordWhereUniqueInput[]
-  }
-
-  export type IntFieldUpdateOperationsInput = {
-    set?: number
-    increment?: number
-    decrement?: number
-    multiply?: number
-    divide?: number
   }
 
   export type EnquiryUpdateOneWithoutStudentNestedInput = {
@@ -49116,6 +50723,13 @@ export namespace Prisma {
     connect?: StudentCourseWhereUniqueInput | StudentCourseWhereUniqueInput[]
   }
 
+  export type EnquiryCourseCreateNestedManyWithoutCourseInput = {
+    create?: XOR<EnquiryCourseCreateWithoutCourseInput, EnquiryCourseUncheckedCreateWithoutCourseInput> | EnquiryCourseCreateWithoutCourseInput[] | EnquiryCourseUncheckedCreateWithoutCourseInput[]
+    connectOrCreate?: EnquiryCourseCreateOrConnectWithoutCourseInput | EnquiryCourseCreateOrConnectWithoutCourseInput[]
+    createMany?: EnquiryCourseCreateManyCourseInputEnvelope
+    connect?: EnquiryCourseWhereUniqueInput | EnquiryCourseWhereUniqueInput[]
+  }
+
   export type FeeStructureCreateNestedManyWithoutCourseInput = {
     create?: XOR<FeeStructureCreateWithoutCourseInput, FeeStructureUncheckedCreateWithoutCourseInput> | FeeStructureCreateWithoutCourseInput[] | FeeStructureUncheckedCreateWithoutCourseInput[]
     connectOrCreate?: FeeStructureCreateOrConnectWithoutCourseInput | FeeStructureCreateOrConnectWithoutCourseInput[]
@@ -49196,6 +50810,13 @@ export namespace Prisma {
     connectOrCreate?: StudentCourseCreateOrConnectWithoutCourseInput | StudentCourseCreateOrConnectWithoutCourseInput[]
     createMany?: StudentCourseCreateManyCourseInputEnvelope
     connect?: StudentCourseWhereUniqueInput | StudentCourseWhereUniqueInput[]
+  }
+
+  export type EnquiryCourseUncheckedCreateNestedManyWithoutCourseInput = {
+    create?: XOR<EnquiryCourseCreateWithoutCourseInput, EnquiryCourseUncheckedCreateWithoutCourseInput> | EnquiryCourseCreateWithoutCourseInput[] | EnquiryCourseUncheckedCreateWithoutCourseInput[]
+    connectOrCreate?: EnquiryCourseCreateOrConnectWithoutCourseInput | EnquiryCourseCreateOrConnectWithoutCourseInput[]
+    createMany?: EnquiryCourseCreateManyCourseInputEnvelope
+    connect?: EnquiryCourseWhereUniqueInput | EnquiryCourseWhereUniqueInput[]
   }
 
   export type FeeStructureUncheckedCreateNestedManyWithoutCourseInput = {
@@ -49283,6 +50904,20 @@ export namespace Prisma {
     update?: StudentCourseUpdateWithWhereUniqueWithoutCourseInput | StudentCourseUpdateWithWhereUniqueWithoutCourseInput[]
     updateMany?: StudentCourseUpdateManyWithWhereWithoutCourseInput | StudentCourseUpdateManyWithWhereWithoutCourseInput[]
     deleteMany?: StudentCourseScalarWhereInput | StudentCourseScalarWhereInput[]
+  }
+
+  export type EnquiryCourseUpdateManyWithoutCourseNestedInput = {
+    create?: XOR<EnquiryCourseCreateWithoutCourseInput, EnquiryCourseUncheckedCreateWithoutCourseInput> | EnquiryCourseCreateWithoutCourseInput[] | EnquiryCourseUncheckedCreateWithoutCourseInput[]
+    connectOrCreate?: EnquiryCourseCreateOrConnectWithoutCourseInput | EnquiryCourseCreateOrConnectWithoutCourseInput[]
+    upsert?: EnquiryCourseUpsertWithWhereUniqueWithoutCourseInput | EnquiryCourseUpsertWithWhereUniqueWithoutCourseInput[]
+    createMany?: EnquiryCourseCreateManyCourseInputEnvelope
+    set?: EnquiryCourseWhereUniqueInput | EnquiryCourseWhereUniqueInput[]
+    disconnect?: EnquiryCourseWhereUniqueInput | EnquiryCourseWhereUniqueInput[]
+    delete?: EnquiryCourseWhereUniqueInput | EnquiryCourseWhereUniqueInput[]
+    connect?: EnquiryCourseWhereUniqueInput | EnquiryCourseWhereUniqueInput[]
+    update?: EnquiryCourseUpdateWithWhereUniqueWithoutCourseInput | EnquiryCourseUpdateWithWhereUniqueWithoutCourseInput[]
+    updateMany?: EnquiryCourseUpdateManyWithWhereWithoutCourseInput | EnquiryCourseUpdateManyWithWhereWithoutCourseInput[]
+    deleteMany?: EnquiryCourseScalarWhereInput | EnquiryCourseScalarWhereInput[]
   }
 
   export type FeeStructureUpdateManyWithoutCourseNestedInput = {
@@ -49441,6 +51076,20 @@ export namespace Prisma {
     update?: StudentCourseUpdateWithWhereUniqueWithoutCourseInput | StudentCourseUpdateWithWhereUniqueWithoutCourseInput[]
     updateMany?: StudentCourseUpdateManyWithWhereWithoutCourseInput | StudentCourseUpdateManyWithWhereWithoutCourseInput[]
     deleteMany?: StudentCourseScalarWhereInput | StudentCourseScalarWhereInput[]
+  }
+
+  export type EnquiryCourseUncheckedUpdateManyWithoutCourseNestedInput = {
+    create?: XOR<EnquiryCourseCreateWithoutCourseInput, EnquiryCourseUncheckedCreateWithoutCourseInput> | EnquiryCourseCreateWithoutCourseInput[] | EnquiryCourseUncheckedCreateWithoutCourseInput[]
+    connectOrCreate?: EnquiryCourseCreateOrConnectWithoutCourseInput | EnquiryCourseCreateOrConnectWithoutCourseInput[]
+    upsert?: EnquiryCourseUpsertWithWhereUniqueWithoutCourseInput | EnquiryCourseUpsertWithWhereUniqueWithoutCourseInput[]
+    createMany?: EnquiryCourseCreateManyCourseInputEnvelope
+    set?: EnquiryCourseWhereUniqueInput | EnquiryCourseWhereUniqueInput[]
+    disconnect?: EnquiryCourseWhereUniqueInput | EnquiryCourseWhereUniqueInput[]
+    delete?: EnquiryCourseWhereUniqueInput | EnquiryCourseWhereUniqueInput[]
+    connect?: EnquiryCourseWhereUniqueInput | EnquiryCourseWhereUniqueInput[]
+    update?: EnquiryCourseUpdateWithWhereUniqueWithoutCourseInput | EnquiryCourseUpdateWithWhereUniqueWithoutCourseInput[]
+    updateMany?: EnquiryCourseUpdateManyWithWhereWithoutCourseInput | EnquiryCourseUpdateManyWithWhereWithoutCourseInput[]
+    deleteMany?: EnquiryCourseScalarWhereInput | EnquiryCourseScalarWhereInput[]
   }
 
   export type FeeStructureUncheckedUpdateManyWithoutCourseNestedInput = {
@@ -51338,23 +52987,6 @@ export namespace Prisma {
     not?: NestedFloatNullableFilter<$PrismaModel> | number | null
   }
 
-  export type NestedEnumFollowUpStatusFilter<$PrismaModel = never> = {
-    equals?: $Enums.FollowUpStatus | EnumFollowUpStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.FollowUpStatus[] | ListEnumFollowUpStatusFieldRefInput<$PrismaModel>
-    notIn?: $Enums.FollowUpStatus[] | ListEnumFollowUpStatusFieldRefInput<$PrismaModel>
-    not?: NestedEnumFollowUpStatusFilter<$PrismaModel> | $Enums.FollowUpStatus
-  }
-
-  export type NestedEnumFollowUpStatusWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.FollowUpStatus | EnumFollowUpStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.FollowUpStatus[] | ListEnumFollowUpStatusFieldRefInput<$PrismaModel>
-    notIn?: $Enums.FollowUpStatus[] | ListEnumFollowUpStatusFieldRefInput<$PrismaModel>
-    not?: NestedEnumFollowUpStatusWithAggregatesFilter<$PrismaModel> | $Enums.FollowUpStatus
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumFollowUpStatusFilter<$PrismaModel>
-    _max?: NestedEnumFollowUpStatusFilter<$PrismaModel>
-  }
-
   export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[] | ListIntFieldRefInput<$PrismaModel>
@@ -51380,6 +53012,23 @@ export namespace Prisma {
     gt?: number | FloatFieldRefInput<$PrismaModel>
     gte?: number | FloatFieldRefInput<$PrismaModel>
     not?: NestedFloatFilter<$PrismaModel> | number
+  }
+
+  export type NestedEnumFollowUpStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.FollowUpStatus | EnumFollowUpStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.FollowUpStatus[] | ListEnumFollowUpStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.FollowUpStatus[] | ListEnumFollowUpStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumFollowUpStatusFilter<$PrismaModel> | $Enums.FollowUpStatus
+  }
+
+  export type NestedEnumFollowUpStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.FollowUpStatus | EnumFollowUpStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.FollowUpStatus[] | ListEnumFollowUpStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.FollowUpStatus[] | ListEnumFollowUpStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumFollowUpStatusWithAggregatesFilter<$PrismaModel> | $Enums.FollowUpStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumFollowUpStatusFilter<$PrismaModel>
+    _max?: NestedEnumFollowUpStatusFilter<$PrismaModel>
   }
 
   export type NestedFloatWithAggregatesFilter<$PrismaModel = never> = {
@@ -51607,6 +53256,7 @@ export namespace Prisma {
     description?: string | null
     courseFeeStructure?: CourseFeeStructureCreateNestedOneWithoutCourseInput
     studentCourses?: StudentCourseCreateNestedManyWithoutCourseInput
+    enquiryCourse?: EnquiryCourseCreateNestedManyWithoutCourseInput
     feeStructures?: FeeStructureCreateNestedManyWithoutCourseInput
     stationery?: StationeryIssueCreateNestedManyWithoutCourseInput
     studentFees?: StudentFeeCreateNestedManyWithoutCourseInput
@@ -51625,6 +53275,7 @@ export namespace Prisma {
     description?: string | null
     courseFeeStructure?: CourseFeeStructureUncheckedCreateNestedOneWithoutCourseInput
     studentCourses?: StudentCourseUncheckedCreateNestedManyWithoutCourseInput
+    enquiryCourse?: EnquiryCourseUncheckedCreateNestedManyWithoutCourseInput
     feeStructures?: FeeStructureUncheckedCreateNestedManyWithoutCourseInput
     stationery?: StationeryIssueUncheckedCreateNestedManyWithoutCourseInput
     studentFees?: StudentFeeUncheckedCreateNestedManyWithoutCourseInput
@@ -51643,6 +53294,27 @@ export namespace Prisma {
 
   export type CourseCreateManyClientAdminInputEnvelope = {
     data: CourseCreateManyClientAdminInput | CourseCreateManyClientAdminInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type EnquiryCourseCreateWithoutClientAdminInput = {
+    enquiry: EnquiryCreateNestedOneWithoutEnquiryCourseInput
+    course: CourseCreateNestedOneWithoutEnquiryCourseInput
+  }
+
+  export type EnquiryCourseUncheckedCreateWithoutClientAdminInput = {
+    id?: number
+    enquiryId: string
+    courseId: number
+  }
+
+  export type EnquiryCourseCreateOrConnectWithoutClientAdminInput = {
+    where: EnquiryCourseWhereUniqueInput
+    create: XOR<EnquiryCourseCreateWithoutClientAdminInput, EnquiryCourseUncheckedCreateWithoutClientAdminInput>
+  }
+
+  export type EnquiryCourseCreateManyClientAdminInputEnvelope = {
+    data: EnquiryCourseCreateManyClientAdminInput | EnquiryCourseCreateManyClientAdminInput[]
     skipDuplicates?: boolean
   }
 
@@ -52169,6 +53841,7 @@ export namespace Prisma {
     isConverted?: boolean
     followUps?: FollowUpCreateNestedManyWithoutEnquiryInput
     student?: StudentCreateNestedOneWithoutEnquiryInput
+    enquiryCourse?: EnquiryCourseCreateNestedManyWithoutEnquiryInput
     notification?: NotificationCreateNestedOneWithoutEnquiryInput
   }
 
@@ -52185,6 +53858,7 @@ export namespace Prisma {
     isConverted?: boolean
     studentId?: number | null
     followUps?: FollowUpUncheckedCreateNestedManyWithoutEnquiryInput
+    enquiryCourse?: EnquiryCourseUncheckedCreateNestedManyWithoutEnquiryInput
     notification?: NotificationUncheckedCreateNestedOneWithoutEnquiryInput
   }
 
@@ -52377,6 +54051,32 @@ export namespace Prisma {
     durationWeeks?: IntFilter<"Course"> | number
     description?: StringNullableFilter<"Course"> | string | null
     clientAdminId?: StringFilter<"Course"> | string
+  }
+
+  export type EnquiryCourseUpsertWithWhereUniqueWithoutClientAdminInput = {
+    where: EnquiryCourseWhereUniqueInput
+    update: XOR<EnquiryCourseUpdateWithoutClientAdminInput, EnquiryCourseUncheckedUpdateWithoutClientAdminInput>
+    create: XOR<EnquiryCourseCreateWithoutClientAdminInput, EnquiryCourseUncheckedCreateWithoutClientAdminInput>
+  }
+
+  export type EnquiryCourseUpdateWithWhereUniqueWithoutClientAdminInput = {
+    where: EnquiryCourseWhereUniqueInput
+    data: XOR<EnquiryCourseUpdateWithoutClientAdminInput, EnquiryCourseUncheckedUpdateWithoutClientAdminInput>
+  }
+
+  export type EnquiryCourseUpdateManyWithWhereWithoutClientAdminInput = {
+    where: EnquiryCourseScalarWhereInput
+    data: XOR<EnquiryCourseUpdateManyMutationInput, EnquiryCourseUncheckedUpdateManyWithoutClientAdminInput>
+  }
+
+  export type EnquiryCourseScalarWhereInput = {
+    AND?: EnquiryCourseScalarWhereInput | EnquiryCourseScalarWhereInput[]
+    OR?: EnquiryCourseScalarWhereInput[]
+    NOT?: EnquiryCourseScalarWhereInput | EnquiryCourseScalarWhereInput[]
+    id?: IntFilter<"EnquiryCourse"> | number
+    enquiryId?: StringFilter<"EnquiryCourse"> | string
+    courseId?: IntFilter<"EnquiryCourse"> | number
+    clientAdminId?: StringFilter<"EnquiryCourse"> | string
   }
 
   export type LabUpsertWithWhereUniqueWithoutClientAdminInput = {
@@ -52960,6 +54660,7 @@ export namespace Prisma {
     faculties?: FacultyCreateNestedManyWithoutClientAdminInput
     batches?: BatchCreateNestedManyWithoutClientAdminInput
     courses?: CourseCreateNestedManyWithoutClientAdminInput
+    enquiryCourse?: EnquiryCourseCreateNestedManyWithoutClientAdminInput
     labs?: LabCreateNestedManyWithoutClientAdminInput
     labTimeSlots?: LabTimeSlotCreateNestedManyWithoutClientAdminInput
     labAllocations?: LabAllocationCreateNestedManyWithoutClientAdminInput
@@ -53005,6 +54706,7 @@ export namespace Prisma {
     faculties?: FacultyUncheckedCreateNestedManyWithoutClientAdminInput
     batches?: BatchUncheckedCreateNestedManyWithoutClientAdminInput
     courses?: CourseUncheckedCreateNestedManyWithoutClientAdminInput
+    enquiryCourse?: EnquiryCourseUncheckedCreateNestedManyWithoutClientAdminInput
     labs?: LabUncheckedCreateNestedManyWithoutClientAdminInput
     labTimeSlots?: LabTimeSlotUncheckedCreateNestedManyWithoutClientAdminInput
     labAllocations?: LabAllocationUncheckedCreateNestedManyWithoutClientAdminInput
@@ -53066,6 +54768,7 @@ export namespace Prisma {
     faculties?: FacultyUpdateManyWithoutClientAdminNestedInput
     batches?: BatchUpdateManyWithoutClientAdminNestedInput
     courses?: CourseUpdateManyWithoutClientAdminNestedInput
+    enquiryCourse?: EnquiryCourseUpdateManyWithoutClientAdminNestedInput
     labs?: LabUpdateManyWithoutClientAdminNestedInput
     labTimeSlots?: LabTimeSlotUpdateManyWithoutClientAdminNestedInput
     labAllocations?: LabAllocationUpdateManyWithoutClientAdminNestedInput
@@ -53111,6 +54814,7 @@ export namespace Prisma {
     faculties?: FacultyUncheckedUpdateManyWithoutClientAdminNestedInput
     batches?: BatchUncheckedUpdateManyWithoutClientAdminNestedInput
     courses?: CourseUncheckedUpdateManyWithoutClientAdminNestedInput
+    enquiryCourse?: EnquiryCourseUncheckedUpdateManyWithoutClientAdminNestedInput
     labs?: LabUncheckedUpdateManyWithoutClientAdminNestedInput
     labTimeSlots?: LabTimeSlotUncheckedUpdateManyWithoutClientAdminNestedInput
     labAllocations?: LabAllocationUncheckedUpdateManyWithoutClientAdminNestedInput
@@ -53157,6 +54861,7 @@ export namespace Prisma {
     faculties?: FacultyCreateNestedManyWithoutClientAdminInput
     batches?: BatchCreateNestedManyWithoutClientAdminInput
     courses?: CourseCreateNestedManyWithoutClientAdminInput
+    enquiryCourse?: EnquiryCourseCreateNestedManyWithoutClientAdminInput
     labs?: LabCreateNestedManyWithoutClientAdminInput
     labTimeSlots?: LabTimeSlotCreateNestedManyWithoutClientAdminInput
     labAllocations?: LabAllocationCreateNestedManyWithoutClientAdminInput
@@ -53202,6 +54907,7 @@ export namespace Prisma {
     faculties?: FacultyUncheckedCreateNestedManyWithoutClientAdminInput
     batches?: BatchUncheckedCreateNestedManyWithoutClientAdminInput
     courses?: CourseUncheckedCreateNestedManyWithoutClientAdminInput
+    enquiryCourse?: EnquiryCourseUncheckedCreateNestedManyWithoutClientAdminInput
     labs?: LabUncheckedCreateNestedManyWithoutClientAdminInput
     labTimeSlots?: LabTimeSlotUncheckedCreateNestedManyWithoutClientAdminInput
     labAllocations?: LabAllocationUncheckedCreateNestedManyWithoutClientAdminInput
@@ -53263,6 +54969,7 @@ export namespace Prisma {
     faculties?: FacultyUpdateManyWithoutClientAdminNestedInput
     batches?: BatchUpdateManyWithoutClientAdminNestedInput
     courses?: CourseUpdateManyWithoutClientAdminNestedInput
+    enquiryCourse?: EnquiryCourseUpdateManyWithoutClientAdminNestedInput
     labs?: LabUpdateManyWithoutClientAdminNestedInput
     labTimeSlots?: LabTimeSlotUpdateManyWithoutClientAdminNestedInput
     labAllocations?: LabAllocationUpdateManyWithoutClientAdminNestedInput
@@ -53308,6 +55015,7 @@ export namespace Prisma {
     faculties?: FacultyUncheckedUpdateManyWithoutClientAdminNestedInput
     batches?: BatchUncheckedUpdateManyWithoutClientAdminNestedInput
     courses?: CourseUncheckedUpdateManyWithoutClientAdminNestedInput
+    enquiryCourse?: EnquiryCourseUncheckedUpdateManyWithoutClientAdminNestedInput
     labs?: LabUncheckedUpdateManyWithoutClientAdminNestedInput
     labTimeSlots?: LabTimeSlotUncheckedUpdateManyWithoutClientAdminNestedInput
     labAllocations?: LabAllocationUncheckedUpdateManyWithoutClientAdminNestedInput
@@ -53427,6 +55135,27 @@ export namespace Prisma {
     create: XOR<StudentCreateWithoutEnquiryInput, StudentUncheckedCreateWithoutEnquiryInput>
   }
 
+  export type EnquiryCourseCreateWithoutEnquiryInput = {
+    course: CourseCreateNestedOneWithoutEnquiryCourseInput
+    clientAdmin: ClientAdminCreateNestedOneWithoutEnquiryCourseInput
+  }
+
+  export type EnquiryCourseUncheckedCreateWithoutEnquiryInput = {
+    id?: number
+    courseId: number
+    clientAdminId: string
+  }
+
+  export type EnquiryCourseCreateOrConnectWithoutEnquiryInput = {
+    where: EnquiryCourseWhereUniqueInput
+    create: XOR<EnquiryCourseCreateWithoutEnquiryInput, EnquiryCourseUncheckedCreateWithoutEnquiryInput>
+  }
+
+  export type EnquiryCourseCreateManyEnquiryInputEnvelope = {
+    data: EnquiryCourseCreateManyEnquiryInput | EnquiryCourseCreateManyEnquiryInput[]
+    skipDuplicates?: boolean
+  }
+
   export type NotificationCreateWithoutEnquiryInput = {
     id?: string
     message: string
@@ -53478,6 +55207,7 @@ export namespace Prisma {
     faculties?: FacultyCreateNestedManyWithoutClientAdminInput
     batches?: BatchCreateNestedManyWithoutClientAdminInput
     courses?: CourseCreateNestedManyWithoutClientAdminInput
+    enquiryCourse?: EnquiryCourseCreateNestedManyWithoutClientAdminInput
     labs?: LabCreateNestedManyWithoutClientAdminInput
     labTimeSlots?: LabTimeSlotCreateNestedManyWithoutClientAdminInput
     labAllocations?: LabAllocationCreateNestedManyWithoutClientAdminInput
@@ -53523,6 +55253,7 @@ export namespace Prisma {
     faculties?: FacultyUncheckedCreateNestedManyWithoutClientAdminInput
     batches?: BatchUncheckedCreateNestedManyWithoutClientAdminInput
     courses?: CourseUncheckedCreateNestedManyWithoutClientAdminInput
+    enquiryCourse?: EnquiryCourseUncheckedCreateNestedManyWithoutClientAdminInput
     labs?: LabUncheckedCreateNestedManyWithoutClientAdminInput
     labTimeSlots?: LabTimeSlotUncheckedCreateNestedManyWithoutClientAdminInput
     labAllocations?: LabAllocationUncheckedCreateNestedManyWithoutClientAdminInput
@@ -53652,6 +55383,22 @@ export namespace Prisma {
     financialRecords?: FinancialRecordUncheckedUpdateManyWithoutStudentNestedInput
   }
 
+  export type EnquiryCourseUpsertWithWhereUniqueWithoutEnquiryInput = {
+    where: EnquiryCourseWhereUniqueInput
+    update: XOR<EnquiryCourseUpdateWithoutEnquiryInput, EnquiryCourseUncheckedUpdateWithoutEnquiryInput>
+    create: XOR<EnquiryCourseCreateWithoutEnquiryInput, EnquiryCourseUncheckedCreateWithoutEnquiryInput>
+  }
+
+  export type EnquiryCourseUpdateWithWhereUniqueWithoutEnquiryInput = {
+    where: EnquiryCourseWhereUniqueInput
+    data: XOR<EnquiryCourseUpdateWithoutEnquiryInput, EnquiryCourseUncheckedUpdateWithoutEnquiryInput>
+  }
+
+  export type EnquiryCourseUpdateManyWithWhereWithoutEnquiryInput = {
+    where: EnquiryCourseScalarWhereInput
+    data: XOR<EnquiryCourseUpdateManyMutationInput, EnquiryCourseUncheckedUpdateManyWithoutEnquiryInput>
+  }
+
   export type NotificationUpsertWithoutEnquiryInput = {
     update: XOR<NotificationUpdateWithoutEnquiryInput, NotificationUncheckedUpdateWithoutEnquiryInput>
     create: XOR<NotificationCreateWithoutEnquiryInput, NotificationUncheckedCreateWithoutEnquiryInput>
@@ -53720,6 +55467,7 @@ export namespace Prisma {
     faculties?: FacultyUpdateManyWithoutClientAdminNestedInput
     batches?: BatchUpdateManyWithoutClientAdminNestedInput
     courses?: CourseUpdateManyWithoutClientAdminNestedInput
+    enquiryCourse?: EnquiryCourseUpdateManyWithoutClientAdminNestedInput
     labs?: LabUpdateManyWithoutClientAdminNestedInput
     labTimeSlots?: LabTimeSlotUpdateManyWithoutClientAdminNestedInput
     labAllocations?: LabAllocationUpdateManyWithoutClientAdminNestedInput
@@ -53765,6 +55513,7 @@ export namespace Prisma {
     faculties?: FacultyUncheckedUpdateManyWithoutClientAdminNestedInput
     batches?: BatchUncheckedUpdateManyWithoutClientAdminNestedInput
     courses?: CourseUncheckedUpdateManyWithoutClientAdminNestedInput
+    enquiryCourse?: EnquiryCourseUncheckedUpdateManyWithoutClientAdminNestedInput
     labs?: LabUncheckedUpdateManyWithoutClientAdminNestedInput
     labTimeSlots?: LabTimeSlotUncheckedUpdateManyWithoutClientAdminNestedInput
     labAllocations?: LabAllocationUncheckedUpdateManyWithoutClientAdminNestedInput
@@ -53784,6 +55533,380 @@ export namespace Prisma {
     courseFeeStructures?: CourseFeeStructureUncheckedUpdateManyWithoutClientAdminNestedInput
   }
 
+  export type EnquiryCreateWithoutEnquiryCourseInput = {
+    id?: string
+    name: string
+    contact: string
+    email?: string | null
+    course?: string | null
+    source?: string | null
+    leadStatus?: $Enums.LeadStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    isConverted?: boolean
+    followUps?: FollowUpCreateNestedManyWithoutEnquiryInput
+    student?: StudentCreateNestedOneWithoutEnquiryInput
+    notification?: NotificationCreateNestedOneWithoutEnquiryInput
+    clientAdmin: ClientAdminCreateNestedOneWithoutEnquiriesInput
+  }
+
+  export type EnquiryUncheckedCreateWithoutEnquiryCourseInput = {
+    id?: string
+    name: string
+    contact: string
+    email?: string | null
+    course?: string | null
+    source?: string | null
+    leadStatus?: $Enums.LeadStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    isConverted?: boolean
+    studentId?: number | null
+    clientAdminId: string
+    followUps?: FollowUpUncheckedCreateNestedManyWithoutEnquiryInput
+    notification?: NotificationUncheckedCreateNestedOneWithoutEnquiryInput
+  }
+
+  export type EnquiryCreateOrConnectWithoutEnquiryCourseInput = {
+    where: EnquiryWhereUniqueInput
+    create: XOR<EnquiryCreateWithoutEnquiryCourseInput, EnquiryUncheckedCreateWithoutEnquiryCourseInput>
+  }
+
+  export type CourseCreateWithoutEnquiryCourseInput = {
+    name: string
+    durationWeeks: number
+    description?: string | null
+    courseFeeStructure?: CourseFeeStructureCreateNestedOneWithoutCourseInput
+    studentCourses?: StudentCourseCreateNestedManyWithoutCourseInput
+    feeStructures?: FeeStructureCreateNestedManyWithoutCourseInput
+    stationery?: StationeryIssueCreateNestedManyWithoutCourseInput
+    studentFees?: StudentFeeCreateNestedManyWithoutCourseInput
+    attendanceRecords?: AttendanceRecordCreateNestedManyWithoutCourseInput
+    studentTasks?: StudentTaskCreateNestedManyWithoutCourseInput
+    studentTests?: StudentTestCreateNestedManyWithoutCourseInput
+    certificates?: CertificateCreateNestedManyWithoutCourseInput
+    financialRecords?: FinancialRecordCreateNestedManyWithoutCourseInput
+    batchCourses?: BatchCourseCreateNestedManyWithoutCourseInput
+    clientAdmin: ClientAdminCreateNestedOneWithoutCoursesInput
+  }
+
+  export type CourseUncheckedCreateWithoutEnquiryCourseInput = {
+    id?: number
+    name: string
+    durationWeeks: number
+    description?: string | null
+    clientAdminId: string
+    courseFeeStructure?: CourseFeeStructureUncheckedCreateNestedOneWithoutCourseInput
+    studentCourses?: StudentCourseUncheckedCreateNestedManyWithoutCourseInput
+    feeStructures?: FeeStructureUncheckedCreateNestedManyWithoutCourseInput
+    stationery?: StationeryIssueUncheckedCreateNestedManyWithoutCourseInput
+    studentFees?: StudentFeeUncheckedCreateNestedManyWithoutCourseInput
+    attendanceRecords?: AttendanceRecordUncheckedCreateNestedManyWithoutCourseInput
+    studentTasks?: StudentTaskUncheckedCreateNestedManyWithoutCourseInput
+    studentTests?: StudentTestUncheckedCreateNestedManyWithoutCourseInput
+    certificates?: CertificateUncheckedCreateNestedManyWithoutCourseInput
+    financialRecords?: FinancialRecordUncheckedCreateNestedManyWithoutCourseInput
+    batchCourses?: BatchCourseUncheckedCreateNestedManyWithoutCourseInput
+  }
+
+  export type CourseCreateOrConnectWithoutEnquiryCourseInput = {
+    where: CourseWhereUniqueInput
+    create: XOR<CourseCreateWithoutEnquiryCourseInput, CourseUncheckedCreateWithoutEnquiryCourseInput>
+  }
+
+  export type ClientAdminCreateWithoutEnquiryCourseInput = {
+    id?: string
+    name: string
+    email: string
+    password: string
+    instituteName: string
+    slug: string
+    fullAddress: string
+    logo?: string | null
+    certificateName?: string | null
+    stamp?: string | null
+    sign?: string | null
+    contact: string
+    position: string
+    country: string
+    state: string
+    city: string
+    zipCode: string
+    createdAt?: Date | string
+    role?: $Enums.UserRole
+    currentSessionToken?: string | null
+    lastLoginAt?: Date | string | null
+    roleUsers?: RoleUserCreateNestedManyWithoutClientAdminInput
+    faculties?: FacultyCreateNestedManyWithoutClientAdminInput
+    batches?: BatchCreateNestedManyWithoutClientAdminInput
+    courses?: CourseCreateNestedManyWithoutClientAdminInput
+    labs?: LabCreateNestedManyWithoutClientAdminInput
+    labTimeSlots?: LabTimeSlotCreateNestedManyWithoutClientAdminInput
+    labAllocations?: LabAllocationCreateNestedManyWithoutClientAdminInput
+    students?: StudentCreateNestedManyWithoutClientAdminInput
+    activities?: ActivityLogCreateNestedManyWithoutClientAdminInput
+    studentCourses?: StudentCourseCreateNestedManyWithoutClientAdminInput
+    feeStructures?: FeeStructureCreateNestedManyWithoutClientAdminInput
+    studentFees?: StudentFeeCreateNestedManyWithoutClientAdminInput
+    stationeryIssues?: StationeryIssueCreateNestedManyWithoutClientAdminInput
+    attendanceRecords?: AttendanceRecordCreateNestedManyWithoutClientAdminInput
+    studentTasks?: StudentTaskCreateNestedManyWithoutClientAdminInput
+    studentTests?: StudentTestCreateNestedManyWithoutClientAdminInput
+    courseCompletions?: CourseCompletionCreateNestedManyWithoutClientAdminInput
+    certificates?: CertificateCreateNestedManyWithoutClientAdminInput
+    financialRecords?: FinancialRecordCreateNestedManyWithoutClientAdminInput
+    enquiries?: EnquiryCreateNestedManyWithoutClientAdminInput
+    notifications?: NotificationCreateNestedManyWithoutClientAdminInput
+    courseFeeStructures?: CourseFeeStructureCreateNestedManyWithoutClientAdminInput
+  }
+
+  export type ClientAdminUncheckedCreateWithoutEnquiryCourseInput = {
+    id?: string
+    name: string
+    email: string
+    password: string
+    instituteName: string
+    slug: string
+    fullAddress: string
+    logo?: string | null
+    certificateName?: string | null
+    stamp?: string | null
+    sign?: string | null
+    contact: string
+    position: string
+    country: string
+    state: string
+    city: string
+    zipCode: string
+    createdAt?: Date | string
+    role?: $Enums.UserRole
+    currentSessionToken?: string | null
+    lastLoginAt?: Date | string | null
+    roleUsers?: RoleUserUncheckedCreateNestedManyWithoutClientAdminInput
+    faculties?: FacultyUncheckedCreateNestedManyWithoutClientAdminInput
+    batches?: BatchUncheckedCreateNestedManyWithoutClientAdminInput
+    courses?: CourseUncheckedCreateNestedManyWithoutClientAdminInput
+    labs?: LabUncheckedCreateNestedManyWithoutClientAdminInput
+    labTimeSlots?: LabTimeSlotUncheckedCreateNestedManyWithoutClientAdminInput
+    labAllocations?: LabAllocationUncheckedCreateNestedManyWithoutClientAdminInput
+    students?: StudentUncheckedCreateNestedManyWithoutClientAdminInput
+    activities?: ActivityLogUncheckedCreateNestedManyWithoutClientAdminInput
+    studentCourses?: StudentCourseUncheckedCreateNestedManyWithoutClientAdminInput
+    feeStructures?: FeeStructureUncheckedCreateNestedManyWithoutClientAdminInput
+    studentFees?: StudentFeeUncheckedCreateNestedManyWithoutClientAdminInput
+    stationeryIssues?: StationeryIssueUncheckedCreateNestedManyWithoutClientAdminInput
+    attendanceRecords?: AttendanceRecordUncheckedCreateNestedManyWithoutClientAdminInput
+    studentTasks?: StudentTaskUncheckedCreateNestedManyWithoutClientAdminInput
+    studentTests?: StudentTestUncheckedCreateNestedManyWithoutClientAdminInput
+    courseCompletions?: CourseCompletionUncheckedCreateNestedManyWithoutClientAdminInput
+    certificates?: CertificateUncheckedCreateNestedManyWithoutClientAdminInput
+    financialRecords?: FinancialRecordUncheckedCreateNestedManyWithoutClientAdminInput
+    enquiries?: EnquiryUncheckedCreateNestedManyWithoutClientAdminInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutClientAdminInput
+    courseFeeStructures?: CourseFeeStructureUncheckedCreateNestedManyWithoutClientAdminInput
+  }
+
+  export type ClientAdminCreateOrConnectWithoutEnquiryCourseInput = {
+    where: ClientAdminWhereUniqueInput
+    create: XOR<ClientAdminCreateWithoutEnquiryCourseInput, ClientAdminUncheckedCreateWithoutEnquiryCourseInput>
+  }
+
+  export type EnquiryUpsertWithoutEnquiryCourseInput = {
+    update: XOR<EnquiryUpdateWithoutEnquiryCourseInput, EnquiryUncheckedUpdateWithoutEnquiryCourseInput>
+    create: XOR<EnquiryCreateWithoutEnquiryCourseInput, EnquiryUncheckedCreateWithoutEnquiryCourseInput>
+    where?: EnquiryWhereInput
+  }
+
+  export type EnquiryUpdateToOneWithWhereWithoutEnquiryCourseInput = {
+    where?: EnquiryWhereInput
+    data: XOR<EnquiryUpdateWithoutEnquiryCourseInput, EnquiryUncheckedUpdateWithoutEnquiryCourseInput>
+  }
+
+  export type EnquiryUpdateWithoutEnquiryCourseInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    contact?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    course?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: NullableStringFieldUpdateOperationsInput | string | null
+    leadStatus?: EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isConverted?: BoolFieldUpdateOperationsInput | boolean
+    followUps?: FollowUpUpdateManyWithoutEnquiryNestedInput
+    student?: StudentUpdateOneWithoutEnquiryNestedInput
+    notification?: NotificationUpdateOneWithoutEnquiryNestedInput
+    clientAdmin?: ClientAdminUpdateOneRequiredWithoutEnquiriesNestedInput
+  }
+
+  export type EnquiryUncheckedUpdateWithoutEnquiryCourseInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    contact?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    course?: NullableStringFieldUpdateOperationsInput | string | null
+    source?: NullableStringFieldUpdateOperationsInput | string | null
+    leadStatus?: EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isConverted?: BoolFieldUpdateOperationsInput | boolean
+    studentId?: NullableIntFieldUpdateOperationsInput | number | null
+    clientAdminId?: StringFieldUpdateOperationsInput | string
+    followUps?: FollowUpUncheckedUpdateManyWithoutEnquiryNestedInput
+    notification?: NotificationUncheckedUpdateOneWithoutEnquiryNestedInput
+  }
+
+  export type CourseUpsertWithoutEnquiryCourseInput = {
+    update: XOR<CourseUpdateWithoutEnquiryCourseInput, CourseUncheckedUpdateWithoutEnquiryCourseInput>
+    create: XOR<CourseCreateWithoutEnquiryCourseInput, CourseUncheckedCreateWithoutEnquiryCourseInput>
+    where?: CourseWhereInput
+  }
+
+  export type CourseUpdateToOneWithWhereWithoutEnquiryCourseInput = {
+    where?: CourseWhereInput
+    data: XOR<CourseUpdateWithoutEnquiryCourseInput, CourseUncheckedUpdateWithoutEnquiryCourseInput>
+  }
+
+  export type CourseUpdateWithoutEnquiryCourseInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    durationWeeks?: IntFieldUpdateOperationsInput | number
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    courseFeeStructure?: CourseFeeStructureUpdateOneWithoutCourseNestedInput
+    studentCourses?: StudentCourseUpdateManyWithoutCourseNestedInput
+    feeStructures?: FeeStructureUpdateManyWithoutCourseNestedInput
+    stationery?: StationeryIssueUpdateManyWithoutCourseNestedInput
+    studentFees?: StudentFeeUpdateManyWithoutCourseNestedInput
+    attendanceRecords?: AttendanceRecordUpdateManyWithoutCourseNestedInput
+    studentTasks?: StudentTaskUpdateManyWithoutCourseNestedInput
+    studentTests?: StudentTestUpdateManyWithoutCourseNestedInput
+    certificates?: CertificateUpdateManyWithoutCourseNestedInput
+    financialRecords?: FinancialRecordUpdateManyWithoutCourseNestedInput
+    batchCourses?: BatchCourseUpdateManyWithoutCourseNestedInput
+    clientAdmin?: ClientAdminUpdateOneRequiredWithoutCoursesNestedInput
+  }
+
+  export type CourseUncheckedUpdateWithoutEnquiryCourseInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    durationWeeks?: IntFieldUpdateOperationsInput | number
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    clientAdminId?: StringFieldUpdateOperationsInput | string
+    courseFeeStructure?: CourseFeeStructureUncheckedUpdateOneWithoutCourseNestedInput
+    studentCourses?: StudentCourseUncheckedUpdateManyWithoutCourseNestedInput
+    feeStructures?: FeeStructureUncheckedUpdateManyWithoutCourseNestedInput
+    stationery?: StationeryIssueUncheckedUpdateManyWithoutCourseNestedInput
+    studentFees?: StudentFeeUncheckedUpdateManyWithoutCourseNestedInput
+    attendanceRecords?: AttendanceRecordUncheckedUpdateManyWithoutCourseNestedInput
+    studentTasks?: StudentTaskUncheckedUpdateManyWithoutCourseNestedInput
+    studentTests?: StudentTestUncheckedUpdateManyWithoutCourseNestedInput
+    certificates?: CertificateUncheckedUpdateManyWithoutCourseNestedInput
+    financialRecords?: FinancialRecordUncheckedUpdateManyWithoutCourseNestedInput
+    batchCourses?: BatchCourseUncheckedUpdateManyWithoutCourseNestedInput
+  }
+
+  export type ClientAdminUpsertWithoutEnquiryCourseInput = {
+    update: XOR<ClientAdminUpdateWithoutEnquiryCourseInput, ClientAdminUncheckedUpdateWithoutEnquiryCourseInput>
+    create: XOR<ClientAdminCreateWithoutEnquiryCourseInput, ClientAdminUncheckedCreateWithoutEnquiryCourseInput>
+    where?: ClientAdminWhereInput
+  }
+
+  export type ClientAdminUpdateToOneWithWhereWithoutEnquiryCourseInput = {
+    where?: ClientAdminWhereInput
+    data: XOR<ClientAdminUpdateWithoutEnquiryCourseInput, ClientAdminUncheckedUpdateWithoutEnquiryCourseInput>
+  }
+
+  export type ClientAdminUpdateWithoutEnquiryCourseInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    instituteName?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    fullAddress?: StringFieldUpdateOperationsInput | string
+    logo?: NullableStringFieldUpdateOperationsInput | string | null
+    certificateName?: NullableStringFieldUpdateOperationsInput | string | null
+    stamp?: NullableStringFieldUpdateOperationsInput | string | null
+    sign?: NullableStringFieldUpdateOperationsInput | string | null
+    contact?: StringFieldUpdateOperationsInput | string
+    position?: StringFieldUpdateOperationsInput | string
+    country?: StringFieldUpdateOperationsInput | string
+    state?: StringFieldUpdateOperationsInput | string
+    city?: StringFieldUpdateOperationsInput | string
+    zipCode?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    currentSessionToken?: NullableStringFieldUpdateOperationsInput | string | null
+    lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    roleUsers?: RoleUserUpdateManyWithoutClientAdminNestedInput
+    faculties?: FacultyUpdateManyWithoutClientAdminNestedInput
+    batches?: BatchUpdateManyWithoutClientAdminNestedInput
+    courses?: CourseUpdateManyWithoutClientAdminNestedInput
+    labs?: LabUpdateManyWithoutClientAdminNestedInput
+    labTimeSlots?: LabTimeSlotUpdateManyWithoutClientAdminNestedInput
+    labAllocations?: LabAllocationUpdateManyWithoutClientAdminNestedInput
+    students?: StudentUpdateManyWithoutClientAdminNestedInput
+    activities?: ActivityLogUpdateManyWithoutClientAdminNestedInput
+    studentCourses?: StudentCourseUpdateManyWithoutClientAdminNestedInput
+    feeStructures?: FeeStructureUpdateManyWithoutClientAdminNestedInput
+    studentFees?: StudentFeeUpdateManyWithoutClientAdminNestedInput
+    stationeryIssues?: StationeryIssueUpdateManyWithoutClientAdminNestedInput
+    attendanceRecords?: AttendanceRecordUpdateManyWithoutClientAdminNestedInput
+    studentTasks?: StudentTaskUpdateManyWithoutClientAdminNestedInput
+    studentTests?: StudentTestUpdateManyWithoutClientAdminNestedInput
+    courseCompletions?: CourseCompletionUpdateManyWithoutClientAdminNestedInput
+    certificates?: CertificateUpdateManyWithoutClientAdminNestedInput
+    financialRecords?: FinancialRecordUpdateManyWithoutClientAdminNestedInput
+    enquiries?: EnquiryUpdateManyWithoutClientAdminNestedInput
+    notifications?: NotificationUpdateManyWithoutClientAdminNestedInput
+    courseFeeStructures?: CourseFeeStructureUpdateManyWithoutClientAdminNestedInput
+  }
+
+  export type ClientAdminUncheckedUpdateWithoutEnquiryCourseInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    instituteName?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    fullAddress?: StringFieldUpdateOperationsInput | string
+    logo?: NullableStringFieldUpdateOperationsInput | string | null
+    certificateName?: NullableStringFieldUpdateOperationsInput | string | null
+    stamp?: NullableStringFieldUpdateOperationsInput | string | null
+    sign?: NullableStringFieldUpdateOperationsInput | string | null
+    contact?: StringFieldUpdateOperationsInput | string
+    position?: StringFieldUpdateOperationsInput | string
+    country?: StringFieldUpdateOperationsInput | string
+    state?: StringFieldUpdateOperationsInput | string
+    city?: StringFieldUpdateOperationsInput | string
+    zipCode?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    currentSessionToken?: NullableStringFieldUpdateOperationsInput | string | null
+    lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    roleUsers?: RoleUserUncheckedUpdateManyWithoutClientAdminNestedInput
+    faculties?: FacultyUncheckedUpdateManyWithoutClientAdminNestedInput
+    batches?: BatchUncheckedUpdateManyWithoutClientAdminNestedInput
+    courses?: CourseUncheckedUpdateManyWithoutClientAdminNestedInput
+    labs?: LabUncheckedUpdateManyWithoutClientAdminNestedInput
+    labTimeSlots?: LabTimeSlotUncheckedUpdateManyWithoutClientAdminNestedInput
+    labAllocations?: LabAllocationUncheckedUpdateManyWithoutClientAdminNestedInput
+    students?: StudentUncheckedUpdateManyWithoutClientAdminNestedInput
+    activities?: ActivityLogUncheckedUpdateManyWithoutClientAdminNestedInput
+    studentCourses?: StudentCourseUncheckedUpdateManyWithoutClientAdminNestedInput
+    feeStructures?: FeeStructureUncheckedUpdateManyWithoutClientAdminNestedInput
+    studentFees?: StudentFeeUncheckedUpdateManyWithoutClientAdminNestedInput
+    stationeryIssues?: StationeryIssueUncheckedUpdateManyWithoutClientAdminNestedInput
+    attendanceRecords?: AttendanceRecordUncheckedUpdateManyWithoutClientAdminNestedInput
+    studentTasks?: StudentTaskUncheckedUpdateManyWithoutClientAdminNestedInput
+    studentTests?: StudentTestUncheckedUpdateManyWithoutClientAdminNestedInput
+    courseCompletions?: CourseCompletionUncheckedUpdateManyWithoutClientAdminNestedInput
+    certificates?: CertificateUncheckedUpdateManyWithoutClientAdminNestedInput
+    financialRecords?: FinancialRecordUncheckedUpdateManyWithoutClientAdminNestedInput
+    enquiries?: EnquiryUncheckedUpdateManyWithoutClientAdminNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutClientAdminNestedInput
+    courseFeeStructures?: CourseFeeStructureUncheckedUpdateManyWithoutClientAdminNestedInput
+  }
+
   export type EnquiryCreateWithoutFollowUpsInput = {
     id?: string
     name: string
@@ -53796,6 +55919,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     isConverted?: boolean
     student?: StudentCreateNestedOneWithoutEnquiryInput
+    enquiryCourse?: EnquiryCourseCreateNestedManyWithoutEnquiryInput
     notification?: NotificationCreateNestedOneWithoutEnquiryInput
     clientAdmin: ClientAdminCreateNestedOneWithoutEnquiriesInput
   }
@@ -53813,6 +55937,7 @@ export namespace Prisma {
     isConverted?: boolean
     studentId?: number | null
     clientAdminId: string
+    enquiryCourse?: EnquiryCourseUncheckedCreateNestedManyWithoutEnquiryInput
     notification?: NotificationUncheckedCreateNestedOneWithoutEnquiryInput
   }
 
@@ -53869,6 +55994,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     isConverted?: BoolFieldUpdateOperationsInput | boolean
     student?: StudentUpdateOneWithoutEnquiryNestedInput
+    enquiryCourse?: EnquiryCourseUpdateManyWithoutEnquiryNestedInput
     notification?: NotificationUpdateOneWithoutEnquiryNestedInput
     clientAdmin?: ClientAdminUpdateOneRequiredWithoutEnquiriesNestedInput
   }
@@ -53886,6 +56012,7 @@ export namespace Prisma {
     isConverted?: BoolFieldUpdateOperationsInput | boolean
     studentId?: NullableIntFieldUpdateOperationsInput | number | null
     clientAdminId?: StringFieldUpdateOperationsInput | string
+    enquiryCourse?: EnquiryCourseUncheckedUpdateManyWithoutEnquiryNestedInput
     notification?: NotificationUncheckedUpdateOneWithoutEnquiryNestedInput
   }
 
@@ -53958,6 +56085,7 @@ export namespace Prisma {
     isConverted?: boolean
     followUps?: FollowUpCreateNestedManyWithoutEnquiryInput
     student?: StudentCreateNestedOneWithoutEnquiryInput
+    enquiryCourse?: EnquiryCourseCreateNestedManyWithoutEnquiryInput
     clientAdmin: ClientAdminCreateNestedOneWithoutEnquiriesInput
   }
 
@@ -53975,6 +56103,7 @@ export namespace Prisma {
     studentId?: number | null
     clientAdminId: string
     followUps?: FollowUpUncheckedCreateNestedManyWithoutEnquiryInput
+    enquiryCourse?: EnquiryCourseUncheckedCreateNestedManyWithoutEnquiryInput
   }
 
   export type EnquiryCreateOrConnectWithoutNotificationInput = {
@@ -54043,6 +56172,7 @@ export namespace Prisma {
     faculties?: FacultyCreateNestedManyWithoutClientAdminInput
     batches?: BatchCreateNestedManyWithoutClientAdminInput
     courses?: CourseCreateNestedManyWithoutClientAdminInput
+    enquiryCourse?: EnquiryCourseCreateNestedManyWithoutClientAdminInput
     labs?: LabCreateNestedManyWithoutClientAdminInput
     labTimeSlots?: LabTimeSlotCreateNestedManyWithoutClientAdminInput
     labAllocations?: LabAllocationCreateNestedManyWithoutClientAdminInput
@@ -54088,6 +56218,7 @@ export namespace Prisma {
     faculties?: FacultyUncheckedCreateNestedManyWithoutClientAdminInput
     batches?: BatchUncheckedCreateNestedManyWithoutClientAdminInput
     courses?: CourseUncheckedCreateNestedManyWithoutClientAdminInput
+    enquiryCourse?: EnquiryCourseUncheckedCreateNestedManyWithoutClientAdminInput
     labs?: LabUncheckedCreateNestedManyWithoutClientAdminInput
     labTimeSlots?: LabTimeSlotUncheckedCreateNestedManyWithoutClientAdminInput
     labAllocations?: LabAllocationUncheckedCreateNestedManyWithoutClientAdminInput
@@ -54167,6 +56298,7 @@ export namespace Prisma {
     isConverted?: BoolFieldUpdateOperationsInput | boolean
     followUps?: FollowUpUpdateManyWithoutEnquiryNestedInput
     student?: StudentUpdateOneWithoutEnquiryNestedInput
+    enquiryCourse?: EnquiryCourseUpdateManyWithoutEnquiryNestedInput
     clientAdmin?: ClientAdminUpdateOneRequiredWithoutEnquiriesNestedInput
   }
 
@@ -54184,6 +56316,7 @@ export namespace Prisma {
     studentId?: NullableIntFieldUpdateOperationsInput | number | null
     clientAdminId?: StringFieldUpdateOperationsInput | string
     followUps?: FollowUpUncheckedUpdateManyWithoutEnquiryNestedInput
+    enquiryCourse?: EnquiryCourseUncheckedUpdateManyWithoutEnquiryNestedInput
   }
 
   export type StudentFeeUpsertWithoutNotificationInput = {
@@ -54264,6 +56397,7 @@ export namespace Prisma {
     faculties?: FacultyUpdateManyWithoutClientAdminNestedInput
     batches?: BatchUpdateManyWithoutClientAdminNestedInput
     courses?: CourseUpdateManyWithoutClientAdminNestedInput
+    enquiryCourse?: EnquiryCourseUpdateManyWithoutClientAdminNestedInput
     labs?: LabUpdateManyWithoutClientAdminNestedInput
     labTimeSlots?: LabTimeSlotUpdateManyWithoutClientAdminNestedInput
     labAllocations?: LabAllocationUpdateManyWithoutClientAdminNestedInput
@@ -54309,6 +56443,7 @@ export namespace Prisma {
     faculties?: FacultyUncheckedUpdateManyWithoutClientAdminNestedInput
     batches?: BatchUncheckedUpdateManyWithoutClientAdminNestedInput
     courses?: CourseUncheckedUpdateManyWithoutClientAdminNestedInput
+    enquiryCourse?: EnquiryCourseUncheckedUpdateManyWithoutClientAdminNestedInput
     labs?: LabUncheckedUpdateManyWithoutClientAdminNestedInput
     labTimeSlots?: LabTimeSlotUncheckedUpdateManyWithoutClientAdminNestedInput
     labAllocations?: LabAllocationUncheckedUpdateManyWithoutClientAdminNestedInput
@@ -54340,6 +56475,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     isConverted?: boolean
     followUps?: FollowUpCreateNestedManyWithoutEnquiryInput
+    enquiryCourse?: EnquiryCourseCreateNestedManyWithoutEnquiryInput
     notification?: NotificationCreateNestedOneWithoutEnquiryInput
     clientAdmin: ClientAdminCreateNestedOneWithoutEnquiriesInput
   }
@@ -54357,6 +56493,7 @@ export namespace Prisma {
     isConverted?: boolean
     clientAdminId: string
     followUps?: FollowUpUncheckedCreateNestedManyWithoutEnquiryInput
+    enquiryCourse?: EnquiryCourseUncheckedCreateNestedManyWithoutEnquiryInput
     notification?: NotificationUncheckedCreateNestedOneWithoutEnquiryInput
   }
 
@@ -54738,6 +56875,7 @@ export namespace Prisma {
     faculties?: FacultyCreateNestedManyWithoutClientAdminInput
     batches?: BatchCreateNestedManyWithoutClientAdminInput
     courses?: CourseCreateNestedManyWithoutClientAdminInput
+    enquiryCourse?: EnquiryCourseCreateNestedManyWithoutClientAdminInput
     labs?: LabCreateNestedManyWithoutClientAdminInput
     labTimeSlots?: LabTimeSlotCreateNestedManyWithoutClientAdminInput
     labAllocations?: LabAllocationCreateNestedManyWithoutClientAdminInput
@@ -54783,6 +56921,7 @@ export namespace Prisma {
     faculties?: FacultyUncheckedCreateNestedManyWithoutClientAdminInput
     batches?: BatchUncheckedCreateNestedManyWithoutClientAdminInput
     courses?: CourseUncheckedCreateNestedManyWithoutClientAdminInput
+    enquiryCourse?: EnquiryCourseUncheckedCreateNestedManyWithoutClientAdminInput
     labs?: LabUncheckedCreateNestedManyWithoutClientAdminInput
     labTimeSlots?: LabTimeSlotUncheckedCreateNestedManyWithoutClientAdminInput
     labAllocations?: LabAllocationUncheckedCreateNestedManyWithoutClientAdminInput
@@ -54830,6 +56969,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     isConverted?: BoolFieldUpdateOperationsInput | boolean
     followUps?: FollowUpUpdateManyWithoutEnquiryNestedInput
+    enquiryCourse?: EnquiryCourseUpdateManyWithoutEnquiryNestedInput
     notification?: NotificationUpdateOneWithoutEnquiryNestedInput
     clientAdmin?: ClientAdminUpdateOneRequiredWithoutEnquiriesNestedInput
   }
@@ -54847,6 +56987,7 @@ export namespace Prisma {
     isConverted?: BoolFieldUpdateOperationsInput | boolean
     clientAdminId?: StringFieldUpdateOperationsInput | string
     followUps?: FollowUpUncheckedUpdateManyWithoutEnquiryNestedInput
+    enquiryCourse?: EnquiryCourseUncheckedUpdateManyWithoutEnquiryNestedInput
     notification?: NotificationUncheckedUpdateOneWithoutEnquiryNestedInput
   }
 
@@ -55063,6 +57204,7 @@ export namespace Prisma {
     faculties?: FacultyUpdateManyWithoutClientAdminNestedInput
     batches?: BatchUpdateManyWithoutClientAdminNestedInput
     courses?: CourseUpdateManyWithoutClientAdminNestedInput
+    enquiryCourse?: EnquiryCourseUpdateManyWithoutClientAdminNestedInput
     labs?: LabUpdateManyWithoutClientAdminNestedInput
     labTimeSlots?: LabTimeSlotUpdateManyWithoutClientAdminNestedInput
     labAllocations?: LabAllocationUpdateManyWithoutClientAdminNestedInput
@@ -55108,6 +57250,7 @@ export namespace Prisma {
     faculties?: FacultyUncheckedUpdateManyWithoutClientAdminNestedInput
     batches?: BatchUncheckedUpdateManyWithoutClientAdminNestedInput
     courses?: CourseUncheckedUpdateManyWithoutClientAdminNestedInput
+    enquiryCourse?: EnquiryCourseUncheckedUpdateManyWithoutClientAdminNestedInput
     labs?: LabUncheckedUpdateManyWithoutClientAdminNestedInput
     labTimeSlots?: LabTimeSlotUncheckedUpdateManyWithoutClientAdminNestedInput
     labAllocations?: LabAllocationUncheckedUpdateManyWithoutClientAdminNestedInput
@@ -55181,6 +57324,27 @@ export namespace Prisma {
 
   export type StudentCourseCreateManyCourseInputEnvelope = {
     data: StudentCourseCreateManyCourseInput | StudentCourseCreateManyCourseInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type EnquiryCourseCreateWithoutCourseInput = {
+    enquiry: EnquiryCreateNestedOneWithoutEnquiryCourseInput
+    clientAdmin: ClientAdminCreateNestedOneWithoutEnquiryCourseInput
+  }
+
+  export type EnquiryCourseUncheckedCreateWithoutCourseInput = {
+    id?: number
+    enquiryId: string
+    clientAdminId: string
+  }
+
+  export type EnquiryCourseCreateOrConnectWithoutCourseInput = {
+    where: EnquiryCourseWhereUniqueInput
+    create: XOR<EnquiryCourseCreateWithoutCourseInput, EnquiryCourseUncheckedCreateWithoutCourseInput>
+  }
+
+  export type EnquiryCourseCreateManyCourseInputEnvelope = {
+    data: EnquiryCourseCreateManyCourseInput | EnquiryCourseCreateManyCourseInput[]
     skipDuplicates?: boolean
   }
 
@@ -55488,6 +57652,7 @@ export namespace Prisma {
     roleUsers?: RoleUserCreateNestedManyWithoutClientAdminInput
     faculties?: FacultyCreateNestedManyWithoutClientAdminInput
     batches?: BatchCreateNestedManyWithoutClientAdminInput
+    enquiryCourse?: EnquiryCourseCreateNestedManyWithoutClientAdminInput
     labs?: LabCreateNestedManyWithoutClientAdminInput
     labTimeSlots?: LabTimeSlotCreateNestedManyWithoutClientAdminInput
     labAllocations?: LabAllocationCreateNestedManyWithoutClientAdminInput
@@ -55533,6 +57698,7 @@ export namespace Prisma {
     roleUsers?: RoleUserUncheckedCreateNestedManyWithoutClientAdminInput
     faculties?: FacultyUncheckedCreateNestedManyWithoutClientAdminInput
     batches?: BatchUncheckedCreateNestedManyWithoutClientAdminInput
+    enquiryCourse?: EnquiryCourseUncheckedCreateNestedManyWithoutClientAdminInput
     labs?: LabUncheckedCreateNestedManyWithoutClientAdminInput
     labTimeSlots?: LabTimeSlotUncheckedCreateNestedManyWithoutClientAdminInput
     labAllocations?: LabAllocationUncheckedCreateNestedManyWithoutClientAdminInput
@@ -55598,6 +57764,22 @@ export namespace Prisma {
   export type StudentCourseUpdateManyWithWhereWithoutCourseInput = {
     where: StudentCourseScalarWhereInput
     data: XOR<StudentCourseUpdateManyMutationInput, StudentCourseUncheckedUpdateManyWithoutCourseInput>
+  }
+
+  export type EnquiryCourseUpsertWithWhereUniqueWithoutCourseInput = {
+    where: EnquiryCourseWhereUniqueInput
+    update: XOR<EnquiryCourseUpdateWithoutCourseInput, EnquiryCourseUncheckedUpdateWithoutCourseInput>
+    create: XOR<EnquiryCourseCreateWithoutCourseInput, EnquiryCourseUncheckedCreateWithoutCourseInput>
+  }
+
+  export type EnquiryCourseUpdateWithWhereUniqueWithoutCourseInput = {
+    where: EnquiryCourseWhereUniqueInput
+    data: XOR<EnquiryCourseUpdateWithoutCourseInput, EnquiryCourseUncheckedUpdateWithoutCourseInput>
+  }
+
+  export type EnquiryCourseUpdateManyWithWhereWithoutCourseInput = {
+    where: EnquiryCourseScalarWhereInput
+    data: XOR<EnquiryCourseUpdateManyMutationInput, EnquiryCourseUncheckedUpdateManyWithoutCourseInput>
   }
 
   export type FeeStructureUpsertWithWhereUniqueWithoutCourseInput = {
@@ -55790,6 +57972,7 @@ export namespace Prisma {
     roleUsers?: RoleUserUpdateManyWithoutClientAdminNestedInput
     faculties?: FacultyUpdateManyWithoutClientAdminNestedInput
     batches?: BatchUpdateManyWithoutClientAdminNestedInput
+    enquiryCourse?: EnquiryCourseUpdateManyWithoutClientAdminNestedInput
     labs?: LabUpdateManyWithoutClientAdminNestedInput
     labTimeSlots?: LabTimeSlotUpdateManyWithoutClientAdminNestedInput
     labAllocations?: LabAllocationUpdateManyWithoutClientAdminNestedInput
@@ -55835,6 +58018,7 @@ export namespace Prisma {
     roleUsers?: RoleUserUncheckedUpdateManyWithoutClientAdminNestedInput
     faculties?: FacultyUncheckedUpdateManyWithoutClientAdminNestedInput
     batches?: BatchUncheckedUpdateManyWithoutClientAdminNestedInput
+    enquiryCourse?: EnquiryCourseUncheckedUpdateManyWithoutClientAdminNestedInput
     labs?: LabUncheckedUpdateManyWithoutClientAdminNestedInput
     labTimeSlots?: LabTimeSlotUncheckedUpdateManyWithoutClientAdminNestedInput
     labAllocations?: LabAllocationUncheckedUpdateManyWithoutClientAdminNestedInput
@@ -55860,6 +58044,7 @@ export namespace Prisma {
     durationWeeks: number
     description?: string | null
     studentCourses?: StudentCourseCreateNestedManyWithoutCourseInput
+    enquiryCourse?: EnquiryCourseCreateNestedManyWithoutCourseInput
     feeStructures?: FeeStructureCreateNestedManyWithoutCourseInput
     stationery?: StationeryIssueCreateNestedManyWithoutCourseInput
     studentFees?: StudentFeeCreateNestedManyWithoutCourseInput
@@ -55879,6 +58064,7 @@ export namespace Prisma {
     description?: string | null
     clientAdminId: string
     studentCourses?: StudentCourseUncheckedCreateNestedManyWithoutCourseInput
+    enquiryCourse?: EnquiryCourseUncheckedCreateNestedManyWithoutCourseInput
     feeStructures?: FeeStructureUncheckedCreateNestedManyWithoutCourseInput
     stationery?: StationeryIssueUncheckedCreateNestedManyWithoutCourseInput
     studentFees?: StudentFeeUncheckedCreateNestedManyWithoutCourseInput
@@ -55944,6 +58130,7 @@ export namespace Prisma {
     faculties?: FacultyCreateNestedManyWithoutClientAdminInput
     batches?: BatchCreateNestedManyWithoutClientAdminInput
     courses?: CourseCreateNestedManyWithoutClientAdminInput
+    enquiryCourse?: EnquiryCourseCreateNestedManyWithoutClientAdminInput
     labs?: LabCreateNestedManyWithoutClientAdminInput
     labTimeSlots?: LabTimeSlotCreateNestedManyWithoutClientAdminInput
     labAllocations?: LabAllocationCreateNestedManyWithoutClientAdminInput
@@ -55989,6 +58176,7 @@ export namespace Prisma {
     faculties?: FacultyUncheckedCreateNestedManyWithoutClientAdminInput
     batches?: BatchUncheckedCreateNestedManyWithoutClientAdminInput
     courses?: CourseUncheckedCreateNestedManyWithoutClientAdminInput
+    enquiryCourse?: EnquiryCourseUncheckedCreateNestedManyWithoutClientAdminInput
     labs?: LabUncheckedCreateNestedManyWithoutClientAdminInput
     labTimeSlots?: LabTimeSlotUncheckedCreateNestedManyWithoutClientAdminInput
     labAllocations?: LabAllocationUncheckedCreateNestedManyWithoutClientAdminInput
@@ -56029,6 +58217,7 @@ export namespace Prisma {
     durationWeeks?: IntFieldUpdateOperationsInput | number
     description?: NullableStringFieldUpdateOperationsInput | string | null
     studentCourses?: StudentCourseUpdateManyWithoutCourseNestedInput
+    enquiryCourse?: EnquiryCourseUpdateManyWithoutCourseNestedInput
     feeStructures?: FeeStructureUpdateManyWithoutCourseNestedInput
     stationery?: StationeryIssueUpdateManyWithoutCourseNestedInput
     studentFees?: StudentFeeUpdateManyWithoutCourseNestedInput
@@ -56048,6 +58237,7 @@ export namespace Prisma {
     description?: NullableStringFieldUpdateOperationsInput | string | null
     clientAdminId?: StringFieldUpdateOperationsInput | string
     studentCourses?: StudentCourseUncheckedUpdateManyWithoutCourseNestedInput
+    enquiryCourse?: EnquiryCourseUncheckedUpdateManyWithoutCourseNestedInput
     feeStructures?: FeeStructureUncheckedUpdateManyWithoutCourseNestedInput
     stationery?: StationeryIssueUncheckedUpdateManyWithoutCourseNestedInput
     studentFees?: StudentFeeUncheckedUpdateManyWithoutCourseNestedInput
@@ -56122,6 +58312,7 @@ export namespace Prisma {
     faculties?: FacultyUpdateManyWithoutClientAdminNestedInput
     batches?: BatchUpdateManyWithoutClientAdminNestedInput
     courses?: CourseUpdateManyWithoutClientAdminNestedInput
+    enquiryCourse?: EnquiryCourseUpdateManyWithoutClientAdminNestedInput
     labs?: LabUpdateManyWithoutClientAdminNestedInput
     labTimeSlots?: LabTimeSlotUpdateManyWithoutClientAdminNestedInput
     labAllocations?: LabAllocationUpdateManyWithoutClientAdminNestedInput
@@ -56167,6 +58358,7 @@ export namespace Prisma {
     faculties?: FacultyUncheckedUpdateManyWithoutClientAdminNestedInput
     batches?: BatchUncheckedUpdateManyWithoutClientAdminNestedInput
     courses?: CourseUncheckedUpdateManyWithoutClientAdminNestedInput
+    enquiryCourse?: EnquiryCourseUncheckedUpdateManyWithoutClientAdminNestedInput
     labs?: LabUncheckedUpdateManyWithoutClientAdminNestedInput
     labTimeSlots?: LabTimeSlotUncheckedUpdateManyWithoutClientAdminNestedInput
     labAllocations?: LabAllocationUncheckedUpdateManyWithoutClientAdminNestedInput
@@ -56341,6 +58533,7 @@ export namespace Prisma {
     roleUsers?: RoleUserCreateNestedManyWithoutClientAdminInput
     faculties?: FacultyCreateNestedManyWithoutClientAdminInput
     courses?: CourseCreateNestedManyWithoutClientAdminInput
+    enquiryCourse?: EnquiryCourseCreateNestedManyWithoutClientAdminInput
     labs?: LabCreateNestedManyWithoutClientAdminInput
     labTimeSlots?: LabTimeSlotCreateNestedManyWithoutClientAdminInput
     labAllocations?: LabAllocationCreateNestedManyWithoutClientAdminInput
@@ -56386,6 +58579,7 @@ export namespace Prisma {
     roleUsers?: RoleUserUncheckedCreateNestedManyWithoutClientAdminInput
     faculties?: FacultyUncheckedCreateNestedManyWithoutClientAdminInput
     courses?: CourseUncheckedCreateNestedManyWithoutClientAdminInput
+    enquiryCourse?: EnquiryCourseUncheckedCreateNestedManyWithoutClientAdminInput
     labs?: LabUncheckedCreateNestedManyWithoutClientAdminInput
     labTimeSlots?: LabTimeSlotUncheckedCreateNestedManyWithoutClientAdminInput
     labAllocations?: LabAllocationUncheckedCreateNestedManyWithoutClientAdminInput
@@ -56563,6 +58757,7 @@ export namespace Prisma {
     roleUsers?: RoleUserUpdateManyWithoutClientAdminNestedInput
     faculties?: FacultyUpdateManyWithoutClientAdminNestedInput
     courses?: CourseUpdateManyWithoutClientAdminNestedInput
+    enquiryCourse?: EnquiryCourseUpdateManyWithoutClientAdminNestedInput
     labs?: LabUpdateManyWithoutClientAdminNestedInput
     labTimeSlots?: LabTimeSlotUpdateManyWithoutClientAdminNestedInput
     labAllocations?: LabAllocationUpdateManyWithoutClientAdminNestedInput
@@ -56608,6 +58803,7 @@ export namespace Prisma {
     roleUsers?: RoleUserUncheckedUpdateManyWithoutClientAdminNestedInput
     faculties?: FacultyUncheckedUpdateManyWithoutClientAdminNestedInput
     courses?: CourseUncheckedUpdateManyWithoutClientAdminNestedInput
+    enquiryCourse?: EnquiryCourseUncheckedUpdateManyWithoutClientAdminNestedInput
     labs?: LabUncheckedUpdateManyWithoutClientAdminNestedInput
     labTimeSlots?: LabTimeSlotUncheckedUpdateManyWithoutClientAdminNestedInput
     labAllocations?: LabAllocationUncheckedUpdateManyWithoutClientAdminNestedInput
@@ -56656,6 +58852,7 @@ export namespace Prisma {
     description?: string | null
     courseFeeStructure?: CourseFeeStructureCreateNestedOneWithoutCourseInput
     studentCourses?: StudentCourseCreateNestedManyWithoutCourseInput
+    enquiryCourse?: EnquiryCourseCreateNestedManyWithoutCourseInput
     feeStructures?: FeeStructureCreateNestedManyWithoutCourseInput
     stationery?: StationeryIssueCreateNestedManyWithoutCourseInput
     studentFees?: StudentFeeCreateNestedManyWithoutCourseInput
@@ -56675,6 +58872,7 @@ export namespace Prisma {
     clientAdminId: string
     courseFeeStructure?: CourseFeeStructureUncheckedCreateNestedOneWithoutCourseInput
     studentCourses?: StudentCourseUncheckedCreateNestedManyWithoutCourseInput
+    enquiryCourse?: EnquiryCourseUncheckedCreateNestedManyWithoutCourseInput
     feeStructures?: FeeStructureUncheckedCreateNestedManyWithoutCourseInput
     stationery?: StationeryIssueUncheckedCreateNestedManyWithoutCourseInput
     studentFees?: StudentFeeUncheckedCreateNestedManyWithoutCourseInput
@@ -56735,6 +58933,7 @@ export namespace Prisma {
     description?: NullableStringFieldUpdateOperationsInput | string | null
     courseFeeStructure?: CourseFeeStructureUpdateOneWithoutCourseNestedInput
     studentCourses?: StudentCourseUpdateManyWithoutCourseNestedInput
+    enquiryCourse?: EnquiryCourseUpdateManyWithoutCourseNestedInput
     feeStructures?: FeeStructureUpdateManyWithoutCourseNestedInput
     stationery?: StationeryIssueUpdateManyWithoutCourseNestedInput
     studentFees?: StudentFeeUpdateManyWithoutCourseNestedInput
@@ -56754,6 +58953,7 @@ export namespace Prisma {
     clientAdminId?: StringFieldUpdateOperationsInput | string
     courseFeeStructure?: CourseFeeStructureUncheckedUpdateOneWithoutCourseNestedInput
     studentCourses?: StudentCourseUncheckedUpdateManyWithoutCourseNestedInput
+    enquiryCourse?: EnquiryCourseUncheckedUpdateManyWithoutCourseNestedInput
     feeStructures?: FeeStructureUncheckedUpdateManyWithoutCourseNestedInput
     stationery?: StationeryIssueUncheckedUpdateManyWithoutCourseNestedInput
     studentFees?: StudentFeeUncheckedUpdateManyWithoutCourseNestedInput
@@ -56916,6 +59116,7 @@ export namespace Prisma {
     roleUsers?: RoleUserCreateNestedManyWithoutClientAdminInput
     batches?: BatchCreateNestedManyWithoutClientAdminInput
     courses?: CourseCreateNestedManyWithoutClientAdminInput
+    enquiryCourse?: EnquiryCourseCreateNestedManyWithoutClientAdminInput
     labs?: LabCreateNestedManyWithoutClientAdminInput
     labTimeSlots?: LabTimeSlotCreateNestedManyWithoutClientAdminInput
     labAllocations?: LabAllocationCreateNestedManyWithoutClientAdminInput
@@ -56961,6 +59162,7 @@ export namespace Prisma {
     roleUsers?: RoleUserUncheckedCreateNestedManyWithoutClientAdminInput
     batches?: BatchUncheckedCreateNestedManyWithoutClientAdminInput
     courses?: CourseUncheckedCreateNestedManyWithoutClientAdminInput
+    enquiryCourse?: EnquiryCourseUncheckedCreateNestedManyWithoutClientAdminInput
     labs?: LabUncheckedCreateNestedManyWithoutClientAdminInput
     labTimeSlots?: LabTimeSlotUncheckedCreateNestedManyWithoutClientAdminInput
     labAllocations?: LabAllocationUncheckedCreateNestedManyWithoutClientAdminInput
@@ -57086,6 +59288,7 @@ export namespace Prisma {
     roleUsers?: RoleUserUpdateManyWithoutClientAdminNestedInput
     batches?: BatchUpdateManyWithoutClientAdminNestedInput
     courses?: CourseUpdateManyWithoutClientAdminNestedInput
+    enquiryCourse?: EnquiryCourseUpdateManyWithoutClientAdminNestedInput
     labs?: LabUpdateManyWithoutClientAdminNestedInput
     labTimeSlots?: LabTimeSlotUpdateManyWithoutClientAdminNestedInput
     labAllocations?: LabAllocationUpdateManyWithoutClientAdminNestedInput
@@ -57131,6 +59334,7 @@ export namespace Prisma {
     roleUsers?: RoleUserUncheckedUpdateManyWithoutClientAdminNestedInput
     batches?: BatchUncheckedUpdateManyWithoutClientAdminNestedInput
     courses?: CourseUncheckedUpdateManyWithoutClientAdminNestedInput
+    enquiryCourse?: EnquiryCourseUncheckedUpdateManyWithoutClientAdminNestedInput
     labs?: LabUncheckedUpdateManyWithoutClientAdminNestedInput
     labTimeSlots?: LabTimeSlotUncheckedUpdateManyWithoutClientAdminNestedInput
     labAllocations?: LabAllocationUncheckedUpdateManyWithoutClientAdminNestedInput
@@ -57244,6 +59448,7 @@ export namespace Prisma {
     faculties?: FacultyCreateNestedManyWithoutClientAdminInput
     batches?: BatchCreateNestedManyWithoutClientAdminInput
     courses?: CourseCreateNestedManyWithoutClientAdminInput
+    enquiryCourse?: EnquiryCourseCreateNestedManyWithoutClientAdminInput
     labTimeSlots?: LabTimeSlotCreateNestedManyWithoutClientAdminInput
     labAllocations?: LabAllocationCreateNestedManyWithoutClientAdminInput
     students?: StudentCreateNestedManyWithoutClientAdminInput
@@ -57289,6 +59494,7 @@ export namespace Prisma {
     faculties?: FacultyUncheckedCreateNestedManyWithoutClientAdminInput
     batches?: BatchUncheckedCreateNestedManyWithoutClientAdminInput
     courses?: CourseUncheckedCreateNestedManyWithoutClientAdminInput
+    enquiryCourse?: EnquiryCourseUncheckedCreateNestedManyWithoutClientAdminInput
     labTimeSlots?: LabTimeSlotUncheckedCreateNestedManyWithoutClientAdminInput
     labAllocations?: LabAllocationUncheckedCreateNestedManyWithoutClientAdminInput
     students?: StudentUncheckedCreateNestedManyWithoutClientAdminInput
@@ -57382,6 +59588,7 @@ export namespace Prisma {
     faculties?: FacultyUpdateManyWithoutClientAdminNestedInput
     batches?: BatchUpdateManyWithoutClientAdminNestedInput
     courses?: CourseUpdateManyWithoutClientAdminNestedInput
+    enquiryCourse?: EnquiryCourseUpdateManyWithoutClientAdminNestedInput
     labTimeSlots?: LabTimeSlotUpdateManyWithoutClientAdminNestedInput
     labAllocations?: LabAllocationUpdateManyWithoutClientAdminNestedInput
     students?: StudentUpdateManyWithoutClientAdminNestedInput
@@ -57427,6 +59634,7 @@ export namespace Prisma {
     faculties?: FacultyUncheckedUpdateManyWithoutClientAdminNestedInput
     batches?: BatchUncheckedUpdateManyWithoutClientAdminNestedInput
     courses?: CourseUncheckedUpdateManyWithoutClientAdminNestedInput
+    enquiryCourse?: EnquiryCourseUncheckedUpdateManyWithoutClientAdminNestedInput
     labTimeSlots?: LabTimeSlotUncheckedUpdateManyWithoutClientAdminNestedInput
     labAllocations?: LabAllocationUncheckedUpdateManyWithoutClientAdminNestedInput
     students?: StudentUncheckedUpdateManyWithoutClientAdminNestedInput
@@ -57548,6 +59756,7 @@ export namespace Prisma {
     faculties?: FacultyCreateNestedManyWithoutClientAdminInput
     batches?: BatchCreateNestedManyWithoutClientAdminInput
     courses?: CourseCreateNestedManyWithoutClientAdminInput
+    enquiryCourse?: EnquiryCourseCreateNestedManyWithoutClientAdminInput
     labs?: LabCreateNestedManyWithoutClientAdminInput
     labAllocations?: LabAllocationCreateNestedManyWithoutClientAdminInput
     students?: StudentCreateNestedManyWithoutClientAdminInput
@@ -57593,6 +59802,7 @@ export namespace Prisma {
     faculties?: FacultyUncheckedCreateNestedManyWithoutClientAdminInput
     batches?: BatchUncheckedCreateNestedManyWithoutClientAdminInput
     courses?: CourseUncheckedCreateNestedManyWithoutClientAdminInput
+    enquiryCourse?: EnquiryCourseUncheckedCreateNestedManyWithoutClientAdminInput
     labs?: LabUncheckedCreateNestedManyWithoutClientAdminInput
     labAllocations?: LabAllocationUncheckedCreateNestedManyWithoutClientAdminInput
     students?: StudentUncheckedCreateNestedManyWithoutClientAdminInput
@@ -57716,6 +59926,7 @@ export namespace Prisma {
     faculties?: FacultyUpdateManyWithoutClientAdminNestedInput
     batches?: BatchUpdateManyWithoutClientAdminNestedInput
     courses?: CourseUpdateManyWithoutClientAdminNestedInput
+    enquiryCourse?: EnquiryCourseUpdateManyWithoutClientAdminNestedInput
     labs?: LabUpdateManyWithoutClientAdminNestedInput
     labAllocations?: LabAllocationUpdateManyWithoutClientAdminNestedInput
     students?: StudentUpdateManyWithoutClientAdminNestedInput
@@ -57761,6 +59972,7 @@ export namespace Prisma {
     faculties?: FacultyUncheckedUpdateManyWithoutClientAdminNestedInput
     batches?: BatchUncheckedUpdateManyWithoutClientAdminNestedInput
     courses?: CourseUncheckedUpdateManyWithoutClientAdminNestedInput
+    enquiryCourse?: EnquiryCourseUncheckedUpdateManyWithoutClientAdminNestedInput
     labs?: LabUncheckedUpdateManyWithoutClientAdminNestedInput
     labAllocations?: LabAllocationUncheckedUpdateManyWithoutClientAdminNestedInput
     students?: StudentUncheckedUpdateManyWithoutClientAdminNestedInput
@@ -57995,6 +60207,7 @@ export namespace Prisma {
     faculties?: FacultyCreateNestedManyWithoutClientAdminInput
     batches?: BatchCreateNestedManyWithoutClientAdminInput
     courses?: CourseCreateNestedManyWithoutClientAdminInput
+    enquiryCourse?: EnquiryCourseCreateNestedManyWithoutClientAdminInput
     labs?: LabCreateNestedManyWithoutClientAdminInput
     labTimeSlots?: LabTimeSlotCreateNestedManyWithoutClientAdminInput
     students?: StudentCreateNestedManyWithoutClientAdminInput
@@ -58040,6 +60253,7 @@ export namespace Prisma {
     faculties?: FacultyUncheckedCreateNestedManyWithoutClientAdminInput
     batches?: BatchUncheckedCreateNestedManyWithoutClientAdminInput
     courses?: CourseUncheckedCreateNestedManyWithoutClientAdminInput
+    enquiryCourse?: EnquiryCourseUncheckedCreateNestedManyWithoutClientAdminInput
     labs?: LabUncheckedCreateNestedManyWithoutClientAdminInput
     labTimeSlots?: LabTimeSlotUncheckedCreateNestedManyWithoutClientAdminInput
     students?: StudentUncheckedCreateNestedManyWithoutClientAdminInput
@@ -58209,6 +60423,7 @@ export namespace Prisma {
     faculties?: FacultyUpdateManyWithoutClientAdminNestedInput
     batches?: BatchUpdateManyWithoutClientAdminNestedInput
     courses?: CourseUpdateManyWithoutClientAdminNestedInput
+    enquiryCourse?: EnquiryCourseUpdateManyWithoutClientAdminNestedInput
     labs?: LabUpdateManyWithoutClientAdminNestedInput
     labTimeSlots?: LabTimeSlotUpdateManyWithoutClientAdminNestedInput
     students?: StudentUpdateManyWithoutClientAdminNestedInput
@@ -58254,6 +60469,7 @@ export namespace Prisma {
     faculties?: FacultyUncheckedUpdateManyWithoutClientAdminNestedInput
     batches?: BatchUncheckedUpdateManyWithoutClientAdminNestedInput
     courses?: CourseUncheckedUpdateManyWithoutClientAdminNestedInput
+    enquiryCourse?: EnquiryCourseUncheckedUpdateManyWithoutClientAdminNestedInput
     labs?: LabUncheckedUpdateManyWithoutClientAdminNestedInput
     labTimeSlots?: LabTimeSlotUncheckedUpdateManyWithoutClientAdminNestedInput
     students?: StudentUncheckedUpdateManyWithoutClientAdminNestedInput
@@ -58348,6 +60564,7 @@ export namespace Prisma {
     durationWeeks: number
     description?: string | null
     courseFeeStructure?: CourseFeeStructureCreateNestedOneWithoutCourseInput
+    enquiryCourse?: EnquiryCourseCreateNestedManyWithoutCourseInput
     feeStructures?: FeeStructureCreateNestedManyWithoutCourseInput
     stationery?: StationeryIssueCreateNestedManyWithoutCourseInput
     studentFees?: StudentFeeCreateNestedManyWithoutCourseInput
@@ -58367,6 +60584,7 @@ export namespace Prisma {
     description?: string | null
     clientAdminId: string
     courseFeeStructure?: CourseFeeStructureUncheckedCreateNestedOneWithoutCourseInput
+    enquiryCourse?: EnquiryCourseUncheckedCreateNestedManyWithoutCourseInput
     feeStructures?: FeeStructureUncheckedCreateNestedManyWithoutCourseInput
     stationery?: StationeryIssueUncheckedCreateNestedManyWithoutCourseInput
     studentFees?: StudentFeeUncheckedCreateNestedManyWithoutCourseInput
@@ -58480,6 +60698,7 @@ export namespace Prisma {
     faculties?: FacultyCreateNestedManyWithoutClientAdminInput
     batches?: BatchCreateNestedManyWithoutClientAdminInput
     courses?: CourseCreateNestedManyWithoutClientAdminInput
+    enquiryCourse?: EnquiryCourseCreateNestedManyWithoutClientAdminInput
     labs?: LabCreateNestedManyWithoutClientAdminInput
     labTimeSlots?: LabTimeSlotCreateNestedManyWithoutClientAdminInput
     labAllocations?: LabAllocationCreateNestedManyWithoutClientAdminInput
@@ -58525,6 +60744,7 @@ export namespace Prisma {
     faculties?: FacultyUncheckedCreateNestedManyWithoutClientAdminInput
     batches?: BatchUncheckedCreateNestedManyWithoutClientAdminInput
     courses?: CourseUncheckedCreateNestedManyWithoutClientAdminInput
+    enquiryCourse?: EnquiryCourseUncheckedCreateNestedManyWithoutClientAdminInput
     labs?: LabUncheckedCreateNestedManyWithoutClientAdminInput
     labTimeSlots?: LabTimeSlotUncheckedCreateNestedManyWithoutClientAdminInput
     labAllocations?: LabAllocationUncheckedCreateNestedManyWithoutClientAdminInput
@@ -58641,6 +60861,7 @@ export namespace Prisma {
     durationWeeks?: IntFieldUpdateOperationsInput | number
     description?: NullableStringFieldUpdateOperationsInput | string | null
     courseFeeStructure?: CourseFeeStructureUpdateOneWithoutCourseNestedInput
+    enquiryCourse?: EnquiryCourseUpdateManyWithoutCourseNestedInput
     feeStructures?: FeeStructureUpdateManyWithoutCourseNestedInput
     stationery?: StationeryIssueUpdateManyWithoutCourseNestedInput
     studentFees?: StudentFeeUpdateManyWithoutCourseNestedInput
@@ -58660,6 +60881,7 @@ export namespace Prisma {
     description?: NullableStringFieldUpdateOperationsInput | string | null
     clientAdminId?: StringFieldUpdateOperationsInput | string
     courseFeeStructure?: CourseFeeStructureUncheckedUpdateOneWithoutCourseNestedInput
+    enquiryCourse?: EnquiryCourseUncheckedUpdateManyWithoutCourseNestedInput
     feeStructures?: FeeStructureUncheckedUpdateManyWithoutCourseNestedInput
     stationery?: StationeryIssueUncheckedUpdateManyWithoutCourseNestedInput
     studentFees?: StudentFeeUncheckedUpdateManyWithoutCourseNestedInput
@@ -58780,6 +61002,7 @@ export namespace Prisma {
     faculties?: FacultyUpdateManyWithoutClientAdminNestedInput
     batches?: BatchUpdateManyWithoutClientAdminNestedInput
     courses?: CourseUpdateManyWithoutClientAdminNestedInput
+    enquiryCourse?: EnquiryCourseUpdateManyWithoutClientAdminNestedInput
     labs?: LabUpdateManyWithoutClientAdminNestedInput
     labTimeSlots?: LabTimeSlotUpdateManyWithoutClientAdminNestedInput
     labAllocations?: LabAllocationUpdateManyWithoutClientAdminNestedInput
@@ -58825,6 +61048,7 @@ export namespace Prisma {
     faculties?: FacultyUncheckedUpdateManyWithoutClientAdminNestedInput
     batches?: BatchUncheckedUpdateManyWithoutClientAdminNestedInput
     courses?: CourseUncheckedUpdateManyWithoutClientAdminNestedInput
+    enquiryCourse?: EnquiryCourseUncheckedUpdateManyWithoutClientAdminNestedInput
     labs?: LabUncheckedUpdateManyWithoutClientAdminNestedInput
     labTimeSlots?: LabTimeSlotUncheckedUpdateManyWithoutClientAdminNestedInput
     labAllocations?: LabAllocationUncheckedUpdateManyWithoutClientAdminNestedInput
@@ -58920,6 +61144,7 @@ export namespace Prisma {
     description?: string | null
     courseFeeStructure?: CourseFeeStructureCreateNestedOneWithoutCourseInput
     studentCourses?: StudentCourseCreateNestedManyWithoutCourseInput
+    enquiryCourse?: EnquiryCourseCreateNestedManyWithoutCourseInput
     stationery?: StationeryIssueCreateNestedManyWithoutCourseInput
     studentFees?: StudentFeeCreateNestedManyWithoutCourseInput
     attendanceRecords?: AttendanceRecordCreateNestedManyWithoutCourseInput
@@ -58939,6 +61164,7 @@ export namespace Prisma {
     clientAdminId: string
     courseFeeStructure?: CourseFeeStructureUncheckedCreateNestedOneWithoutCourseInput
     studentCourses?: StudentCourseUncheckedCreateNestedManyWithoutCourseInput
+    enquiryCourse?: EnquiryCourseUncheckedCreateNestedManyWithoutCourseInput
     stationery?: StationeryIssueUncheckedCreateNestedManyWithoutCourseInput
     studentFees?: StudentFeeUncheckedCreateNestedManyWithoutCourseInput
     attendanceRecords?: AttendanceRecordUncheckedCreateNestedManyWithoutCourseInput
@@ -59037,6 +61263,7 @@ export namespace Prisma {
     faculties?: FacultyCreateNestedManyWithoutClientAdminInput
     batches?: BatchCreateNestedManyWithoutClientAdminInput
     courses?: CourseCreateNestedManyWithoutClientAdminInput
+    enquiryCourse?: EnquiryCourseCreateNestedManyWithoutClientAdminInput
     labs?: LabCreateNestedManyWithoutClientAdminInput
     labTimeSlots?: LabTimeSlotCreateNestedManyWithoutClientAdminInput
     labAllocations?: LabAllocationCreateNestedManyWithoutClientAdminInput
@@ -59082,6 +61309,7 @@ export namespace Prisma {
     faculties?: FacultyUncheckedCreateNestedManyWithoutClientAdminInput
     batches?: BatchUncheckedCreateNestedManyWithoutClientAdminInput
     courses?: CourseUncheckedCreateNestedManyWithoutClientAdminInput
+    enquiryCourse?: EnquiryCourseUncheckedCreateNestedManyWithoutClientAdminInput
     labs?: LabUncheckedCreateNestedManyWithoutClientAdminInput
     labTimeSlots?: LabTimeSlotUncheckedCreateNestedManyWithoutClientAdminInput
     labAllocations?: LabAllocationUncheckedCreateNestedManyWithoutClientAdminInput
@@ -59199,6 +61427,7 @@ export namespace Prisma {
     description?: NullableStringFieldUpdateOperationsInput | string | null
     courseFeeStructure?: CourseFeeStructureUpdateOneWithoutCourseNestedInput
     studentCourses?: StudentCourseUpdateManyWithoutCourseNestedInput
+    enquiryCourse?: EnquiryCourseUpdateManyWithoutCourseNestedInput
     stationery?: StationeryIssueUpdateManyWithoutCourseNestedInput
     studentFees?: StudentFeeUpdateManyWithoutCourseNestedInput
     attendanceRecords?: AttendanceRecordUpdateManyWithoutCourseNestedInput
@@ -59218,6 +61447,7 @@ export namespace Prisma {
     clientAdminId?: StringFieldUpdateOperationsInput | string
     courseFeeStructure?: CourseFeeStructureUncheckedUpdateOneWithoutCourseNestedInput
     studentCourses?: StudentCourseUncheckedUpdateManyWithoutCourseNestedInput
+    enquiryCourse?: EnquiryCourseUncheckedUpdateManyWithoutCourseNestedInput
     stationery?: StationeryIssueUncheckedUpdateManyWithoutCourseNestedInput
     studentFees?: StudentFeeUncheckedUpdateManyWithoutCourseNestedInput
     attendanceRecords?: AttendanceRecordUncheckedUpdateManyWithoutCourseNestedInput
@@ -59305,6 +61535,7 @@ export namespace Prisma {
     faculties?: FacultyUpdateManyWithoutClientAdminNestedInput
     batches?: BatchUpdateManyWithoutClientAdminNestedInput
     courses?: CourseUpdateManyWithoutClientAdminNestedInput
+    enquiryCourse?: EnquiryCourseUpdateManyWithoutClientAdminNestedInput
     labs?: LabUpdateManyWithoutClientAdminNestedInput
     labTimeSlots?: LabTimeSlotUpdateManyWithoutClientAdminNestedInput
     labAllocations?: LabAllocationUpdateManyWithoutClientAdminNestedInput
@@ -59350,6 +61581,7 @@ export namespace Prisma {
     faculties?: FacultyUncheckedUpdateManyWithoutClientAdminNestedInput
     batches?: BatchUncheckedUpdateManyWithoutClientAdminNestedInput
     courses?: CourseUncheckedUpdateManyWithoutClientAdminNestedInput
+    enquiryCourse?: EnquiryCourseUncheckedUpdateManyWithoutClientAdminNestedInput
     labs?: LabUncheckedUpdateManyWithoutClientAdminNestedInput
     labTimeSlots?: LabTimeSlotUncheckedUpdateManyWithoutClientAdminNestedInput
     labAllocations?: LabAllocationUncheckedUpdateManyWithoutClientAdminNestedInput
@@ -59521,6 +61753,7 @@ export namespace Prisma {
     description?: string | null
     courseFeeStructure?: CourseFeeStructureCreateNestedOneWithoutCourseInput
     studentCourses?: StudentCourseCreateNestedManyWithoutCourseInput
+    enquiryCourse?: EnquiryCourseCreateNestedManyWithoutCourseInput
     feeStructures?: FeeStructureCreateNestedManyWithoutCourseInput
     stationery?: StationeryIssueCreateNestedManyWithoutCourseInput
     attendanceRecords?: AttendanceRecordCreateNestedManyWithoutCourseInput
@@ -59540,6 +61773,7 @@ export namespace Prisma {
     clientAdminId: string
     courseFeeStructure?: CourseFeeStructureUncheckedCreateNestedOneWithoutCourseInput
     studentCourses?: StudentCourseUncheckedCreateNestedManyWithoutCourseInput
+    enquiryCourse?: EnquiryCourseUncheckedCreateNestedManyWithoutCourseInput
     feeStructures?: FeeStructureUncheckedCreateNestedManyWithoutCourseInput
     stationery?: StationeryIssueUncheckedCreateNestedManyWithoutCourseInput
     attendanceRecords?: AttendanceRecordUncheckedCreateNestedManyWithoutCourseInput
@@ -59657,6 +61891,7 @@ export namespace Prisma {
     faculties?: FacultyCreateNestedManyWithoutClientAdminInput
     batches?: BatchCreateNestedManyWithoutClientAdminInput
     courses?: CourseCreateNestedManyWithoutClientAdminInput
+    enquiryCourse?: EnquiryCourseCreateNestedManyWithoutClientAdminInput
     labs?: LabCreateNestedManyWithoutClientAdminInput
     labTimeSlots?: LabTimeSlotCreateNestedManyWithoutClientAdminInput
     labAllocations?: LabAllocationCreateNestedManyWithoutClientAdminInput
@@ -59702,6 +61937,7 @@ export namespace Prisma {
     faculties?: FacultyUncheckedCreateNestedManyWithoutClientAdminInput
     batches?: BatchUncheckedCreateNestedManyWithoutClientAdminInput
     courses?: CourseUncheckedCreateNestedManyWithoutClientAdminInput
+    enquiryCourse?: EnquiryCourseUncheckedCreateNestedManyWithoutClientAdminInput
     labs?: LabUncheckedCreateNestedManyWithoutClientAdminInput
     labTimeSlots?: LabTimeSlotUncheckedCreateNestedManyWithoutClientAdminInput
     labAllocations?: LabAllocationUncheckedCreateNestedManyWithoutClientAdminInput
@@ -59819,6 +62055,7 @@ export namespace Prisma {
     description?: NullableStringFieldUpdateOperationsInput | string | null
     courseFeeStructure?: CourseFeeStructureUpdateOneWithoutCourseNestedInput
     studentCourses?: StudentCourseUpdateManyWithoutCourseNestedInput
+    enquiryCourse?: EnquiryCourseUpdateManyWithoutCourseNestedInput
     feeStructures?: FeeStructureUpdateManyWithoutCourseNestedInput
     stationery?: StationeryIssueUpdateManyWithoutCourseNestedInput
     attendanceRecords?: AttendanceRecordUpdateManyWithoutCourseNestedInput
@@ -59838,6 +62075,7 @@ export namespace Prisma {
     clientAdminId?: StringFieldUpdateOperationsInput | string
     courseFeeStructure?: CourseFeeStructureUncheckedUpdateOneWithoutCourseNestedInput
     studentCourses?: StudentCourseUncheckedUpdateManyWithoutCourseNestedInput
+    enquiryCourse?: EnquiryCourseUncheckedUpdateManyWithoutCourseNestedInput
     feeStructures?: FeeStructureUncheckedUpdateManyWithoutCourseNestedInput
     stationery?: StationeryIssueUncheckedUpdateManyWithoutCourseNestedInput
     attendanceRecords?: AttendanceRecordUncheckedUpdateManyWithoutCourseNestedInput
@@ -59976,6 +62214,7 @@ export namespace Prisma {
     faculties?: FacultyUpdateManyWithoutClientAdminNestedInput
     batches?: BatchUpdateManyWithoutClientAdminNestedInput
     courses?: CourseUpdateManyWithoutClientAdminNestedInput
+    enquiryCourse?: EnquiryCourseUpdateManyWithoutClientAdminNestedInput
     labs?: LabUpdateManyWithoutClientAdminNestedInput
     labTimeSlots?: LabTimeSlotUpdateManyWithoutClientAdminNestedInput
     labAllocations?: LabAllocationUpdateManyWithoutClientAdminNestedInput
@@ -60021,6 +62260,7 @@ export namespace Prisma {
     faculties?: FacultyUncheckedUpdateManyWithoutClientAdminNestedInput
     batches?: BatchUncheckedUpdateManyWithoutClientAdminNestedInput
     courses?: CourseUncheckedUpdateManyWithoutClientAdminNestedInput
+    enquiryCourse?: EnquiryCourseUncheckedUpdateManyWithoutClientAdminNestedInput
     labs?: LabUncheckedUpdateManyWithoutClientAdminNestedInput
     labTimeSlots?: LabTimeSlotUncheckedUpdateManyWithoutClientAdminNestedInput
     labAllocations?: LabAllocationUncheckedUpdateManyWithoutClientAdminNestedInput
@@ -60161,6 +62401,7 @@ export namespace Prisma {
     description?: string | null
     courseFeeStructure?: CourseFeeStructureCreateNestedOneWithoutCourseInput
     studentCourses?: StudentCourseCreateNestedManyWithoutCourseInput
+    enquiryCourse?: EnquiryCourseCreateNestedManyWithoutCourseInput
     feeStructures?: FeeStructureCreateNestedManyWithoutCourseInput
     studentFees?: StudentFeeCreateNestedManyWithoutCourseInput
     attendanceRecords?: AttendanceRecordCreateNestedManyWithoutCourseInput
@@ -60180,6 +62421,7 @@ export namespace Prisma {
     clientAdminId: string
     courseFeeStructure?: CourseFeeStructureUncheckedCreateNestedOneWithoutCourseInput
     studentCourses?: StudentCourseUncheckedCreateNestedManyWithoutCourseInput
+    enquiryCourse?: EnquiryCourseUncheckedCreateNestedManyWithoutCourseInput
     feeStructures?: FeeStructureUncheckedCreateNestedManyWithoutCourseInput
     studentFees?: StudentFeeUncheckedCreateNestedManyWithoutCourseInput
     attendanceRecords?: AttendanceRecordUncheckedCreateNestedManyWithoutCourseInput
@@ -60237,6 +62479,7 @@ export namespace Prisma {
     faculties?: FacultyCreateNestedManyWithoutClientAdminInput
     batches?: BatchCreateNestedManyWithoutClientAdminInput
     courses?: CourseCreateNestedManyWithoutClientAdminInput
+    enquiryCourse?: EnquiryCourseCreateNestedManyWithoutClientAdminInput
     labs?: LabCreateNestedManyWithoutClientAdminInput
     labTimeSlots?: LabTimeSlotCreateNestedManyWithoutClientAdminInput
     labAllocations?: LabAllocationCreateNestedManyWithoutClientAdminInput
@@ -60282,6 +62525,7 @@ export namespace Prisma {
     faculties?: FacultyUncheckedCreateNestedManyWithoutClientAdminInput
     batches?: BatchUncheckedCreateNestedManyWithoutClientAdminInput
     courses?: CourseUncheckedCreateNestedManyWithoutClientAdminInput
+    enquiryCourse?: EnquiryCourseUncheckedCreateNestedManyWithoutClientAdminInput
     labs?: LabUncheckedCreateNestedManyWithoutClientAdminInput
     labTimeSlots?: LabTimeSlotUncheckedCreateNestedManyWithoutClientAdminInput
     labAllocations?: LabAllocationUncheckedCreateNestedManyWithoutClientAdminInput
@@ -60399,6 +62643,7 @@ export namespace Prisma {
     description?: NullableStringFieldUpdateOperationsInput | string | null
     courseFeeStructure?: CourseFeeStructureUpdateOneWithoutCourseNestedInput
     studentCourses?: StudentCourseUpdateManyWithoutCourseNestedInput
+    enquiryCourse?: EnquiryCourseUpdateManyWithoutCourseNestedInput
     feeStructures?: FeeStructureUpdateManyWithoutCourseNestedInput
     studentFees?: StudentFeeUpdateManyWithoutCourseNestedInput
     attendanceRecords?: AttendanceRecordUpdateManyWithoutCourseNestedInput
@@ -60418,6 +62663,7 @@ export namespace Prisma {
     clientAdminId?: StringFieldUpdateOperationsInput | string
     courseFeeStructure?: CourseFeeStructureUncheckedUpdateOneWithoutCourseNestedInput
     studentCourses?: StudentCourseUncheckedUpdateManyWithoutCourseNestedInput
+    enquiryCourse?: EnquiryCourseUncheckedUpdateManyWithoutCourseNestedInput
     feeStructures?: FeeStructureUncheckedUpdateManyWithoutCourseNestedInput
     studentFees?: StudentFeeUncheckedUpdateManyWithoutCourseNestedInput
     attendanceRecords?: AttendanceRecordUncheckedUpdateManyWithoutCourseNestedInput
@@ -60487,6 +62733,7 @@ export namespace Prisma {
     faculties?: FacultyUpdateManyWithoutClientAdminNestedInput
     batches?: BatchUpdateManyWithoutClientAdminNestedInput
     courses?: CourseUpdateManyWithoutClientAdminNestedInput
+    enquiryCourse?: EnquiryCourseUpdateManyWithoutClientAdminNestedInput
     labs?: LabUpdateManyWithoutClientAdminNestedInput
     labTimeSlots?: LabTimeSlotUpdateManyWithoutClientAdminNestedInput
     labAllocations?: LabAllocationUpdateManyWithoutClientAdminNestedInput
@@ -60532,6 +62779,7 @@ export namespace Prisma {
     faculties?: FacultyUncheckedUpdateManyWithoutClientAdminNestedInput
     batches?: BatchUncheckedUpdateManyWithoutClientAdminNestedInput
     courses?: CourseUncheckedUpdateManyWithoutClientAdminNestedInput
+    enquiryCourse?: EnquiryCourseUncheckedUpdateManyWithoutClientAdminNestedInput
     labs?: LabUncheckedUpdateManyWithoutClientAdminNestedInput
     labTimeSlots?: LabTimeSlotUncheckedUpdateManyWithoutClientAdminNestedInput
     labAllocations?: LabAllocationUncheckedUpdateManyWithoutClientAdminNestedInput
@@ -60627,6 +62875,7 @@ export namespace Prisma {
     description?: string | null
     courseFeeStructure?: CourseFeeStructureCreateNestedOneWithoutCourseInput
     studentCourses?: StudentCourseCreateNestedManyWithoutCourseInput
+    enquiryCourse?: EnquiryCourseCreateNestedManyWithoutCourseInput
     feeStructures?: FeeStructureCreateNestedManyWithoutCourseInput
     stationery?: StationeryIssueCreateNestedManyWithoutCourseInput
     studentFees?: StudentFeeCreateNestedManyWithoutCourseInput
@@ -60646,6 +62895,7 @@ export namespace Prisma {
     clientAdminId: string
     courseFeeStructure?: CourseFeeStructureUncheckedCreateNestedOneWithoutCourseInput
     studentCourses?: StudentCourseUncheckedCreateNestedManyWithoutCourseInput
+    enquiryCourse?: EnquiryCourseUncheckedCreateNestedManyWithoutCourseInput
     feeStructures?: FeeStructureUncheckedCreateNestedManyWithoutCourseInput
     stationery?: StationeryIssueUncheckedCreateNestedManyWithoutCourseInput
     studentFees?: StudentFeeUncheckedCreateNestedManyWithoutCourseInput
@@ -60733,6 +62983,7 @@ export namespace Prisma {
     faculties?: FacultyCreateNestedManyWithoutClientAdminInput
     batches?: BatchCreateNestedManyWithoutClientAdminInput
     courses?: CourseCreateNestedManyWithoutClientAdminInput
+    enquiryCourse?: EnquiryCourseCreateNestedManyWithoutClientAdminInput
     labs?: LabCreateNestedManyWithoutClientAdminInput
     labTimeSlots?: LabTimeSlotCreateNestedManyWithoutClientAdminInput
     labAllocations?: LabAllocationCreateNestedManyWithoutClientAdminInput
@@ -60778,6 +63029,7 @@ export namespace Prisma {
     faculties?: FacultyUncheckedCreateNestedManyWithoutClientAdminInput
     batches?: BatchUncheckedCreateNestedManyWithoutClientAdminInput
     courses?: CourseUncheckedCreateNestedManyWithoutClientAdminInput
+    enquiryCourse?: EnquiryCourseUncheckedCreateNestedManyWithoutClientAdminInput
     labs?: LabUncheckedCreateNestedManyWithoutClientAdminInput
     labTimeSlots?: LabTimeSlotUncheckedCreateNestedManyWithoutClientAdminInput
     labAllocations?: LabAllocationUncheckedCreateNestedManyWithoutClientAdminInput
@@ -60895,6 +63147,7 @@ export namespace Prisma {
     description?: NullableStringFieldUpdateOperationsInput | string | null
     courseFeeStructure?: CourseFeeStructureUpdateOneWithoutCourseNestedInput
     studentCourses?: StudentCourseUpdateManyWithoutCourseNestedInput
+    enquiryCourse?: EnquiryCourseUpdateManyWithoutCourseNestedInput
     feeStructures?: FeeStructureUpdateManyWithoutCourseNestedInput
     stationery?: StationeryIssueUpdateManyWithoutCourseNestedInput
     studentFees?: StudentFeeUpdateManyWithoutCourseNestedInput
@@ -60914,6 +63167,7 @@ export namespace Prisma {
     clientAdminId?: StringFieldUpdateOperationsInput | string
     courseFeeStructure?: CourseFeeStructureUncheckedUpdateOneWithoutCourseNestedInput
     studentCourses?: StudentCourseUncheckedUpdateManyWithoutCourseNestedInput
+    enquiryCourse?: EnquiryCourseUncheckedUpdateManyWithoutCourseNestedInput
     feeStructures?: FeeStructureUncheckedUpdateManyWithoutCourseNestedInput
     stationery?: StationeryIssueUncheckedUpdateManyWithoutCourseNestedInput
     studentFees?: StudentFeeUncheckedUpdateManyWithoutCourseNestedInput
@@ -61013,6 +63267,7 @@ export namespace Prisma {
     faculties?: FacultyUpdateManyWithoutClientAdminNestedInput
     batches?: BatchUpdateManyWithoutClientAdminNestedInput
     courses?: CourseUpdateManyWithoutClientAdminNestedInput
+    enquiryCourse?: EnquiryCourseUpdateManyWithoutClientAdminNestedInput
     labs?: LabUpdateManyWithoutClientAdminNestedInput
     labTimeSlots?: LabTimeSlotUpdateManyWithoutClientAdminNestedInput
     labAllocations?: LabAllocationUpdateManyWithoutClientAdminNestedInput
@@ -61058,6 +63313,7 @@ export namespace Prisma {
     faculties?: FacultyUncheckedUpdateManyWithoutClientAdminNestedInput
     batches?: BatchUncheckedUpdateManyWithoutClientAdminNestedInput
     courses?: CourseUncheckedUpdateManyWithoutClientAdminNestedInput
+    enquiryCourse?: EnquiryCourseUncheckedUpdateManyWithoutClientAdminNestedInput
     labs?: LabUncheckedUpdateManyWithoutClientAdminNestedInput
     labTimeSlots?: LabTimeSlotUncheckedUpdateManyWithoutClientAdminNestedInput
     labAllocations?: LabAllocationUncheckedUpdateManyWithoutClientAdminNestedInput
@@ -61153,6 +63409,7 @@ export namespace Prisma {
     description?: string | null
     courseFeeStructure?: CourseFeeStructureCreateNestedOneWithoutCourseInput
     studentCourses?: StudentCourseCreateNestedManyWithoutCourseInput
+    enquiryCourse?: EnquiryCourseCreateNestedManyWithoutCourseInput
     feeStructures?: FeeStructureCreateNestedManyWithoutCourseInput
     stationery?: StationeryIssueCreateNestedManyWithoutCourseInput
     studentFees?: StudentFeeCreateNestedManyWithoutCourseInput
@@ -61172,6 +63429,7 @@ export namespace Prisma {
     clientAdminId: string
     courseFeeStructure?: CourseFeeStructureUncheckedCreateNestedOneWithoutCourseInput
     studentCourses?: StudentCourseUncheckedCreateNestedManyWithoutCourseInput
+    enquiryCourse?: EnquiryCourseUncheckedCreateNestedManyWithoutCourseInput
     feeStructures?: FeeStructureUncheckedCreateNestedManyWithoutCourseInput
     stationery?: StationeryIssueUncheckedCreateNestedManyWithoutCourseInput
     studentFees?: StudentFeeUncheckedCreateNestedManyWithoutCourseInput
@@ -61259,6 +63517,7 @@ export namespace Prisma {
     faculties?: FacultyCreateNestedManyWithoutClientAdminInput
     batches?: BatchCreateNestedManyWithoutClientAdminInput
     courses?: CourseCreateNestedManyWithoutClientAdminInput
+    enquiryCourse?: EnquiryCourseCreateNestedManyWithoutClientAdminInput
     labs?: LabCreateNestedManyWithoutClientAdminInput
     labTimeSlots?: LabTimeSlotCreateNestedManyWithoutClientAdminInput
     labAllocations?: LabAllocationCreateNestedManyWithoutClientAdminInput
@@ -61304,6 +63563,7 @@ export namespace Prisma {
     faculties?: FacultyUncheckedCreateNestedManyWithoutClientAdminInput
     batches?: BatchUncheckedCreateNestedManyWithoutClientAdminInput
     courses?: CourseUncheckedCreateNestedManyWithoutClientAdminInput
+    enquiryCourse?: EnquiryCourseUncheckedCreateNestedManyWithoutClientAdminInput
     labs?: LabUncheckedCreateNestedManyWithoutClientAdminInput
     labTimeSlots?: LabTimeSlotUncheckedCreateNestedManyWithoutClientAdminInput
     labAllocations?: LabAllocationUncheckedCreateNestedManyWithoutClientAdminInput
@@ -61421,6 +63681,7 @@ export namespace Prisma {
     description?: NullableStringFieldUpdateOperationsInput | string | null
     courseFeeStructure?: CourseFeeStructureUpdateOneWithoutCourseNestedInput
     studentCourses?: StudentCourseUpdateManyWithoutCourseNestedInput
+    enquiryCourse?: EnquiryCourseUpdateManyWithoutCourseNestedInput
     feeStructures?: FeeStructureUpdateManyWithoutCourseNestedInput
     stationery?: StationeryIssueUpdateManyWithoutCourseNestedInput
     studentFees?: StudentFeeUpdateManyWithoutCourseNestedInput
@@ -61440,6 +63701,7 @@ export namespace Prisma {
     clientAdminId?: StringFieldUpdateOperationsInput | string
     courseFeeStructure?: CourseFeeStructureUncheckedUpdateOneWithoutCourseNestedInput
     studentCourses?: StudentCourseUncheckedUpdateManyWithoutCourseNestedInput
+    enquiryCourse?: EnquiryCourseUncheckedUpdateManyWithoutCourseNestedInput
     feeStructures?: FeeStructureUncheckedUpdateManyWithoutCourseNestedInput
     stationery?: StationeryIssueUncheckedUpdateManyWithoutCourseNestedInput
     studentFees?: StudentFeeUncheckedUpdateManyWithoutCourseNestedInput
@@ -61539,6 +63801,7 @@ export namespace Prisma {
     faculties?: FacultyUpdateManyWithoutClientAdminNestedInput
     batches?: BatchUpdateManyWithoutClientAdminNestedInput
     courses?: CourseUpdateManyWithoutClientAdminNestedInput
+    enquiryCourse?: EnquiryCourseUpdateManyWithoutClientAdminNestedInput
     labs?: LabUpdateManyWithoutClientAdminNestedInput
     labTimeSlots?: LabTimeSlotUpdateManyWithoutClientAdminNestedInput
     labAllocations?: LabAllocationUpdateManyWithoutClientAdminNestedInput
@@ -61584,6 +63847,7 @@ export namespace Prisma {
     faculties?: FacultyUncheckedUpdateManyWithoutClientAdminNestedInput
     batches?: BatchUncheckedUpdateManyWithoutClientAdminNestedInput
     courses?: CourseUncheckedUpdateManyWithoutClientAdminNestedInput
+    enquiryCourse?: EnquiryCourseUncheckedUpdateManyWithoutClientAdminNestedInput
     labs?: LabUncheckedUpdateManyWithoutClientAdminNestedInput
     labTimeSlots?: LabTimeSlotUncheckedUpdateManyWithoutClientAdminNestedInput
     labAllocations?: LabAllocationUncheckedUpdateManyWithoutClientAdminNestedInput
@@ -61679,6 +63943,7 @@ export namespace Prisma {
     description?: string | null
     courseFeeStructure?: CourseFeeStructureCreateNestedOneWithoutCourseInput
     studentCourses?: StudentCourseCreateNestedManyWithoutCourseInput
+    enquiryCourse?: EnquiryCourseCreateNestedManyWithoutCourseInput
     feeStructures?: FeeStructureCreateNestedManyWithoutCourseInput
     stationery?: StationeryIssueCreateNestedManyWithoutCourseInput
     studentFees?: StudentFeeCreateNestedManyWithoutCourseInput
@@ -61698,6 +63963,7 @@ export namespace Prisma {
     clientAdminId: string
     courseFeeStructure?: CourseFeeStructureUncheckedCreateNestedOneWithoutCourseInput
     studentCourses?: StudentCourseUncheckedCreateNestedManyWithoutCourseInput
+    enquiryCourse?: EnquiryCourseUncheckedCreateNestedManyWithoutCourseInput
     feeStructures?: FeeStructureUncheckedCreateNestedManyWithoutCourseInput
     stationery?: StationeryIssueUncheckedCreateNestedManyWithoutCourseInput
     studentFees?: StudentFeeUncheckedCreateNestedManyWithoutCourseInput
@@ -61739,6 +64005,7 @@ export namespace Prisma {
     faculties?: FacultyCreateNestedManyWithoutClientAdminInput
     batches?: BatchCreateNestedManyWithoutClientAdminInput
     courses?: CourseCreateNestedManyWithoutClientAdminInput
+    enquiryCourse?: EnquiryCourseCreateNestedManyWithoutClientAdminInput
     labs?: LabCreateNestedManyWithoutClientAdminInput
     labTimeSlots?: LabTimeSlotCreateNestedManyWithoutClientAdminInput
     labAllocations?: LabAllocationCreateNestedManyWithoutClientAdminInput
@@ -61784,6 +64051,7 @@ export namespace Prisma {
     faculties?: FacultyUncheckedCreateNestedManyWithoutClientAdminInput
     batches?: BatchUncheckedCreateNestedManyWithoutClientAdminInput
     courses?: CourseUncheckedCreateNestedManyWithoutClientAdminInput
+    enquiryCourse?: EnquiryCourseUncheckedCreateNestedManyWithoutClientAdminInput
     labs?: LabUncheckedCreateNestedManyWithoutClientAdminInput
     labTimeSlots?: LabTimeSlotUncheckedCreateNestedManyWithoutClientAdminInput
     labAllocations?: LabAllocationUncheckedCreateNestedManyWithoutClientAdminInput
@@ -61901,6 +64169,7 @@ export namespace Prisma {
     description?: NullableStringFieldUpdateOperationsInput | string | null
     courseFeeStructure?: CourseFeeStructureUpdateOneWithoutCourseNestedInput
     studentCourses?: StudentCourseUpdateManyWithoutCourseNestedInput
+    enquiryCourse?: EnquiryCourseUpdateManyWithoutCourseNestedInput
     feeStructures?: FeeStructureUpdateManyWithoutCourseNestedInput
     stationery?: StationeryIssueUpdateManyWithoutCourseNestedInput
     studentFees?: StudentFeeUpdateManyWithoutCourseNestedInput
@@ -61920,6 +64189,7 @@ export namespace Prisma {
     clientAdminId?: StringFieldUpdateOperationsInput | string
     courseFeeStructure?: CourseFeeStructureUncheckedUpdateOneWithoutCourseNestedInput
     studentCourses?: StudentCourseUncheckedUpdateManyWithoutCourseNestedInput
+    enquiryCourse?: EnquiryCourseUncheckedUpdateManyWithoutCourseNestedInput
     feeStructures?: FeeStructureUncheckedUpdateManyWithoutCourseNestedInput
     stationery?: StationeryIssueUncheckedUpdateManyWithoutCourseNestedInput
     studentFees?: StudentFeeUncheckedUpdateManyWithoutCourseNestedInput
@@ -61967,6 +64237,7 @@ export namespace Prisma {
     faculties?: FacultyUpdateManyWithoutClientAdminNestedInput
     batches?: BatchUpdateManyWithoutClientAdminNestedInput
     courses?: CourseUpdateManyWithoutClientAdminNestedInput
+    enquiryCourse?: EnquiryCourseUpdateManyWithoutClientAdminNestedInput
     labs?: LabUpdateManyWithoutClientAdminNestedInput
     labTimeSlots?: LabTimeSlotUpdateManyWithoutClientAdminNestedInput
     labAllocations?: LabAllocationUpdateManyWithoutClientAdminNestedInput
@@ -62012,6 +64283,7 @@ export namespace Prisma {
     faculties?: FacultyUncheckedUpdateManyWithoutClientAdminNestedInput
     batches?: BatchUncheckedUpdateManyWithoutClientAdminNestedInput
     courses?: CourseUncheckedUpdateManyWithoutClientAdminNestedInput
+    enquiryCourse?: EnquiryCourseUncheckedUpdateManyWithoutClientAdminNestedInput
     labs?: LabUncheckedUpdateManyWithoutClientAdminNestedInput
     labTimeSlots?: LabTimeSlotUncheckedUpdateManyWithoutClientAdminNestedInput
     labAllocations?: LabAllocationUncheckedUpdateManyWithoutClientAdminNestedInput
@@ -62159,6 +64431,7 @@ export namespace Prisma {
     faculties?: FacultyCreateNestedManyWithoutClientAdminInput
     batches?: BatchCreateNestedManyWithoutClientAdminInput
     courses?: CourseCreateNestedManyWithoutClientAdminInput
+    enquiryCourse?: EnquiryCourseCreateNestedManyWithoutClientAdminInput
     labs?: LabCreateNestedManyWithoutClientAdminInput
     labTimeSlots?: LabTimeSlotCreateNestedManyWithoutClientAdminInput
     labAllocations?: LabAllocationCreateNestedManyWithoutClientAdminInput
@@ -62204,6 +64477,7 @@ export namespace Prisma {
     faculties?: FacultyUncheckedCreateNestedManyWithoutClientAdminInput
     batches?: BatchUncheckedCreateNestedManyWithoutClientAdminInput
     courses?: CourseUncheckedCreateNestedManyWithoutClientAdminInput
+    enquiryCourse?: EnquiryCourseUncheckedCreateNestedManyWithoutClientAdminInput
     labs?: LabUncheckedCreateNestedManyWithoutClientAdminInput
     labTimeSlots?: LabTimeSlotUncheckedCreateNestedManyWithoutClientAdminInput
     labAllocations?: LabAllocationUncheckedCreateNestedManyWithoutClientAdminInput
@@ -62379,6 +64653,7 @@ export namespace Prisma {
     faculties?: FacultyUpdateManyWithoutClientAdminNestedInput
     batches?: BatchUpdateManyWithoutClientAdminNestedInput
     courses?: CourseUpdateManyWithoutClientAdminNestedInput
+    enquiryCourse?: EnquiryCourseUpdateManyWithoutClientAdminNestedInput
     labs?: LabUpdateManyWithoutClientAdminNestedInput
     labTimeSlots?: LabTimeSlotUpdateManyWithoutClientAdminNestedInput
     labAllocations?: LabAllocationUpdateManyWithoutClientAdminNestedInput
@@ -62424,6 +64699,7 @@ export namespace Prisma {
     faculties?: FacultyUncheckedUpdateManyWithoutClientAdminNestedInput
     batches?: BatchUncheckedUpdateManyWithoutClientAdminNestedInput
     courses?: CourseUncheckedUpdateManyWithoutClientAdminNestedInput
+    enquiryCourse?: EnquiryCourseUncheckedUpdateManyWithoutClientAdminNestedInput
     labs?: LabUncheckedUpdateManyWithoutClientAdminNestedInput
     labTimeSlots?: LabTimeSlotUncheckedUpdateManyWithoutClientAdminNestedInput
     labAllocations?: LabAllocationUncheckedUpdateManyWithoutClientAdminNestedInput
@@ -62519,6 +64795,7 @@ export namespace Prisma {
     description?: string | null
     courseFeeStructure?: CourseFeeStructureCreateNestedOneWithoutCourseInput
     studentCourses?: StudentCourseCreateNestedManyWithoutCourseInput
+    enquiryCourse?: EnquiryCourseCreateNestedManyWithoutCourseInput
     feeStructures?: FeeStructureCreateNestedManyWithoutCourseInput
     stationery?: StationeryIssueCreateNestedManyWithoutCourseInput
     studentFees?: StudentFeeCreateNestedManyWithoutCourseInput
@@ -62538,6 +64815,7 @@ export namespace Prisma {
     clientAdminId: string
     courseFeeStructure?: CourseFeeStructureUncheckedCreateNestedOneWithoutCourseInput
     studentCourses?: StudentCourseUncheckedCreateNestedManyWithoutCourseInput
+    enquiryCourse?: EnquiryCourseUncheckedCreateNestedManyWithoutCourseInput
     feeStructures?: FeeStructureUncheckedCreateNestedManyWithoutCourseInput
     stationery?: StationeryIssueUncheckedCreateNestedManyWithoutCourseInput
     studentFees?: StudentFeeUncheckedCreateNestedManyWithoutCourseInput
@@ -62611,6 +64889,7 @@ export namespace Prisma {
     faculties?: FacultyCreateNestedManyWithoutClientAdminInput
     batches?: BatchCreateNestedManyWithoutClientAdminInput
     courses?: CourseCreateNestedManyWithoutClientAdminInput
+    enquiryCourse?: EnquiryCourseCreateNestedManyWithoutClientAdminInput
     labs?: LabCreateNestedManyWithoutClientAdminInput
     labTimeSlots?: LabTimeSlotCreateNestedManyWithoutClientAdminInput
     labAllocations?: LabAllocationCreateNestedManyWithoutClientAdminInput
@@ -62656,6 +64935,7 @@ export namespace Prisma {
     faculties?: FacultyUncheckedCreateNestedManyWithoutClientAdminInput
     batches?: BatchUncheckedCreateNestedManyWithoutClientAdminInput
     courses?: CourseUncheckedCreateNestedManyWithoutClientAdminInput
+    enquiryCourse?: EnquiryCourseUncheckedCreateNestedManyWithoutClientAdminInput
     labs?: LabUncheckedCreateNestedManyWithoutClientAdminInput
     labTimeSlots?: LabTimeSlotUncheckedCreateNestedManyWithoutClientAdminInput
     labAllocations?: LabAllocationUncheckedCreateNestedManyWithoutClientAdminInput
@@ -62773,6 +65053,7 @@ export namespace Prisma {
     description?: NullableStringFieldUpdateOperationsInput | string | null
     courseFeeStructure?: CourseFeeStructureUpdateOneWithoutCourseNestedInput
     studentCourses?: StudentCourseUpdateManyWithoutCourseNestedInput
+    enquiryCourse?: EnquiryCourseUpdateManyWithoutCourseNestedInput
     feeStructures?: FeeStructureUpdateManyWithoutCourseNestedInput
     stationery?: StationeryIssueUpdateManyWithoutCourseNestedInput
     studentFees?: StudentFeeUpdateManyWithoutCourseNestedInput
@@ -62792,6 +65073,7 @@ export namespace Prisma {
     clientAdminId?: StringFieldUpdateOperationsInput | string
     courseFeeStructure?: CourseFeeStructureUncheckedUpdateOneWithoutCourseNestedInput
     studentCourses?: StudentCourseUncheckedUpdateManyWithoutCourseNestedInput
+    enquiryCourse?: EnquiryCourseUncheckedUpdateManyWithoutCourseNestedInput
     feeStructures?: FeeStructureUncheckedUpdateManyWithoutCourseNestedInput
     stationery?: StationeryIssueUncheckedUpdateManyWithoutCourseNestedInput
     studentFees?: StudentFeeUncheckedUpdateManyWithoutCourseNestedInput
@@ -62877,6 +65159,7 @@ export namespace Prisma {
     faculties?: FacultyUpdateManyWithoutClientAdminNestedInput
     batches?: BatchUpdateManyWithoutClientAdminNestedInput
     courses?: CourseUpdateManyWithoutClientAdminNestedInput
+    enquiryCourse?: EnquiryCourseUpdateManyWithoutClientAdminNestedInput
     labs?: LabUpdateManyWithoutClientAdminNestedInput
     labTimeSlots?: LabTimeSlotUpdateManyWithoutClientAdminNestedInput
     labAllocations?: LabAllocationUpdateManyWithoutClientAdminNestedInput
@@ -62922,6 +65205,7 @@ export namespace Prisma {
     faculties?: FacultyUncheckedUpdateManyWithoutClientAdminNestedInput
     batches?: BatchUncheckedUpdateManyWithoutClientAdminNestedInput
     courses?: CourseUncheckedUpdateManyWithoutClientAdminNestedInput
+    enquiryCourse?: EnquiryCourseUncheckedUpdateManyWithoutClientAdminNestedInput
     labs?: LabUncheckedUpdateManyWithoutClientAdminNestedInput
     labTimeSlots?: LabTimeSlotUncheckedUpdateManyWithoutClientAdminNestedInput
     labAllocations?: LabAllocationUncheckedUpdateManyWithoutClientAdminNestedInput
@@ -63017,6 +65301,7 @@ export namespace Prisma {
     description?: string | null
     courseFeeStructure?: CourseFeeStructureCreateNestedOneWithoutCourseInput
     studentCourses?: StudentCourseCreateNestedManyWithoutCourseInput
+    enquiryCourse?: EnquiryCourseCreateNestedManyWithoutCourseInput
     feeStructures?: FeeStructureCreateNestedManyWithoutCourseInput
     stationery?: StationeryIssueCreateNestedManyWithoutCourseInput
     studentFees?: StudentFeeCreateNestedManyWithoutCourseInput
@@ -63036,6 +65321,7 @@ export namespace Prisma {
     clientAdminId: string
     courseFeeStructure?: CourseFeeStructureUncheckedCreateNestedOneWithoutCourseInput
     studentCourses?: StudentCourseUncheckedCreateNestedManyWithoutCourseInput
+    enquiryCourse?: EnquiryCourseUncheckedCreateNestedManyWithoutCourseInput
     feeStructures?: FeeStructureUncheckedCreateNestedManyWithoutCourseInput
     stationery?: StationeryIssueUncheckedCreateNestedManyWithoutCourseInput
     studentFees?: StudentFeeUncheckedCreateNestedManyWithoutCourseInput
@@ -63147,6 +65433,7 @@ export namespace Prisma {
     faculties?: FacultyCreateNestedManyWithoutClientAdminInput
     batches?: BatchCreateNestedManyWithoutClientAdminInput
     courses?: CourseCreateNestedManyWithoutClientAdminInput
+    enquiryCourse?: EnquiryCourseCreateNestedManyWithoutClientAdminInput
     labs?: LabCreateNestedManyWithoutClientAdminInput
     labTimeSlots?: LabTimeSlotCreateNestedManyWithoutClientAdminInput
     labAllocations?: LabAllocationCreateNestedManyWithoutClientAdminInput
@@ -63192,6 +65479,7 @@ export namespace Prisma {
     faculties?: FacultyUncheckedCreateNestedManyWithoutClientAdminInput
     batches?: BatchUncheckedCreateNestedManyWithoutClientAdminInput
     courses?: CourseUncheckedCreateNestedManyWithoutClientAdminInput
+    enquiryCourse?: EnquiryCourseUncheckedCreateNestedManyWithoutClientAdminInput
     labs?: LabUncheckedCreateNestedManyWithoutClientAdminInput
     labTimeSlots?: LabTimeSlotUncheckedCreateNestedManyWithoutClientAdminInput
     labAllocations?: LabAllocationUncheckedCreateNestedManyWithoutClientAdminInput
@@ -63309,6 +65597,7 @@ export namespace Prisma {
     description?: NullableStringFieldUpdateOperationsInput | string | null
     courseFeeStructure?: CourseFeeStructureUpdateOneWithoutCourseNestedInput
     studentCourses?: StudentCourseUpdateManyWithoutCourseNestedInput
+    enquiryCourse?: EnquiryCourseUpdateManyWithoutCourseNestedInput
     feeStructures?: FeeStructureUpdateManyWithoutCourseNestedInput
     stationery?: StationeryIssueUpdateManyWithoutCourseNestedInput
     studentFees?: StudentFeeUpdateManyWithoutCourseNestedInput
@@ -63328,6 +65617,7 @@ export namespace Prisma {
     clientAdminId?: StringFieldUpdateOperationsInput | string
     courseFeeStructure?: CourseFeeStructureUncheckedUpdateOneWithoutCourseNestedInput
     studentCourses?: StudentCourseUncheckedUpdateManyWithoutCourseNestedInput
+    enquiryCourse?: EnquiryCourseUncheckedUpdateManyWithoutCourseNestedInput
     feeStructures?: FeeStructureUncheckedUpdateManyWithoutCourseNestedInput
     stationery?: StationeryIssueUncheckedUpdateManyWithoutCourseNestedInput
     studentFees?: StudentFeeUncheckedUpdateManyWithoutCourseNestedInput
@@ -63457,6 +65747,7 @@ export namespace Prisma {
     faculties?: FacultyUpdateManyWithoutClientAdminNestedInput
     batches?: BatchUpdateManyWithoutClientAdminNestedInput
     courses?: CourseUpdateManyWithoutClientAdminNestedInput
+    enquiryCourse?: EnquiryCourseUpdateManyWithoutClientAdminNestedInput
     labs?: LabUpdateManyWithoutClientAdminNestedInput
     labTimeSlots?: LabTimeSlotUpdateManyWithoutClientAdminNestedInput
     labAllocations?: LabAllocationUpdateManyWithoutClientAdminNestedInput
@@ -63502,6 +65793,7 @@ export namespace Prisma {
     faculties?: FacultyUncheckedUpdateManyWithoutClientAdminNestedInput
     batches?: BatchUncheckedUpdateManyWithoutClientAdminNestedInput
     courses?: CourseUncheckedUpdateManyWithoutClientAdminNestedInput
+    enquiryCourse?: EnquiryCourseUncheckedUpdateManyWithoutClientAdminNestedInput
     labs?: LabUncheckedUpdateManyWithoutClientAdminNestedInput
     labTimeSlots?: LabTimeSlotUncheckedUpdateManyWithoutClientAdminNestedInput
     labAllocations?: LabAllocationUncheckedUpdateManyWithoutClientAdminNestedInput
@@ -63565,6 +65857,12 @@ export namespace Prisma {
     name: string
     durationWeeks: number
     description?: string | null
+  }
+
+  export type EnquiryCourseCreateManyClientAdminInput = {
+    id?: number
+    enquiryId: string
+    courseId: number
   }
 
   export type LabCreateManyClientAdminInput = {
@@ -63896,6 +66194,7 @@ export namespace Prisma {
     description?: NullableStringFieldUpdateOperationsInput | string | null
     courseFeeStructure?: CourseFeeStructureUpdateOneWithoutCourseNestedInput
     studentCourses?: StudentCourseUpdateManyWithoutCourseNestedInput
+    enquiryCourse?: EnquiryCourseUpdateManyWithoutCourseNestedInput
     feeStructures?: FeeStructureUpdateManyWithoutCourseNestedInput
     stationery?: StationeryIssueUpdateManyWithoutCourseNestedInput
     studentFees?: StudentFeeUpdateManyWithoutCourseNestedInput
@@ -63914,6 +66213,7 @@ export namespace Prisma {
     description?: NullableStringFieldUpdateOperationsInput | string | null
     courseFeeStructure?: CourseFeeStructureUncheckedUpdateOneWithoutCourseNestedInput
     studentCourses?: StudentCourseUncheckedUpdateManyWithoutCourseNestedInput
+    enquiryCourse?: EnquiryCourseUncheckedUpdateManyWithoutCourseNestedInput
     feeStructures?: FeeStructureUncheckedUpdateManyWithoutCourseNestedInput
     stationery?: StationeryIssueUncheckedUpdateManyWithoutCourseNestedInput
     studentFees?: StudentFeeUncheckedUpdateManyWithoutCourseNestedInput
@@ -63930,6 +66230,23 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     durationWeeks?: IntFieldUpdateOperationsInput | number
     description?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type EnquiryCourseUpdateWithoutClientAdminInput = {
+    enquiry?: EnquiryUpdateOneRequiredWithoutEnquiryCourseNestedInput
+    course?: CourseUpdateOneRequiredWithoutEnquiryCourseNestedInput
+  }
+
+  export type EnquiryCourseUncheckedUpdateWithoutClientAdminInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    enquiryId?: StringFieldUpdateOperationsInput | string
+    courseId?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type EnquiryCourseUncheckedUpdateManyWithoutClientAdminInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    enquiryId?: StringFieldUpdateOperationsInput | string
+    courseId?: IntFieldUpdateOperationsInput | number
   }
 
   export type LabUpdateWithoutClientAdminInput = {
@@ -64470,6 +66787,7 @@ export namespace Prisma {
     isConverted?: BoolFieldUpdateOperationsInput | boolean
     followUps?: FollowUpUpdateManyWithoutEnquiryNestedInput
     student?: StudentUpdateOneWithoutEnquiryNestedInput
+    enquiryCourse?: EnquiryCourseUpdateManyWithoutEnquiryNestedInput
     notification?: NotificationUpdateOneWithoutEnquiryNestedInput
   }
 
@@ -64486,6 +66804,7 @@ export namespace Prisma {
     isConverted?: BoolFieldUpdateOperationsInput | boolean
     studentId?: NullableIntFieldUpdateOperationsInput | number | null
     followUps?: FollowUpUncheckedUpdateManyWithoutEnquiryNestedInput
+    enquiryCourse?: EnquiryCourseUncheckedUpdateManyWithoutEnquiryNestedInput
     notification?: NotificationUncheckedUpdateOneWithoutEnquiryNestedInput
   }
 
@@ -64564,6 +66883,12 @@ export namespace Prisma {
     followUpStatus?: $Enums.FollowUpStatus
   }
 
+  export type EnquiryCourseCreateManyEnquiryInput = {
+    id?: number
+    courseId: number
+    clientAdminId: string
+  }
+
   export type FollowUpUpdateWithoutEnquiryInput = {
     id?: StringFieldUpdateOperationsInput | string
     scheduledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -64591,6 +66916,23 @@ export namespace Prisma {
     remark?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     followUpStatus?: EnumFollowUpStatusFieldUpdateOperationsInput | $Enums.FollowUpStatus
+  }
+
+  export type EnquiryCourseUpdateWithoutEnquiryInput = {
+    course?: CourseUpdateOneRequiredWithoutEnquiryCourseNestedInput
+    clientAdmin?: ClientAdminUpdateOneRequiredWithoutEnquiryCourseNestedInput
+  }
+
+  export type EnquiryCourseUncheckedUpdateWithoutEnquiryInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    courseId?: IntFieldUpdateOperationsInput | number
+    clientAdminId?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type EnquiryCourseUncheckedUpdateManyWithoutEnquiryInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    courseId?: IntFieldUpdateOperationsInput | number
+    clientAdminId?: StringFieldUpdateOperationsInput | string
   }
 
   export type LabAllocationCreateManyStudentInput = {
@@ -65078,6 +67420,12 @@ export namespace Prisma {
     clientAdminId: string
   }
 
+  export type EnquiryCourseCreateManyCourseInput = {
+    id?: number
+    enquiryId: string
+    clientAdminId: string
+  }
+
   export type FeeStructureCreateManyCourseInput = {
     id?: number
     studentId: number
@@ -65209,6 +67557,23 @@ export namespace Prisma {
     batchId?: NullableIntFieldUpdateOperationsInput | number | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
     status?: StringFieldUpdateOperationsInput | string
+    clientAdminId?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type EnquiryCourseUpdateWithoutCourseInput = {
+    enquiry?: EnquiryUpdateOneRequiredWithoutEnquiryCourseNestedInput
+    clientAdmin?: ClientAdminUpdateOneRequiredWithoutEnquiryCourseNestedInput
+  }
+
+  export type EnquiryCourseUncheckedUpdateWithoutCourseInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    enquiryId?: StringFieldUpdateOperationsInput | string
+    clientAdminId?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type EnquiryCourseUncheckedUpdateManyWithoutCourseInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    enquiryId?: StringFieldUpdateOperationsInput | string
     clientAdminId?: StringFieldUpdateOperationsInput | string
   }
 

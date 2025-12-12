@@ -1,7 +1,5 @@
 "use client";
 import React, { useState, useEffect, useRef } from "react";
-
-import ModalCard from "@/components/common/ModalCard";
 import Button from "@/components/ui/button/Button";
 import Alert from "@/components/ui/alert/Alert";
 import { ChevronDownIcon, EnvelopeIcon } from "@/icons";
@@ -21,6 +19,7 @@ import { useParams } from "next/navigation";
 import { useFetchEnquiryById } from "@/hooks/useQueryFetchEnquiry";
 import { setBatches } from "@/store/slices/batchSlice";
 import { getBatch, getCourse } from "@/lib/api";
+import MultiSelect from "@/components/form/MultiSelect";
 
 interface DefaultInputsProps {
   onCloseModal: () => void;
@@ -34,7 +33,7 @@ interface EnquiryData {
   id: string;
   name: string;
   email: string;
-  courseId: string;
+  courseId: string[];
   contact: string;
 }
 
@@ -42,8 +41,9 @@ interface EnquiryDataNew {
   id: string;
   name: string;
   email: string;
-  course: string;
+  courseId: string[];
   contact: string;
+  enquiryCourse: any[];
 }
 
 interface NewEnquiryData {
@@ -51,11 +51,9 @@ interface NewEnquiryData {
   idProofNumber: string;
   address: string;
   admissionDate: any;
-  feeAmount: string;
-  paymentType: string;
+
   gender: string;
   dob: string;
-  batchId: string;
   facultyId: string;
   residentialAddress: string;
   permenantAddress: string;
@@ -63,13 +61,12 @@ interface NewEnquiryData {
   fatherName: string;
   motherName: string;
   religion: string;
-  installmentTypeId: string;
 }
 
 interface NewEnquiryDataAll {
   name: string;
   email: string;
-  courseId: string;
+  courseId: string[];
   contact: string;
   idProofType: string;
   idProofNumber: string;
@@ -96,9 +93,21 @@ export default function AdmissionForm({}: DefaultInputsProps) {
     id: "",
     name: "",
     email: "",
-    course: "",
+    courseId: [],
     contact: "",
+    enquiryCourse: [],
   });
+
+  const [courseRows, setCourseRows] = useState([
+    {
+      courseId: "",
+      paymentType: "",
+      installmentTypeId: "",
+      feeAmount: "",
+      batchId: "",
+    },
+  ]);
+
   const courses = useSelector((state: RootState) => state.course.courses);
   const batch = useSelector((state: RootState) => state.batch.batches);
   console.log("get Courses data in admission form:", courses);
@@ -107,7 +116,7 @@ export default function AdmissionForm({}: DefaultInputsProps) {
     id: "",
     name: "",
     email: "",
-    courseId: "",
+    courseId: [],
     contact: "",
   });
 
@@ -116,8 +125,7 @@ export default function AdmissionForm({}: DefaultInputsProps) {
     idProofNumber: "",
     address: "",
     admissionDate: "",
-    feeAmount: "",
-    paymentType: "",
+
     gender: "",
     residentialAddress: "",
     permenantAddress: "",
@@ -126,9 +134,8 @@ export default function AdmissionForm({}: DefaultInputsProps) {
     motherName: "",
     dob: "",
     religion: "",
-    batchId: "",
+
     facultyId: "",
-    installmentTypeId: "",
   });
 
   console.log("Filled Data at Start of initialioze:", filledEnquiryData);
@@ -179,6 +186,7 @@ export default function AdmissionForm({}: DefaultInputsProps) {
   }));
 
   console.log("GET ID BY PARAMS IN URL:", enquiryId);
+  console.log("courseRows:", courseRows);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -205,65 +213,117 @@ export default function AdmissionForm({}: DefaultInputsProps) {
     }
   }, [data]);
 
+  useEffect(() => {
+    if (!newEnquiry.courseId.length) return;
+
+    const rows = newEnquiry.courseId.map((id) => ({
+      courseId: id,
+      paymentType: "",
+      installmentTypeId: "",
+      feeAmount: "",
+      batchId: "",
+    }));
+
+    setCourseRows(rows);
+  }, [newEnquiry.courseId]);
+
+  // const handleCourseRowChange = (index: any, field: string, value: any) => {
+  //   setCourseRows((prev) => {
+  //     const updated = [...prev];
+  //     updated[index] = { ...updated[index], [field]: value };
+  //     return updated;
+  //   });
+
+  // };
+
+  const handleCourseRowChange = (index: number, field: string, value: any) => {
+    setCourseRows((prev) => {
+      const updated = [...prev];
+      updated[index] = { ...updated[index], [field]: value };
+
+      const row = updated[index];
+
+      // Find selected course
+      const selectedCourse = courses.find(
+        (c) => c.id.toString() === row.courseId,
+      );
+
+      const installmentTypes =
+        selectedCourse?.courseFeeStructure?.installments || [];
+
+      // Update feeAmount for ONE_TIME
+      if (field === "paymentType" && value === "ONE_TIME") {
+        updated[index].feeAmount =
+          selectedCourse?.courseFeeStructure?.totalAmount?.toString() || "";
+      }
+
+      // Reset fee + installment if switching paymentType
+      if (field === "paymentType" && value !== "INSTALLMENT") {
+        updated[index].installmentTypeId = "";
+      }
+
+      // Update feeAmount for INSTALLMENT
+      if (field === "installmentTypeId") {
+        const selectedInstallment = installmentTypes.find(
+          (i: any) => i.id.toString() === value.toString(),
+        );
+
+        updated[index].feeAmount = selectedInstallment
+          ? selectedInstallment.amount.toString()
+          : "";
+      }
+
+      return updated;
+    });
+  };
+
   console.log("GET ENQUIRYDATA FRON USEEFFECT:", enquiryData);
+  console.log("GET ENQUIRYDATA FRON USEEFFECT:", data);
 
   useEffect(() => {
-    if (enquiryData && typeof enquiryData === "object" && enquiryData.name) {
+    if (!enquiryData || !enquiryData.enquiryCourse) return;
+
+    const courseIds = enquiryData.enquiryCourse.map((c: any) =>
+      String(c.courseId),
+    );
+
+    setNewEnquiry({
+      id: enquiryData.id,
+      name: enquiryData.name || "",
+      email: enquiryData.email || "",
+      contact: enquiryData.contact || "",
+      courseId: courseIds, // -------------------------- FIXED
+    });
+  }, [enquiryData]);
+
+  useEffect(() => {
+    if (
+      enquiryData &&
+      enquiryData?.enquiryCourse &&
+      Object.keys(enquiryData).length > 0
+    ) {
+      console.log("🔥 Setting enquiry data to form:", enquiryData);
+
+      // Extract course IDs from enquiryCourse array
+      const courseIds: string[] = enquiryData.enquiryCourse
+        ? enquiryData.enquiryCourse.map((ec: any) => String(ec.courseId))
+        : [];
+
       setNewEnquiry({
-        id: enquiryData.id || "",
+        id: enquiryData.id,
         name: enquiryData.name || "",
         email: enquiryData.email || "",
+        courseId: courseIds, // ✅ set extracted course IDs
         contact: enquiryData.contact || "",
-        courseId:
-          courses.find((c) => c.name === enquiryData.course)?.id.toString() ||
-          "",
       });
     }
-
-    // if (!newEnquiry.courseId) {
-    //   const selectedCourse = courses.find(
-    //     (c) => c.id.toString() === newEnquiry.courseId,
-    //   );
-
-    //   if (selectedCourse?.courseFeeStructure) {
-    //     setFilledEnquiryData((prev) => ({
-    //       ...prev,
-    //       feeAmount:
-    //         selectedCourse.courseFeeStructure.totalAmount?.toString() || "3500",
-    //       paymentType: selectedCourse.courseFeeStructure.paymentType || "",
-    //     }));
-    //   }
-    // }
   }, [enquiryData]);
 
   useEffect(() => {
     console.log("🎯 enquiryData changed:", enquiryData);
-  }, [enquiryData]);
+  }, [enquiryData, data]);
 
   console.log("GET newEnquiry FRON USEEFFECT:", newEnquiry);
-
-  // useEffect(() => {
-  //   if (!newEnquiry.courseId) return;
-  //   if (!courses || courses.length === 0) return;
-
-  //   const selectedCourse = courses.find(
-  //     (c) => c.id.toString() === newEnquiry.courseId,
-  //   );
-
-  //   if (selectedCourse?.courseFeeStructure) {
-  //     setpaymentTypeOption(selectedCourse.courseFeeStructure.paymentType);
-  //     const getInstallemnts =
-  //       selectedCourse.courseFeeStructure.installments || [];
-
-  //     setInstallmentTypeOption(getInstallemnts);
-
-  //     setFilledEnquiryData((prev) => ({
-  //       ...prev,
-  //       feeAmount: installmentTypeOption.amount?.toString() || "",
-  //       //paymentType: selectedCourse.courseFeeStructure.paymentType || "",
-  //     }));
-  //   }
-  // }, [courses, newEnquiry.courseId, filledEnquiryData.installmentType]);
 
   useEffect(() => {
     if (!newEnquiry.courseId) return;
@@ -283,34 +343,29 @@ export default function AdmissionForm({}: DefaultInputsProps) {
     setInstallmentTypeOption(inst);
 
     // UPDATE FEE AMOUNT FOR INSTALLMENT
-    if (filledEnquiryData.paymentType === "INSTALLMENT") {
-      const selectedInstallment = inst.find(
-        (i: any) =>
-          i.id.toString() === filledEnquiryData.installmentTypeId?.toString(),
-      );
+    // if (filledEnquiryData.paymentType === "INSTALLMENT") {
+    //   const selectedInstallment = inst.find(
+    //     (i: any) =>
+    //       i.id.toString() === filledEnquiryData.installmentTypeId?.toString(),
+    //   );
 
-      setFilledEnquiryData((prev) => ({
-        ...prev,
-        feeAmount: selectedInstallment
-          ? selectedInstallment.amount.toString()
-          : "",
-      }));
-    }
+    //   setFilledEnquiryData((prev) => ({
+    //     ...prev,
+    //     feeAmount: selectedInstallment
+    //       ? selectedInstallment.amount.toString()
+    //       : "",
+    //   }));
+    // }
 
     // UPDATE FEE AMOUNT FOR ONE_TIME
-    if (filledEnquiryData.paymentType === "ONE_TIME") {
-      setFilledEnquiryData((prev) => ({
-        ...prev,
-        feeAmount:
-          selectedCourse.courseFeeStructure.totalAmount?.toString() || "",
-      }));
-    }
-  }, [
-    courses,
-    newEnquiry.courseId,
-    filledEnquiryData.paymentType,
-    filledEnquiryData.installmentTypeId,
-  ]);
+    // if (filledEnquiryData.paymentType === "ONE_TIME") {
+    //   setFilledEnquiryData((prev) => ({
+    //     ...prev,
+    //     feeAmount:
+    //       selectedCourse.courseFeeStructure.totalAmount?.toString() || "",
+    //   }));
+    // }
+  }, [courses, newEnquiry.courseId]);
 
   const handlePhoneNumberChange = (
     phoneNumber: string,
@@ -332,6 +387,27 @@ export default function AdmissionForm({}: DefaultInputsProps) {
       parentsContact: "",
     }));
   };
+
+  // useEffect(() => {
+  //   if (!newEnquiry.courseId.length) return;
+
+  //   const selectedCourses = courses.filter((c) =>
+  //     newEnquiry.courseId.includes(c.id.toString()),
+  //   );
+
+  //   // For ONE TIME: sum total amounts
+  //   if (filledEnquiryData.paymentType === "ONE_TIME") {
+  //     const total = selectedCourses.reduce(
+  //       (sum, c: any) => sum + Number(c.courseFeeStructure?.totalAmount || 0),
+  //       0,
+  //     );
+
+  //     setFilledEnquiryData((prev) => ({
+  //       ...prev,
+  //       feeAmount: total.toString(),
+  //     }));
+  //   }
+  // }, [newEnquiry.courseId, filledEnquiryData.paymentType]);
 
   const {
     data: courseData,
@@ -360,11 +436,6 @@ export default function AdmissionForm({}: DefaultInputsProps) {
     { value: "other", label: "Other" },
   ];
 
-  // const paymentTypeOption = [
-  //   { value: "ONE_TIME", label: "One Time" },
-  //   { value: "INSTALLMENT", label: "Installment" },
-  // ];
-
   const genders = [
     { value: "female", label: "Female" },
     { value: "male", label: "Male" },
@@ -386,8 +457,7 @@ export default function AdmissionForm({}: DefaultInputsProps) {
     // else if (!/^\+\d{10,15}$/.test(newEnquiry.contact))
     //   newErrors.contact = "Enter a valid phone number with country code.";
 
-    if (!newEnquiry.courseId.trim())
-      newErrors.courseId = "Please select a course.";
+    if (!newEnquiry.courseId) newErrors.courseId = "Please select a course.";
 
     // 🔹 Extended Admission Details
     if (!filledEnquiryData.fatherName.trim())
@@ -422,18 +492,18 @@ export default function AdmissionForm({}: DefaultInputsProps) {
     if (!filledEnquiryData.religion.trim())
       newErrors.religion = "Religion is required.";
 
-    if (!filledEnquiryData.feeAmount.trim())
-      newErrors.feeAmount = "Fee amount is required.";
-    else if (isNaN(Number(filledEnquiryData.feeAmount)))
-      newErrors.feeAmount = "Fee amount must be a number.";
+    // if (!filledEnquiryData.feeAmount.trim())
+    //   newErrors.feeAmount = "Fee amount is required.";
+    // else if (isNaN(Number(filledEnquiryData.feeAmount)))
+    //   newErrors.feeAmount = "Fee amount must be a number.";
 
-    if (!filledEnquiryData.paymentType.trim())
-      newErrors.paymentType =
-        "Select a payment type (One-time or Installment).";
+    // if (!filledEnquiryData.paymentType.trim())
+    //   newErrors.paymentType =
+    //     "Select a payment type (One-time or Installment).";
 
-    if (!filledEnquiryData.batchId) newErrors.batchId = "Batch is required.";
-    if (!filledEnquiryData.installmentTypeId)
-      newErrors.installmentType = "Installment Type is required.";
+    // if (!filledEnquiryData.batchId) newErrors.batchId = "Batch is required.";
+    // if (!filledEnquiryData.installmentTypeId)
+    //   newErrors.installmentType = "Installment Type is required.";
 
     if (!filledEnquiryData.admissionDate)
       newErrors.admissionDate = "Admission date is required.";
@@ -528,6 +598,14 @@ export default function AdmissionForm({}: DefaultInputsProps) {
     }
   };
 
+  const handleRowChange = (index: number, field: string, value: any) => {
+    setCourseRows((prev) => {
+      const updated = [...prev];
+      updated[index] = { ...updated[index], [field]: value };
+      return updated;
+    });
+  };
+
   const scrollToError = () => {
     const firstErrorKey = Object.keys(errors)[0];
     if (!firstErrorKey) return;
@@ -541,7 +619,41 @@ export default function AdmissionForm({}: DefaultInputsProps) {
     }
   };
 
-  const handleChangeNew = (field: keyof EnquiryData, value: string) => {
+  const handleChangeNew = (field: keyof EnquiryData, value: any) => {
+    setNewEnquiry((prev) => ({
+      ...prev,
+      [field]: value,
+    }));
+
+    if (field === "courseId") {
+      const selectedCourses = courses.filter((course) =>
+        value.includes(course.id.toString()),
+      );
+
+      // Merge payment types from All selected courses
+      const mergedPaymentTypes = [
+        ...new Set(
+          selectedCourses.flatMap(
+            (c: any) => c.courseFeeStructure?.paymentType || [],
+          ),
+        ),
+      ];
+
+      setpaymentTypeOption(mergedPaymentTypes);
+
+      // Reset fee when course changes
+      setFilledEnquiryData((prev) => ({
+        ...prev,
+        feeAmount: "",
+        installmentTypeId: "",
+        paymentType: "",
+      }));
+
+      setCourseRows((prev) => []);
+    }
+  };
+
+  const handleChangeNewNew = (field: keyof EnquiryData, value: string) => {
     console.log("Filled Data NOW:", filledEnquiryData);
 
     console.log("Field and value in handleChange New:", field, value);
@@ -552,19 +664,6 @@ export default function AdmissionForm({}: DefaultInputsProps) {
     }));
 
     console.log("Filled Data NOW:", filledEnquiryData); // ✔ correct place
-
-    // if (field === "course") {
-    //   const selectedCourse = courses.find(c => c.id.toString() === value);
-    //   if (selectedCourse?.batches) {
-    //     setBatchList(selectedCourse.batches.map((b: any) => ({
-    //       value: b.id.toString(),
-    //       label: `${b.name} (${b.startTime} - ${b.endTime})`,
-    //     })));
-    //   } else {
-    //     setBatchList([]);
-    //   }
-    //   setFilledEnquiryData(prev => ({ ...prev, batch: "" }));
-    // }
 
     if (field === "courseId") {
       const selectedCourse = courses.find((c) => c.id.toString() === value);
@@ -582,41 +681,6 @@ export default function AdmissionForm({}: DefaultInputsProps) {
           //paymentType: selectedCourse.courseFeeStructure.paymentType || "",
         }));
       }
-      //const selectedCourse = courses.find((c) => c.id.toString() === value);
-
-      // ✅ Set Batch List
-      // if (selectedCourse?.batches?.length) {
-      //   setBatchList(
-      //     selectedCourse.batches.map((b: any) => ({
-      //       value: b.id.toString(),
-      //       label: `${b.name} (${b.startTime} - ${b.endTime})`,
-      //     })),
-      //   );
-      // } else {
-      //   setBatchList([]);
-      // }
-
-      // // ✅ Set Faculty List
-      // if (selectedCourse?.faculties?.length) {
-      //   setFacultyList(
-      //     selectedCourse.faculties.map((f: any) => ({
-      //       value: f.id.toString(),
-      //       label: f.name,
-      //     })),
-      //   );
-      // } else {
-      //   setFacultyList([]);
-      // }
-
-      // ✅ Auto Update Fee & Payment Type if courseFeeStructure is available
-      // if (selectedCourse?.courseFeeStructure) {
-      //   setFilledEnquiryData((prev) => ({
-      //     ...prev,
-      //     feeAmount:
-      //       selectedCourse.courseFeeStructure.totalAmount?.toString() || "",
-      //     paymentType: selectedCourse.courseFeeStructure.paymentType || "",
-      //   }));
-      // }
     }
 
     // Clear error on change
@@ -668,16 +732,14 @@ export default function AdmissionForm({}: DefaultInputsProps) {
       name: newEnquiry.name,
       email: newEnquiry.email,
       contact: newEnquiry.contact,
-      courseId: newEnquiry.courseId,
-      batchId: filledEnquiryData.batchId,
       facultyId: filledEnquiryData.facultyId,
 
+      courseData: courseRows,
       idProofType: filledEnquiryData.idProofType,
       idProofNumber: filledEnquiryData.idProofNumber,
       address: filledEnquiryData.address,
       admissionDate: filledEnquiryData.admissionDate,
-      feeAmount: filledEnquiryData.feeAmount,
-      paymentType: filledEnquiryData.paymentType,
+
       gender: filledEnquiryData.gender,
       residentialAddress: filledEnquiryData.residentialAddress,
       permenantAddress: filledEnquiryData.permenantAddress,
@@ -686,7 +748,6 @@ export default function AdmissionForm({}: DefaultInputsProps) {
       motherName: filledEnquiryData.motherName,
       dob: filledEnquiryData.dob,
       religion: filledEnquiryData.religion,
-      installmentTypeId: filledEnquiryData.installmentTypeId,
 
       profilePicture: selectedProfilePicture, // you'll need to track this in state
     };
@@ -714,6 +775,7 @@ export default function AdmissionForm({}: DefaultInputsProps) {
 
   console.log("get All Admission form data:", newEnquiry);
   console.log("get All Admission form editable data:", filledEnquiryData);
+  console.log("get All Admission form Course data:", courseRows);
   console.log("get All PAYMENT TYPE OPTIONS::", paymentTypeOption);
 
   return (
@@ -890,128 +952,143 @@ export default function AdmissionForm({}: DefaultInputsProps) {
                 <p className="text-sm text-red-500">{errors.religion}</p>
               )}
             </div>
+            {/* Select Course */}
             <div
               ref={(el) => {
                 inputRefs.current["courseId"] = el;
               }}
             >
-              <Label>Select Course</Label>
               <div className="relative" data-master="course">
-                <Select
+                <MultiSelect
                   tabIndex={10}
                   options={courseList.map((course) => ({
-                    label: course.name,
-                    value: course.id.toString(),
+                    value: String(course.id),
+                    text: course.name,
+                    selected: newEnquiry.courseId.includes(String(course.id)),
                   }))}
-                  placeholder="Select a course"
+                  label="Select Courses"
                   onChange={(value) => handleChangeNew("courseId", value)}
-                  value={newEnquiry.courseId} // just the courseId string
-                  className="dark:bg-dark-900"
                 />
-                <span className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-gray-500 dark:text-gray-400">
-                  <ChevronDownIcon />
-                </span>
               </div>
               {errors.courseId && (
                 <p className="text-sm text-red-500">{errors.courseId}</p>
               )}
             </div>
-            <div
-              ref={(el) => {
-                inputRefs.current["courseId"] = el;
-              }}
-            >
-              <Label>Select Payment Type</Label>
-              <div className="relative" data-master="course">
-                <Select
-                  tabIndex={10}
-                  options={paymentTypeOption.map((course: any) => ({
-                    label: course,
-                    value: course,
-                  }))}
-                  placeholder="Select a course"
-                  onChange={(value) => handleChange("paymentType", value)}
-                  value={filledEnquiryData.paymentType} // just the courseId string
-                  className="dark:bg-dark-900"
-                />
-                <span className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-gray-500 dark:text-gray-400">
-                  <ChevronDownIcon />
-                </span>
-              </div>
-              {errors.paymentType && (
-                <p className="text-sm text-red-500">{errors.paymentType}</p>
-              )}
-            </div>
-            {filledEnquiryData.paymentType === "INSTALLMENT" &&
-              installmentTypeOption.length > 0 && (
+            {/* Payment Type */}
+            {courseRows.map((row, index) => {
+              const selectedCourse = courses.find(
+                (c) => c.id.toString() === row.courseId,
+              );
+
+              const paymentTypes =
+                selectedCourse?.courseFeeStructure?.paymentType || [];
+              const installmentTypes =
+                selectedCourse?.courseFeeStructure?.installments || [];
+
+              return (
                 <div
-                  ref={(el) => {
-                    inputRefs.current["courseId"] = el;
-                  }}
+                  key={index}
+                  className="mb-4 rounded-xl border bg-gray-50 p-4"
                 >
-                  <Label>Select Installment Type</Label>
-                  <div className="relative" data-master="course">
-                    <Select
-                      tabIndex={10}
-                      options={installmentTypeOption.map(
-                        (ins: { id: number; number: any; amount: any }) => ({
-                          label: `${ins.number} Installments - ₹${ins.amount}`,
-                          value: ins.id, // <-- important
-                        }),
-                      )}
-                      placeholder="Select a course"
-                      onChange={(value) =>
-                        handleChange("installmentTypeId", value)
-                      }
-                      value={filledEnquiryData.installmentTypeId} // just the courseId string
-                      className="dark:bg-dark-900"
-                    />
-                    <span className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-gray-500 dark:text-gray-400">
-                      <ChevronDownIcon />
-                    </span>
+                  <h3 className="mb-3 font-semibold">
+                    Course #{index + 1}: {selectedCourse?.name}
+                  </h3>
+
+                  {/* Payment Type */}
+                  <div>
+                    <Label>Select Payment Type</Label>
+                    <div className="relative">
+                      <Select
+                        options={paymentTypes.map((pt: any) => ({
+                          label: pt,
+                          value: pt,
+                        }))}
+                        onChange={(value) =>
+                          handleCourseRowChange(index, "paymentType", value)
+                        }
+                        value={row.paymentType}
+                        placeholder="Select payment type"
+                      />
+                      <span className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-gray-500">
+                        <ChevronDownIcon />
+                      </span>
+                    </div>
                   </div>
-                  {errors.installmentTypeId && (
-                    <p className="text-sm text-red-500">
-                      {errors.installmentTypeId}
-                    </p>
-                  )}
+
+                  {/* Installment Type — only if selected */}
+                  {row.paymentType === "INSTALLMENT" &&
+                    installmentTypes.length > 0 && (
+                      <div className="mt-3">
+                        <Label>Select Installment Type</Label>
+                        <div className="relative">
+                          <Select
+                            options={installmentTypes.map((ins: any) => ({
+                              label: `${ins.number} Installments - ₹${ins.amount}`,
+                              value: ins.id,
+                            }))}
+                            onChange={(value) =>
+                              handleCourseRowChange(
+                                index,
+                                "installmentTypeId",
+                                value,
+                              )
+                            }
+                            value={row.installmentTypeId}
+                            placeholder="Select installment"
+                          />
+                          <span className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-gray-500">
+                            <ChevronDownIcon />
+                          </span>
+                        </div>
+                      </div>
+                    )}
+
+                  {/* Fee Amount */}
+                  <div className="mt-3">
+                    <Label>Fee Amount</Label>
+                    <Input
+                      disabled
+                      value={
+                        row.paymentType === "ONE_TIME"
+                          ? selectedCourse?.courseFeeStructure?.totalAmount ||
+                            ""
+                          : row.paymentType === "INSTALLMENT"
+                            ? installmentTypes.find(
+                                (i: any) =>
+                                  i.id.toString() === row.installmentTypeId,
+                              )?.amount || ""
+                            : ""
+                      }
+                    />
+                  </div>
+
+                  {/* Batch */}
+                  {/* Batch */}
+                  <div className="mt-3">
+                    <Label>Select Batch</Label>
+                    <div className="relative">
+                      <Select
+                        options={batchOptions.filter(
+                          (bt) =>
+                            !courseRows
+                              .filter((_, i) => i !== index) // other rows
+                              .map((r) => r.batchId)
+                              .includes(bt.value), // remove already assigned batch
+                        )}
+                        onChange={(value) =>
+                          handleCourseRowChange(index, "batchId", value)
+                        }
+                        value={row.batchId}
+                        placeholder="Select batch"
+                      />
+                      <span className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-gray-500">
+                        <ChevronDownIcon />
+                      </span>
+                    </div>
+                  </div>
                 </div>
-              )}
-            <div>
-              <Label>Fee Amount</Label>
-              <Input
-                type="text"
-                disabled
-                placeholder="Ex. Mumbai, Maharashtra"
-                value={filledEnquiryData.feeAmount}
-                onChange={(e) => handleChange("feeAmount", e.target.value)}
-              />
-              {errors.feeAmount && (
-                <p className="text-sm text-red-500">{errors.feeAmount}</p>
-              )}
-            </div>
-            <div
-              ref={(el) => {
-                inputRefs.current["batchId"] = el;
-              }}
-            >
-              <Label>Select Batch</Label>
-              <div className="relative" data-master="lab">
-                <Select
-                  tabIndex={11}
-                  options={batchOptions}
-                  placeholder="Select an option"
-                  onChange={(value) => handleChange("batchId", value)}
-                  className="dark:bg-dark-900"
-                />
-                <span className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-gray-500 dark:text-gray-400">
-                  <ChevronDownIcon />
-                </span>
-              </div>
-              {errors.batchId && (
-                <p className="text-sm text-red-500">{errors.batchId}</p>
-              )}
-            </div>
+              );
+            })}
             <div>
               <Label>Select Id Proof</Label>
               <div className="relative">
@@ -1086,33 +1163,6 @@ export default function AdmissionForm({}: DefaultInputsProps) {
                 </p>
               )}
             </div>
-            {/* <div>
-          <Label>Payment Type</Label>
-          <Input
-            type="text"
-            disabled
-            placeholder="Ex. Mumbai, Maharashtra"
-            value={filledEnquiryData.paymentType}
-            onChange={(e) => handleChange("paymentType", e.target.value)}
-          />
-          {errors.paymentType && (
-            <p className="text-sm text-red-500">{errors.paymentType}</p>
-          )}
-        </div> */}
-            {/* <div>
-          <Label>Select Payment Type</Label>
-          <div className="relative">
-            <Select
-              options={paymentTypeOption}
-              placeholder="Select an option"
-              onChange={(value) => handleChange("paymentType", value)}
-              className="dark:bg-dark-900"
-            />
-            <span className="absolute text-gray-500 -translate-y-1/2 pointer-events-none right-3 top-1/2 dark:text-gray-400">
-              <ChevronDownIcon />
-            </span>
-          </div>
-        </div> */}
             <div>
               <label className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400">
                 Admission Date

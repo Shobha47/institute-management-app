@@ -103,69 +103,6 @@ export default function AdmissionDataTable({
     router.push(`/dashboard/admission/edit/${id}`);
   };
 
-  const handleMarkAsWon = (enquiry: any) => {
-    const token = sessionStorage.getItem("token");
-    if (!token) return;
-
-    // Here you would call a backend mutation to mark enquiry as converted
-    admissionStudent(
-      {
-        token,
-        id: enquiry.id,
-        name: "",
-        contact: "",
-        courseId: "",
-        batchId: "",
-        admissionDate: "",
-        feeAmount: "",
-        paymentType: "",
-        fatherName: "",
-        dob: "",
-        gender: "",
-      },
-      {
-        onSuccess: () => {
-          alert(`Enquiry for ${enquiry.name} marked as WON and converted.`);
-          // Optionally refetch or remove from table
-          fetchEnquiries({ token });
-        },
-        onError: (err) => {
-          console.error(err);
-          alert("Failed to mark enquiry as WON");
-        },
-      },
-    );
-  };
-
-  const handleCreateFollowUpForEnquiry = (enquiryId: string) => {
-    setSelectedEnquiryId(enquiryId);
-    setModalType("createNew");
-  };
-
-  const handleCreateFollowUpForFollowUp = (followUpId: string) => {
-    setSelectedFollowUpId(followUpId);
-    setModalType("update");
-    refetch();
-    console.log(
-      "GetTing Follow Up Details After Creating Follow-Up Component Logic:",
-      followupDetails,
-    );
-  };
-
-  const handleCompleteFollowUpHandler = (EnqiuryId: string) => {
-    setSelectedEnquiryId(EnqiuryId);
-    setModalType("complete");
-    console.log(
-      "GetTing Follow Up Details After Completing Follow-Up Component Logic:",
-      followupDetails,
-    );
-  };
-
-  const handleCloseModal = () => {
-    setShowForm(false);
-    setEnquiryDetail(false);
-  };
-
   const handleCloseAdmissionModal = () => {
     setShowAdmissionForm(false);
     setSelectedEnquiryData(null);
@@ -193,11 +130,11 @@ export default function AdmissionDataTable({
       return;
     }
 
-    const { name, email, contact, course } = enquiryData;
+    const { name, email, contact, courseId } = enquiryData;
 
     // ✅ Save ID and data to state
     setSelectedEnquiryId(id);
-    setSelectedEnquiryData({ name, email, contact, course });
+    setSelectedEnquiryData({ name, email, contact, courseId });
 
     console.log("Get Enquiry Id in HandleAdmission:", selectedEnquiryId);
     console.log("Get Enquiry DATA in HandleAdmission:", selectedEnquiryData);
@@ -308,10 +245,10 @@ export default function AdmissionDataTable({
                       </div>
                     </TableCell>
                     <TableCell className="text-theme-sm px-4 py-3 text-start text-gray-500 dark:text-gray-400">
-                      {item.email}
+                      {item.email ? item.email : "-"}
                     </TableCell>
                     <TableCell className="text-theme-sm px-4 py-3 text-start text-gray-500 dark:text-gray-400">
-                      {item.course}
+                      {item.course ? item.course : "-"}
                     </TableCell>
                     <TableCell className="text-theme-sm px-4 py-3 text-start text-gray-500 dark:text-gray-400">
                       <Badge

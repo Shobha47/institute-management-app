@@ -3,7 +3,10 @@ import { createAdmission, getEnquiry } from "@/lib/api";
 import { useRouter } from "next/navigation";
 import { setStudents } from "@/store/slices/studentSlice";
 import { useDispatch } from "react-redux";
-import { setEnquiries, setFilteredEnquiries } from "@/store/slices/enquirySlice";
+import {
+  setEnquiries,
+  setFilteredEnquiries,
+} from "@/store/slices/enquirySlice";
 
 type AdmissionPayload = {
   token: string;
@@ -11,13 +14,10 @@ type AdmissionPayload = {
   name: string;
   email?: string;
   contact: string;
-  courseId: string;
-  batchId: string;
   idProofType?: string;
   idProofNumber?: string;
   admissionDate: string;
-  feeAmount: string;
-  paymentType: string;
+  courseData: any[];
   residentialAddress?: string;
   permenantAddress?: string;
   parentsContact?: string;
@@ -35,7 +35,7 @@ export const useCreateAdmission = () => {
 
   return useMutation({
     mutationFn: async (payload: AdmissionPayload) => {
-      const { token, profilePicture, ...rest } = payload;
+      const { token, profilePicture, courseData, ...rest } = payload;
 
       console.log("🔥 Received Payload:", payload);
       console.log("Raw Jwt Token:", payload.token);
@@ -58,12 +58,18 @@ export const useCreateAdmission = () => {
       if (payload.profilePicture) {
         formData.append("profilePicture", payload.profilePicture); // <--- actual File object
       }
+      if (payload.courseData) {
+        // 🔑 Stringify courseData array
+        formData.append("courseData", JSON.stringify(payload.courseData));
+      }
 
       // Debug
       console.log("📦 Constructed FormData:");
       for (const [key, val] of formData.entries()) {
         if (val instanceof File) {
-          console.log(`${key}: File { name: ${val.name}, size: ${val.size}, type: ${val.type} }`);
+          console.log(
+            `${key}: File { name: ${val.name}, size: ${val.size}, type: ${val.type} }`,
+          );
         } else {
           console.log(`${key}: ${val}`);
         }

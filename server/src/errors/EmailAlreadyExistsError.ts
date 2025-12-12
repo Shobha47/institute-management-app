@@ -3,6 +3,6 @@
 export class EmailAlreadyExistsError extends Error {
   constructor(email: string) {
     super(`A tenant with email "${email}" already exists.`);
-    this.name = 'EmailAlreadyExistsError';
+    this.name = "EmailAlreadyExistsError";
   }
 }

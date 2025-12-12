@@ -117,12 +117,93 @@ export async function addEnquiryController(req: Request, res: Response) {
   }
 }
 
+export async function addEnquiryControllerNew(req: Request, res: Response) {
+  const { name, contact, email, source, courseId } = req.body;
+
+  if (!name || !contact) {
+    return res.status(400).json({ error: "Missing required enquiry details" });
+  }
+
+  try {
+    const tenantPrisma = req.tenantPrisma;
+    const user = req.user;
+
+    if (!tenantPrisma || !user || typeof user === "string") {
+      return res.status(401).json({ error: "Unauthorized" });
+    }
+
+    const clientAdminId = user.clientAdminId;
+
+    // 1️⃣ Check for duplicate email
+    const existing = await tenantPrisma.enquiry.findFirst({
+      where: { email },
+    });
+
+    if (existing) {
+      return res.status(409).json({
+        error: "Email already exists in enquiries",
+      });
+    }
+
+    // 2️⃣ Create enquiry
+    const enquiry = await tenantPrisma.enquiry.create({
+      data: {
+        name,
+        contact,
+        email,
+        source,
+        clientAdminId,
+      },
+    });
+
+    // 3️⃣ Link enquiry to multiple courses
+    if (Array.isArray(courseId) && courseId.length > 0) {
+      const linkData = courseId.map((id: string | number) => ({
+        enquiryId: enquiry.id,
+        courseId: Number(id),
+        clientAdminId,
+      }));
+
+      await tenantPrisma.enquiryCourse.createMany({
+        data: linkData,
+      });
+    }
+
+    // 4️⃣ Create notification
+    await tenantPrisma.notification.create({
+      data: {
+        message: `Create Follow-Up for ${email} (${contact})`,
+        enquiryId: enquiry.id,
+        clientAdminId,
+      },
+    });
+
+    // 5️⃣ Log activity
+    await logActivity({
+      clientAdminId,
+      entity: "Enquiry",
+      entityId: enquiry.id,
+      action: "CREATE",
+      message: `New enquiry created: ${enquiry.id}`,
+      dbUrl: user.dbUrl,
+    });
+
+    return res.status(201).json({
+      message: "Enquiry created successfully",
+      enquiry,
+    });
+  } catch (err) {
+    console.error("Error creating enquiry:", err);
+    return res.status(500).json({ error: "Internal server error" });
+  }
+}
+
 export async function editEnquiryController(req: Request, res: Response) {
-  const { id, name, contact, course, source, email: enquiryEmail } = req.body;
+  const { id, name, contact, courseId, source, email: enquiryEmail } = req.body;
 
   console.log("get Edit Enquiry data", req.body);
 
-  if (!id || !name || !enquiryEmail || !contact || !course || !source) {
+  if (!id || !name || !enquiryEmail || !contact || !courseId || !source) {
     return res.status(400).json({ error: "Missing required enquiry details" });
   }
 
@@ -158,11 +239,30 @@ export async function editEnquiryController(req: Request, res: Response) {
         name,
         contact,
         email: enquiryEmail,
-        course,
         source,
         clientAdminId: clientAdminId,
       },
     });
+
+    // 3️⃣ Link enquiry to multiple courses
+    // 3️⃣ Link enquiry to multiple courses
+    if (Array.isArray(courseId) && courseId.length > 0) {
+      // 1️⃣ Delete old existing mappings
+      await tenantPrisma.enquiryCourse.deleteMany({
+        where: { enquiryId: id },
+      });
+
+      // 2️⃣ Create new mappings
+      const linkData = courseId.map((course) => ({
+        enquiryId: id, // FIX: enquiryId should be ENQUIRY ID (not course!)
+        courseId: Number(course),
+        clientAdminId,
+      }));
+
+      await tenantPrisma.enquiryCourse.createMany({
+        data: linkData,
+      });
+    }
 
     console.log("ENQIRY EDITED!");
 
@@ -272,6 +372,13 @@ export async function getEnquiryController(req: Request, res: Response) {
       // orderBy: {
       //   [sortField as string]: sortOrder === "asc" ? "asc" : "desc",
       // },
+      include: {
+        enquiryCourse: {
+          include: {
+            course: true,
+          },
+        },
+      },
       orderBy:
         sortField && sortField !== "leadStatus"
           ? { [sortField as string]: sortOrder === "asc" ? "asc" : "desc" }
@@ -317,6 +424,13 @@ export async function getEnquiryController(req: Request, res: Response) {
         ...where,
         isConverted: true,
         studentId: null,
+      },
+      include: {
+        enquiryCourse: {
+          include: {
+            course: true,
+          },
+        },
       },
       skip,
       take: limitNum,
@@ -387,6 +501,13 @@ export async function getEnquiryByIdController(req: Request, res: Response) {
     const enquiry = await tenantPrisma.enquiry.findUnique({
       where: {
         id: id,
+      },
+      include: {
+        enquiryCourse: {
+          include: {
+            course: true,
+          },
+        },
       },
     });
 

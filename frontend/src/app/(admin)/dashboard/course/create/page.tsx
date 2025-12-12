@@ -77,23 +77,38 @@ export default function CourseForm() {
     newTypes.push("ONE_TIME");
 
     setNewCourse((prev) => ({ ...prev, paymentType: newTypes }));
-
+    console.log("Push By Default ONE_TIME FROM USEEFFECT()", newTypes);
     setOneTime(true);
   }, []);
 
   // 🟢 Restore data from Zustand when page opens
   // 🟢 Restore saved form when opening Course Create
+
   useEffect(() => {
     if (!form || Object.keys(form).length === 0) return;
 
-    setNewCourse({
-      name: form.name || "",
-      description: form.description || "",
-      durationWeeks: form.durationWeeks || "",
-      paymentType: form.paymentType || "",
-      totalAmount: form.totalAmount || "",
-    });
+    setNewCourse((prev) => ({
+      name: form.name || prev.name,
+      description: form.description || prev.description,
+      durationWeeks: form.durationWeeks || prev.durationWeeks,
+      paymentType: form.paymentType?.length
+        ? form.paymentType
+        : prev.paymentType,
+      totalAmount: form.totalAmount || prev.totalAmount,
+    }));
   }, [form]);
+
+  // useEffect(() => {
+  //   if (!form || Object.keys(form).length === 0) return;
+
+  //   setNewCourse({
+  //     name: form.name || "",
+  //     description: form.description || "",
+  //     durationWeeks: form.durationWeeks || "",
+  //     paymentType: form.paymentType || "",
+  //     totalAmount: form.totalAmount || "",
+  //   });
+  // }, [form]);
 
   const paymentType = [
     { value: "ONE_TIME", label: "One Time" },

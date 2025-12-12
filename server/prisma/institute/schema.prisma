@@ -38,6 +38,7 @@ model ClientAdmin {
   batches Batch[]
 
   courses           Course[]
+  enquiryCourse EnquiryCourse[]
   labs              Lab[]   // ← Add this
   labTimeSlots      LabTimeSlot[]   // ← Add this
   labAllocations    LabAllocation[]  // ← Add this
@@ -103,12 +104,26 @@ model Enquiry {
   isConverted  Boolean     @default(false)       
   student      Student?    @relation("EnquiryToStudent", fields: [studentId], references: [id])
   studentId    Int?        @unique   // Converted to student
+  enquiryCourse EnquiryCourse[]
 
   // ✅ Reverse relation only — no fields/references here
   notification    Notification?
 
   clientAdminId String
   clientAdmin   ClientAdmin @relation("AdminToEnquiries", fields: [clientAdminId], references: [id])
+}
+
+model EnquiryCourse {
+  id         Int     @id @default(autoincrement())
+  enquiryId  String
+  courseId   Int
+  enquiry    Enquiry @relation(fields: [enquiryId], references: [id])
+  course     Course  @relation(fields: [courseId], references: [id])
+
+  clientAdminId String
+  clientAdmin   ClientAdmin @relation(fields: [clientAdminId], references: [id])
+
+  @@unique([enquiryId, courseId])
 }
 
 model FollowUp {
@@ -189,6 +204,7 @@ model Course {
   description    String?
   courseFeeStructure CourseFeeStructure? // 👈 added
   studentCourses StudentCourse[]
+  enquiryCourse EnquiryCourse[]
   feeStructures  FeeStructure[]
   stationery     StationeryIssue[]
   studentFees       StudentFee[]

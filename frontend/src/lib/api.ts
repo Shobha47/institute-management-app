@@ -655,7 +655,7 @@ export const getFollowUp = async (token: string, id: any) => {
 
 // 🔧 FIXED getUser API with token header
 export const createEnquiryAPI = async (token: string, newEnquiryData: any) => {
-  const response = await apiClient.post(`/enquiry`, newEnquiryData, {
+  const response = await apiClient.post(`/enquiry-new`, newEnquiryData, {
     headers: {
       Authorization: `Bearer ${token}`,
     },
@@ -845,7 +845,7 @@ export const createLostEnquiryAPI = async (
 
 // 🔧 FIXED getUser API with token header
 export const createAdmission = async (token: string, formData: FormData) => {
-  const response = await apiClientNew.post(`/admission`, formData, {
+  const response = await apiClientNew.post(`/admission-new`, formData, {
     headers: {
       Authorization: `Bearer ${token}`,
     },

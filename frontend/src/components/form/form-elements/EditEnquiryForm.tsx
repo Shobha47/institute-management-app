@@ -18,6 +18,7 @@ import { useFetchCourse } from "@/hooks/useQueryFetchCourseData";
 import { useEditEnquiry } from "@/hooks/useEditEnquiry";
 import { toast } from "sonner";
 import { setError } from "@/store/slices/enquirySlice";
+import MultiSelect from "../MultiSelect";
 
 interface DefaultInputsProps {
   onCloseModal: () => void;
@@ -29,7 +30,7 @@ interface EnquiryData {
   id: string;
   name: string;
   email: string;
-  course: string;
+  courseId: string[];
   source: string;
   contact: string;
 }
@@ -43,7 +44,7 @@ export default function EditEnquiryForm({
     id: "",
     name: "",
     email: "",
-    course: "",
+    courseId: [],
     source: "",
     contact: "",
   });
@@ -91,15 +92,35 @@ export default function EditEnquiryForm({
 
   console.log("Get Courses Name in Enquiry Form:", courses);
 
+  // useEffect(() => {
+  //   if (enquiryData && Object.keys(enquiryData).length > 0) {
+  //     console.log("🔥 Setting enquiry data to form:", enquiryData);
+
+  //     setNewEnquiry({
+  //       id: enquiryData.id,
+  //       name: enquiryData.name || "",
+  //       email: enquiryData.email || "",
+  //       courseId: enquiryData.course || [],
+  //       source: enquiryData.source || "",
+  //       contact: enquiryData.contact || "",
+  //     });
+  //   }
+  // }, [enquiryData]);
+
   useEffect(() => {
     if (enquiryData && Object.keys(enquiryData).length > 0) {
       console.log("🔥 Setting enquiry data to form:", enquiryData);
+
+      // Extract course IDs from enquiryCourse array
+      const courseIds: string[] = enquiryData.enquiryCourse
+        ? enquiryData.enquiryCourse.map((ec: any) => String(ec.courseId))
+        : [];
 
       setNewEnquiry({
         id: enquiryData.id,
         name: enquiryData.name || "",
         email: enquiryData.email || "",
-        course: enquiryData.course || "",
+        courseId: courseIds, // ✅ set extracted course IDs
         source: enquiryData.source || "",
         contact: enquiryData.contact || "",
       });
@@ -178,9 +199,9 @@ export default function EditEnquiryForm({
     //   newErrors.contact = "Contact must be 10 digits.";
     // }
 
-    if (!newEnquiry.course.trim()) {
-      newErrors.course = "Course is required.";
-    }
+    // if (!newEnquiry.courseId) {
+    //   newErrors.courseId = "Course is required.";
+    // }
 
     if (!newEnquiry.source.trim()) {
       newErrors.source = "Source is required.";
@@ -192,7 +213,7 @@ export default function EditEnquiryForm({
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleChange = (field: keyof EnquiryData, value: string) => {
+  const handleChange = (field: keyof EnquiryData, value: string | string[]) => {
     setNewEnquiry((prev) => ({
       ...prev,
       [field]: value,
@@ -242,7 +263,7 @@ export default function EditEnquiryForm({
           id: "",
           name: "",
           email: "",
-          course: "",
+          courseId: [],
           source: "",
           contact: "",
         });
@@ -358,39 +379,33 @@ export default function EditEnquiryForm({
           {errors.course && <p className="text-red-500 text-sm">{errors.course}</p>}
         </div> */}
         <div>
-          <Label>Select Course</Label>
           <div className="relative">
-            <Select
+            <MultiSelect
+              tabIndex={4}
+              label="Select Courses"
               options={courseList.map((course) => ({
-                label: course.name,
-                value: course.name,
+                value: String(course.id),
+                text: course.name,
+                selected: newEnquiry.courseId.includes(String(course.id)), // optional if MultiSelect uses selected prop
               }))}
-              placeholder="Select a course"
-              onChange={(value) => handleChange("course", value)}
-              value={newEnquiry.course} // Bind selected course
-              className="dark:bg-dark-900"
+              defaultSelected={newEnquiry.courseId}
+              onChange={(value) => handleChange("courseId", value)}
             />
-            <span className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-gray-500 dark:text-gray-400">
-              <ChevronDownIcon />
-            </span>
           </div>
-          {errors.course && (
-            <p className="text-sm text-red-500">{errors.course}</p>
+          {errors.courseId && (
+            <p className="text-sm text-red-500">{errors.courseId}</p>
           )}
         </div>
         <div>
           <Label>Select Source</Label>
           <div className="relative">
-            <Select
-              options={options}
+            <Input
+              type="text"
               placeholder="Select an option"
               value={newEnquiry.source} // Bind selected course
-              onChange={(value) => handleChange("source", value)}
+              onChange={(e) => handleChange("source", e.target.value)}
               className="dark:bg-dark-900"
             />
-            <span className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-gray-500 dark:text-gray-400">
-              <ChevronDownIcon />
-            </span>
           </div>
           {errors.source && (
             <p className="text-sm text-red-500">{errors.source}</p>

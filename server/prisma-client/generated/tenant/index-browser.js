@@ -185,6 +185,13 @@ exports.Prisma.EnquiryScalarFieldEnum = {
   clientAdminId: 'clientAdminId'
 };
 
+exports.Prisma.EnquiryCourseScalarFieldEnum = {
+  id: 'id',
+  enquiryId: 'enquiryId',
+  courseId: 'courseId',
+  clientAdminId: 'clientAdminId'
+};
+
 exports.Prisma.FollowUpScalarFieldEnum = {
   id: 'id',
   enquiryId: 'enquiryId',
@@ -520,6 +527,7 @@ exports.Prisma.ModelName = {
   RoleUser: 'RoleUser',
   ActivityLog: 'ActivityLog',
   Enquiry: 'Enquiry',
+  EnquiryCourse: 'EnquiryCourse',
   FollowUp: 'FollowUp',
   Notification: 'Notification',
   Student: 'Student',
