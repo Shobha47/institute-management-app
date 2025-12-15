@@ -316,13 +316,13 @@ export default function JumpHotkeys({ children, userRole }: any) {
   return (
     <>
       {children}
-      {jump && (
+      {/* {jump && (
         <JumpModal
           type={jump}
           close={() => setJump(null)}
           userRole={userRole}
         />
-      )}
+      )} */}
     </>
   );
 }

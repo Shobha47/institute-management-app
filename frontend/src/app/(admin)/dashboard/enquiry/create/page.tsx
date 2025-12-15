@@ -438,7 +438,7 @@ export default function EnquiryForm() {
                   text: course.name,
                   selected: newEnquiry.courseId.includes(String(course.id)),
                 }))}
-                defaultSelected={newEnquiry.courseId}
+                value={newEnquiry.courseId}
                 onChange={(value) => handleChange("courseId", value)}
               />
             </div>

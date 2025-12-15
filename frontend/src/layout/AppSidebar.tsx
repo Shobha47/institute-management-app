@@ -2,6 +2,8 @@
 import React, { useEffect, useRef, useState, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
+
+import { useRouter } from "next/navigation";
 import { usePathname } from "next/navigation";
 import { useSidebar } from "../context/SidebarContext";
 import { RootState } from "@/store";
@@ -286,6 +288,10 @@ const AppSidebar: React.FC = () => {
   const pathname = usePathname();
   const user = useSelector((state: RootState) => state.auth.user);
 
+  const [index, setIndex] = useState(0);
+  const [subIndex, setSubIndex] = useState(0);
+  const router = useRouter();
+
   const userRole = user?.role;
 
   const filteredNavItems = navItems.filter(
@@ -301,64 +307,39 @@ const AppSidebar: React.FC = () => {
     menuType: "main" | "others",
   ) => (
     <ul className="flex flex-col gap-4">
-      {filteredNavItems.map((nav, index) => (
-        <li key={nav.name}>
-          {nav.subItems ? (
-            <button
-              onClick={() => handleSubmenuToggle(index, menuType)}
-              className={`menu-item group ${
-                openSubmenu?.type === menuType && openSubmenu?.index === index
-                  ? "menu-item-active"
-                  : "menu-item-inactive"
-              } cursor-pointer ${
-                !isExpanded && !isHovered
-                  ? "lg:justify-center"
-                  : "lg:justify-start"
-              }`}
-            >
-              <span
-                className={` ${
-                  openSubmenu?.type === menuType && openSubmenu?.index === index
-                    ? "menu-item-icon-active"
-                    : "menu-item-icon-inactive"
-                }`}
-              >
-                {nav.icon}
-              </span>
-              {(isExpanded || isHovered || isMobileOpen) && (
-                <span className={`menu-item-text`}>{nav.name}</span>
-                // <span className="menu-item-text flex w-full items-center justify-between pr-2">
-                //   <span>{nav.name}</span>
+      {filteredNavItems.map((nav, i) => {
+        const isKeyboardSelected = i === index;
+        const isSubmenuOpen =
+          openSubmenu?.type === menuType && openSubmenu?.index === i;
 
-                //   {shortcuts[nav.name] && (
-                //     <span className="text-[10px] opacity-70">
-                //       {shortcuts[nav.name]}
-                //     </span>
-                //   )}
-                // </span>
-              )}
-              {(isExpanded || isHovered || isMobileOpen) && (
-                <ChevronDownIcon
-                  className={`ml-auto h-5 w-5 transition-transform duration-200 ${
-                    openSubmenu?.type === menuType &&
-                    openSubmenu?.index === index
-                      ? "text-brand-500 rotate-180"
-                      : ""
-                  }`}
-                />
-              )}
-            </button>
-          ) : (
-            nav.path && (
-              <Link
-                href={nav.path}
-                className={`menu-item group ${
-                  isActive(nav.path) ? "menu-item-active" : "menu-item-inactive"
-                }`}
+        return (
+          <li key={nav.name}>
+            {nav.subItems ? (
+              <button
+                onClick={() => handleSubmenuToggle(i, menuType)}
+                // className={`menu-item group ${
+                //   openSubmenu?.type === menuType && openSubmenu?.index === index
+                //     ? "menu-item-active"
+                //     : "menu-item-inactive"
+                // } cursor-pointer ${
+                //   !isExpanded && !isHovered
+                //     ? "lg:justify-center"
+                //     : "lg:justify-start"
+                // }`}
+
+                className={`menu-item group transition-colors ${
+                  isKeyboardSelected || isSubmenuOpen
+                    ? "menu-item-active"
+                    : "menu-item-inactive"
+                } cursor-pointer ${
+                  !isExpanded && !isHovered
+                    ? "lg:justify-center"
+                    : "lg:justify-start"
+                } `}
               >
                 <span
-                  className={`${
-                    isActive(nav.path)
+                  className={` ${
+                    openSubmenu?.type === menuType && openSubmenu?.index === i
                       ? "menu-item-icon-active"
                       : "menu-item-icon-inactive"
                   }`}
@@ -367,11 +348,64 @@ const AppSidebar: React.FC = () => {
                 </span>
                 {(isExpanded || isHovered || isMobileOpen) && (
                   <span className={`menu-item-text`}>{nav.name}</span>
+                  // <span className="menu-item-text flex w-full items-center justify-between pr-2">
+                  //   <span>{nav.name}</span>
+
+                  //   {shortcuts[nav.name] && (
+                  //     <span className="text-[10px] opacity-70">
+                  //       {shortcuts[nav.name]}
+                  //     </span>
+                  //   )}
+                  // </span>
                 )}
-                {/* {shortcuts[nav.name] && (
+                {(isExpanded || isHovered || isMobileOpen) && (
+                  <ChevronDownIcon
+                    className={`ml-auto h-5 w-5 transition-transform duration-200 ${
+                      openSubmenu?.type === menuType && openSubmenu?.index === i
+                        ? "text-brand-500 rotate-180"
+                        : ""
+                    }`}
+                  />
+                )}
+              </button>
+            ) : (
+              nav.path && (
+                <Link
+                  href={nav.path}
+                  // className={`menu-item group ${
+                  //   isActive(nav.path)
+                  //     ? "menu-item-active"
+                  //     : "menu-item-inactive"
+                  // }`}
+
+                  className={`menu-item group transition-colors ${
+                    isKeyboardSelected || isActive(nav.path)
+                      ? "menu-item-active"
+                      : "menu-item-inactive"
+                  } `}
+                >
+                  <span
+                    // className={`${
+                    //   isActive(nav.path)
+                    //     ? "menu-item-icon-active"
+                    //     : "menu-item-icon-inactive"
+                    // }`}
+
+                    className={`${
+                      isSubmenuOpen
+                        ? "menu-item-icon-active"
+                        : "menu-item-icon-inactive"
+                    }`}
+                  >
+                    {nav.icon}
+                  </span>
+                  {(isExpanded || isHovered || isMobileOpen) && (
+                    <span className={`menu-item-text`}>{nav.name}</span>
+                  )}
+                  {/* {shortcuts[nav.name] && (
                   <span className="text-[10px] opacity-70">{shortcuts[nav.name]}</span>
                 )} */}
-                {/* {(isExpanded || isHovered || isMobileOpen) && (
+                  {/* {(isExpanded || isHovered || isMobileOpen) && (
                   <span className="menu-item-text flex justify-between items-center w-full pr-2">
                     <span>{nav.name}</span>
 
@@ -382,41 +416,49 @@ const AppSidebar: React.FC = () => {
                     )}
                   </span>
                 )} */}
-              </Link>
-            )
-          )}
-          {nav.subItems && (isExpanded || isHovered || isMobileOpen) && (
-            <div
-              ref={(el) => {
-                subMenuRefs.current[`${menuType}-${index}`] = el;
-              }}
-              className="overflow-hidden transition-all duration-300"
-              style={{
-                height:
-                  openSubmenu?.type === menuType && openSubmenu?.index === index
-                    ? `${subMenuHeight[`${menuType}-${index}`]}px`
-                    : "0px",
-              }}
-            >
-              <ul className="mt-2 ml-9 space-y-1">
-                {nav.subItems.map((subItem) => (
-                  <li key={subItem.name}>
-                    <Link
-                      href={subItem.path}
-                      className={`menu-dropdown-item ${
-                        isActive(subItem.path)
-                          ? "menu-dropdown-item-active"
-                          : "menu-dropdown-item-inactive"
-                      }`}
-                    >
-                      {subItem.name}
-                      {/* {shortcuts[subItem.name] && (
+                </Link>
+              )
+            )}
+            {nav.subItems && (isExpanded || isHovered || isMobileOpen) && (
+              <div
+                ref={(el) => {
+                  subMenuRefs.current[`${menuType}-${i}`] = el;
+                }}
+                className="overflow-hidden transition-all duration-300"
+                style={{
+                  height:
+                    openSubmenu?.type === menuType && openSubmenu?.index === i
+                      ? `${subMenuHeight[`${menuType}-${i}`]}px`
+                      : "0px",
+                }}
+              >
+                <ul className="mt-2 ml-9 space-y-1">
+                  {nav.subItems.map((subItem, si) => {
+                    const isSubKeyboard = si === subIndex;
+                    return (
+                      <li key={subItem.name}>
+                        <Link
+                          href={subItem.path}
+                          // className={`menu-dropdown-item ${
+                          //   isActive(subItem.path)
+                          //     ? "menu-dropdown-item-active"
+                          //     : "menu-dropdown-item-inactive"
+                          // }`}
+
+                          className={`menu-dropdown-item transition-colors ${
+                            isSubKeyboard || isActive(subItem.path)
+                              ? "menu-dropdown-item-active"
+                              : "menu-dropdown-item-inactive"
+                          } `}
+                        >
+                          {subItem.name}
+                          {/* {shortcuts[subItem.name] && (
                         <span className="text-[10px] opacity-70">
                           {shortcuts[subItem.name]}
                         </span>
                       )} */}
 
-                      {/* <span className="menu-item-text flex w-full items-center justify-between pr-2">
+                          {/* <span className="menu-item-text flex w-full items-center justify-between pr-2">
                         {subItem.name}
 
                         {shortcuts[subItem.name] && (
@@ -425,38 +467,40 @@ const AppSidebar: React.FC = () => {
                           </span>
                         )}
                       </span> */}
-                      <span className="ml-auto flex items-center gap-1">
-                        {subItem.new && (
-                          <span
-                            className={`ml-auto ${
-                              isActive(subItem.path)
-                                ? "menu-dropdown-badge-active"
-                                : "menu-dropdown-badge-inactive"
-                            } menu-dropdown-badge`}
-                          >
-                            new
+                          <span className="ml-auto flex items-center gap-1">
+                            {subItem.new && (
+                              <span
+                                className={`ml-auto ${
+                                  isActive(subItem.path)
+                                    ? "menu-dropdown-badge-active"
+                                    : "menu-dropdown-badge-inactive"
+                                } menu-dropdown-badge`}
+                              >
+                                new
+                              </span>
+                            )}
+                            {subItem.pro && (
+                              <span
+                                className={`ml-auto ${
+                                  isActive(subItem.path)
+                                    ? "menu-dropdown-badge-active"
+                                    : "menu-dropdown-badge-inactive"
+                                } menu-dropdown-badge`}
+                              >
+                                pro
+                              </span>
+                            )}
                           </span>
-                        )}
-                        {subItem.pro && (
-                          <span
-                            className={`ml-auto ${
-                              isActive(subItem.path)
-                                ? "menu-dropdown-badge-active"
-                                : "menu-dropdown-badge-inactive"
-                            } menu-dropdown-badge`}
-                          >
-                            pro
-                          </span>
-                        )}
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </li>
-      ))}
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            )}
+          </li>
+        );
+      })}
     </ul>
   );
 
@@ -512,18 +556,140 @@ const AppSidebar: React.FC = () => {
     }
   }, [openSubmenu]);
 
-  const handleSubmenuToggle = (index: number, menuType: "main" | "others") => {
+  // const handleSubmenuToggle = (index: number, menuType: "main" | "others") => {
+  //   setOpenSubmenu((prevOpenSubmenu) => {
+  //     if (
+  //       prevOpenSubmenu &&
+  //       prevOpenSubmenu.type === menuType &&
+  //       prevOpenSubmenu.index === index
+  //     ) {
+  //       return null;
+  //     }
+  //     return { type: menuType, index };
+  //   });
+  // };
+
+  const handleSubmenuToggle = (i: number, menuType: "main" | "others") => {
     setOpenSubmenu((prevOpenSubmenu) => {
       if (
         prevOpenSubmenu &&
         prevOpenSubmenu.type === menuType &&
-        prevOpenSubmenu.index === index
+        prevOpenSubmenu.index === i
       ) {
+        setSubIndex(0); // reset subIndex
         return null;
       }
-      return { type: menuType, index };
+      setSubIndex(0); // reset subIndex for newly opened submenu
+      return { type: menuType, index: i };
     });
   };
+
+  useEffect(() => {
+    const listener = (e: KeyboardEvent) => handleKeyDown(e);
+    window.addEventListener("keydown", listener);
+    return () => window.removeEventListener("keydown", listener);
+  }, [index, openSubmenu, subIndex, filteredNavItems]);
+
+  const handleKeyDown = (e: KeyboardEvent) => {
+    const currentItem = filteredNavItems[index];
+
+    // -------- MAIN MENU NAV --------
+    if (!openSubmenu) {
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        setIndex((i) => (i + 1) % filteredNavItems.length);
+        setSubIndex(0);
+        return;
+      }
+
+      if (e.key === "ArrowUp") {
+        e.preventDefault();
+        setIndex(
+          (i) => (i - 1 + filteredNavItems.length) % filteredNavItems.length,
+        );
+        setSubIndex(0);
+        return;
+      }
+
+      if (e.key === "ArrowRight" || e.key === "Enter") {
+        if (currentItem?.subItems) {
+          e.preventDefault();
+          setOpenSubmenu({ type: "main", index });
+          setSubIndex(0);
+          return;
+        }
+
+        if (currentItem?.path) {
+          router.push(currentItem.path);
+          return;
+        }
+      }
+    }
+
+    // -------- SUB MENU NAV --------
+    if (openSubmenu && currentItem?.subItems) {
+      const subs = currentItem.subItems;
+
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        setSubIndex((i) => (i + 1) % subs.length);
+        return;
+      }
+
+      if (e.key === "ArrowUp") {
+        e.preventDefault();
+        setSubIndex((i) => (i - 1 + subs.length) % subs.length);
+        return;
+      }
+
+      if (e.key === "Enter") {
+        e.preventDefault();
+        const sub = subs[subIndex];
+        if (sub?.path) router.push(sub.path);
+        return;
+      }
+
+      if (e.key === "ArrowLeft" || e.key === "Escape") {
+        e.preventDefault();
+        setOpenSubmenu(null);
+        setSubIndex(0);
+        return;
+      }
+
+      if (e.key === "Escape") {
+        e.preventDefault();
+        router.push("/dashboard"); // or router.back()
+        setOpenSubmenu(null);
+        setSubIndex(0);
+        return;
+      }
+
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        setOpenSubmenu(null);
+        setSubIndex(0);
+        return;
+      }
+    }
+  };
+
+  useEffect(() => {
+    const activeIndex = filteredNavItems.findIndex(
+      (item) =>
+        item.path === pathname ||
+        item.subItems?.some((sub) => sub.path === pathname),
+    );
+
+    if (activeIndex !== -1) {
+      setIndex(activeIndex);
+
+      // Find subIndex if a subItem matches
+      const subItems = filteredNavItems[activeIndex].subItems || [];
+      const activeSubIndex = subItems.findIndex((sub) => sub.path === pathname);
+
+      setSubIndex(activeSubIndex !== -1 ? activeSubIndex : 0);
+    }
+  }, [pathname]);
 
   return (
     <aside

@@ -9,6 +9,7 @@ interface Option {
 interface MultiSelectProps {
   label: string;
   options: Option[];
+  value: string[]; // ✅ CONTROLLED VALUE
   defaultSelected?: string[];
   onChange?: (selected: string[]) => void;
   disabled?: boolean;
@@ -18,13 +19,16 @@ interface MultiSelectProps {
 const MultiSelect: React.FC<MultiSelectProps> = ({
   label,
   options,
+  value,
   defaultSelected = [],
   onChange,
   disabled = false,
   tabIndex,
 }) => {
-  const [selectedOptions, setSelectedOptions] =
-    useState<string[]>(defaultSelected);
+  // const [selectedOptions, setSelectedOptions] =
+  //   useState<string[]>(defaultSelected);
+  const selectedOptions = value;
+
   const [isOpen, setIsOpen] = useState(false);
 
   const toggleDropdown = () => {
@@ -32,23 +36,39 @@ const MultiSelect: React.FC<MultiSelectProps> = ({
     setIsOpen((prev) => !prev);
   };
 
+  // const handleSelect = (optionValue: string) => {
+  //   const newSelectedOptions = selectedOptions.includes(optionValue)
+  //     ? selectedOptions.filter((value) => value !== optionValue)
+  //     : [...selectedOptions, optionValue];
+
+  //   setSelectedOptions(newSelectedOptions);
+  //   if (onChange) onChange(newSelectedOptions);
+  // };
+
   const handleSelect = (optionValue: string) => {
-    const newSelectedOptions = selectedOptions.includes(optionValue)
-      ? selectedOptions.filter((value) => value !== optionValue)
-      : [...selectedOptions, optionValue];
+    const newSelected = value.includes(optionValue)
+      ? value.filter((v) => v !== optionValue)
+      : [...value, optionValue];
 
-    setSelectedOptions(newSelectedOptions);
-    if (onChange) onChange(newSelectedOptions);
+    if (onChange) onChange(newSelected);
   };
 
-  const removeOption = (index: number, value: string) => {
-    const newSelectedOptions = selectedOptions.filter((opt) => opt !== value);
-    setSelectedOptions(newSelectedOptions);
-    if (onChange) onChange(newSelectedOptions);
+  // const removeOption = (index: number, value: string) => {
+  //   const newSelectedOptions = selectedOptions.filter((opt) => opt !== value);
+  //   setSelectedOptions(newSelectedOptions);
+  //   if (onChange) onChange(newSelectedOptions);
+  // };
+
+  const removeOption = (valueToRemove: string) => {
+    if (onChange) onChange(value.filter((v) => v !== valueToRemove));
   };
 
-  const selectedValuesText = selectedOptions.map(
-    (value) => options.find((option) => option.value === value)?.text || "",
+  // const selectedValuesText = selectedOptions.map(
+  //   (value) => options.find((option) => option.value === value)?.text || "",
+  // );
+
+  const selectedValuesText = value.map(
+    (v) => options.find((o) => o.value === v)?.text || "",
   );
 
   return (
@@ -74,9 +94,7 @@ const MultiSelect: React.FC<MultiSelectProps> = ({
                       <span className="max-w-full flex-initial">{text}</span>
                       <div className="flex flex-auto flex-row-reverse">
                         <div
-                          onClick={() =>
-                            removeOption(index, selectedOptions[index])
-                          }
+                          onClick={() => removeOption(value[index])}
                           className="cursor-pointer pl-2 text-gray-500 group-hover:text-gray-400 dark:text-gray-400"
                         >
                           <svg

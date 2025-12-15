@@ -957,6 +957,7 @@ export default function AdmissionForm({ onCloseModal }: DefaultInputsProps) {
                 text: course.name,
                 selected: newEnquiry.courseId.includes(String(course.id)),
               }))}
+              value={newEnquiry.courseId}
               label="Select Courses"
               onChange={(value) => handleChangeNew("courseId", value)}
             />

@@ -953,12 +953,8 @@ export default function AdmissionForm({}: DefaultInputsProps) {
               )}
             </div>
             {/* Select Course */}
-            <div
-              ref={(el) => {
-                inputRefs.current["courseId"] = el;
-              }}
-            >
-              <div className="relative" data-master="course">
+            <div>
+              <div className="relative">
                 <MultiSelect
                   tabIndex={10}
                   options={courseList.map((course) => ({
@@ -967,6 +963,7 @@ export default function AdmissionForm({}: DefaultInputsProps) {
                     selected: newEnquiry.courseId.includes(String(course.id)),
                   }))}
                   label="Select Courses"
+                  value={newEnquiry.courseId}
                   onChange={(value) => handleChangeNew("courseId", value)}
                 />
               </div>

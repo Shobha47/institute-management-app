@@ -1,6 +1,7 @@
 "use client";
-import React, { useEffect, useRef } from "react";
+import React, { useCallback, useEffect, useRef } from "react";
 import Button from "../ui/button/Button";
+import { escBus } from "@/app/utils/escBus";
 
 interface ComponentCardProps {
   title: string;
@@ -19,6 +20,27 @@ const ModalCard: React.FC<ComponentCardProps> = ({
 }) => {
   const modalRef = useRef<HTMLDivElement>(null);
 
+  // 🔑 ESC handler (modal owns ESC)
+  const handleKeys = useCallback(
+    (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        e.stopPropagation();
+        oncloseModal();
+      }
+    },
+    [oncloseModal],
+  );
+
+  // ✅ Claim ESC on mount, release on unmount
+  useEffect(() => {
+    escBus.modalHandled = true;
+
+    return () => {
+      escBus.modalHandled = false;
+    };
+  }, []);
+
   // Disable background scroll
   useEffect(() => {
     const originalStyle = window.getComputedStyle(document.body).overflow;
@@ -29,11 +51,21 @@ const ModalCard: React.FC<ComponentCardProps> = ({
     };
   }, []);
 
+  // ✅ Global key listener
+  useEffect(() => {
+    window.addEventListener("keydown", handleKeys, true);
+    return () => window.removeEventListener("keydown", handleKeys, true);
+  }, [handleKeys]);
+
   // ✅ Close modal when clicking outside
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
-      if (modalRef.current && !modalRef.current.contains(event.target as Node)) {
+      if (
+        modalRef.current &&
+        !modalRef.current.contains(event.target as Node)
+      ) {
         oncloseModal();
+        escBus.modalHandled = false;
       }
     }
 
@@ -47,16 +79,16 @@ const ModalCard: React.FC<ComponentCardProps> = ({
       {/* Modal card container */}
       <div
         ref={modalRef}
-        className={`relative w-full max-w-3xl mx-auto rounded-2xl border border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-900 ${className}`}
+        className={`relative mx-auto w-full max-w-3xl rounded-2xl border border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-900 ${className}`}
       >
         {/* Header */}
-        <div className="flex justify-between items-center px-6 py-4 border-b border-gray-100 dark:border-gray-700">
+        <div className="flex items-center justify-between border-b border-gray-100 px-6 py-4 dark:border-gray-700">
           <h3 className="text-lg font-semibold text-gray-800 dark:text-white">
             {title}
           </h3>
           <button
             onClick={oncloseModal}
-            className="text-gray-400 hover:text-gray-800 dark:hover:text-white text-xl font-bold"
+            className="text-xl font-bold text-gray-400 hover:text-gray-800 dark:hover:text-white"
           >
             &times;
           </button>
@@ -70,9 +102,9 @@ const ModalCard: React.FC<ComponentCardProps> = ({
         )}
 
         {/* Body */}
-        <div className="p-6 max-h-[80vh] overflow-y-auto">{children}</div>
+        <div className="max-h-[80vh] overflow-y-auto p-6">{children}</div>
 
-        <div className="flex justify-between items-center px-6 py-4 border-t border-gray-100 dark:border-gray-700"></div>
+        <div className="flex items-center justify-between border-t border-gray-100 px-6 py-4 dark:border-gray-700"></div>
       </div>
     </div>
   );

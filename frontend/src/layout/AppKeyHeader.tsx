@@ -9,7 +9,6 @@ const AppKeyHeader: React.FC = () => {
         <div className="flex w-full items-center justify-between gap-2 border-b border-gray-200 px-3 py-3 sm:gap-4 lg:justify-normal lg:border-b-0 lg:px-0 lg:py-4 dark:border-gray-800">
           <div className="flex gap-4 text-sm text-gray-600">
             <span>F2: Create master</span>
-            <span>F3: List master</span>
             <span>Esc: Back</span>
           </div>
         </div>

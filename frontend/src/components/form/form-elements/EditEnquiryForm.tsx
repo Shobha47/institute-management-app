@@ -348,36 +348,6 @@ export default function EditEnquiryForm({
             <p className="text-sm text-red-500">{errors.contact}</p>
           )}
         </div>{" "}
-        {/* <div>
-          <Label>Email</Label>
-          <Input
-            type="email"
-            placeholder="info@gmail.com"
-            value={newEnquiry.email}
-            onChange={(e) => handleChange("email", e.target.value)}
-          />
-          {errors.email && <p className="text-red-500 text-sm">{errors.email}</p>}
-        </div>
-
-        <div>
-          <Label>Contact No.</Label>
-          <Input
-            type="text"
-            placeholder="99999 99999"
-            value={newEnquiry.contact}
-            onChange={(e) => handleChange("contact", e.target.value)}
-          />
-          {errors.contact && <p className="text-red-500 text-sm">{errors.contact}</p>}
-        </div> */}
-        {/* <div>
-          <Label>Course</Label>
-          <Input
-            type="text"
-            placeholder="Ex. Full Stack Developer"
-            value={newEnquiry.course}
-            onChange={(e) => handleChange("course", e.target.value)}        />
-          {errors.course && <p className="text-red-500 text-sm">{errors.course}</p>}
-        </div> */}
         <div>
           <div className="relative">
             <MultiSelect
@@ -388,6 +358,7 @@ export default function EditEnquiryForm({
                 text: course.name,
                 selected: newEnquiry.courseId.includes(String(course.id)), // optional if MultiSelect uses selected prop
               }))}
+              value={newEnquiry.courseId} // 🔥 CONTROLLED VALUE
               defaultSelected={newEnquiry.courseId}
               onChange={(value) => handleChange("courseId", value)}
             />
