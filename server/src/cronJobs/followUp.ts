@@ -1,7 +1,6 @@
-import { getTenantPrisma } from '../prisma-client/tenant-client';
-import dayjs from 'dayjs';
-import { io } from '../utils/socket'; // Reference to your Socket.IO server
-
+import { getTenantPrisma } from "../prisma-client/tenant-client";
+import dayjs from "dayjs";
+import { io } from "../utils/socket"; // Reference to your Socket.IO server
 
 export async function processDueFollowUps(dbUrl: string) {
   const tenantPrisma = getTenantPrisma(dbUrl);
@@ -11,7 +10,7 @@ export async function processDueFollowUps(dbUrl: string) {
     where: {
       doneAt: null,
       followUpStatus: {
-       in: ['PENDING', "MISSED"]
+        in: ["PENDING", "MISSED"],
       },
     },
     include: {
@@ -22,51 +21,61 @@ export async function processDueFollowUps(dbUrl: string) {
   console.log("get DueFoolowUp", dueFollowUps);
 
   for (const followUp of dueFollowUps) {
-  try {
-    const notificationMessage = `${followUp.remark} follow-up due for ${followUp.enquiry.name} (${followUp.enquiry.contact})`;
+    try {
+      const notificationMessage = `${followUp.remark} follow-up due for ${followUp.enquiry.name} (${followUp.enquiry.contact})`;
 
-    console.log("notificationMessage", notificationMessage);
+      console.log("notificationMessage", notificationMessage);
 
-    io.to(followUp.enquiry.clientAdminId).emit('followup-notification', { notificationMessage, createdAt: new Date().toISOString(), });
+      io.to(followUp.enquiry.clientAdminId).emit("followup-notification", {
+        notificationMessage,
+        createdAt: new Date().toISOString(),
+      });
 
-    const existingNotification = await tenantPrisma.notification.findUnique({
-      where: { followUpId: followUp.id },
-    });
+      const existingNotification = await tenantPrisma.notification.findUnique({
+        where: { followUpId: followUp.id },
+      });
 
-    if (existingNotification) {
-      console.log(`⚠️ Notification already exists for follow-up ${followUp.id}`);
-      console.log("🧪 Youll ALWAYS see this log"); // this line never runs
-      continue;
-      console.log("🧪 Youll NEVER see this log"); // this line never runs
-    }
+      if (existingNotification) {
+        console.log(
+          `⚠️ Notification already exists for follow-up ${followUp.id}`
+        );
+        console.log("🧪 Youll ALWAYS see this log"); // this line never runs
+        continue;
+        console.log("🧪 Youll NEVER see this log"); // this line never runs
+      }
 
-    const message = `${followUp.remark} follow-up due for ${followUp.enquiry.name} (${followUp.enquiry.contact})`;
+      const message = `${followUp.remark} follow-up due for ${followUp.enquiry.name} (${followUp.enquiry.contact})`;
 
-    const notification = await tenantPrisma.notification.create({
-      data: {
-        message,
-        clientAdminId: followUp.enquiry.clientAdminId,
-        followUpId: followUp.id,
-      },
-    });
-
-    console.log("Notification Created", notification);
-
-    io.to(followUp.enquiry.clientAdminId).emit('new-followup-notification', { message, createdAt: new Date().toISOString(), });
-
-    if (dayjs(followUp.scheduledAt).isBefore(dayjs().subtract(1, 'day'))) {
-      await tenantPrisma.followUp.update({
-        where: { id: followUp.id },
+      const notification = await tenantPrisma.notification.create({
         data: {
-          followUpStatus: 'MISSED',
+          message,
+          clientAdminId: followUp.enquiry.clientAdminId,
+          followUpId: followUp.id,
         },
       });
-      console.log(`❌ Marked follow-up as MISSED for ${followUp.enquiry.name}`);
+
+      console.log("Notification Created", notification);
+
+      io.to(followUp.enquiry.clientAdminId).emit("new-followup-notification", {
+        message,
+        createdAt: new Date().toISOString(),
+      });
+
+      if (dayjs(followUp.scheduledAt).isBefore(dayjs().subtract(1, "day"))) {
+        await tenantPrisma.followUp.update({
+          where: { id: followUp.id },
+          data: {
+            followUpStatus: "MISSED",
+          },
+        });
+        console.log(
+          `❌ Marked follow-up as MISSED for ${followUp.enquiry.name}`
+        );
+      }
+    } catch (err) {
+      console.error(`Error processing follow-up ${followUp.id}:`, err);
     }
-  } catch (err) {
-    console.error(`Error processing follow-up ${followUp.id}:`, err);
   }
-}
 
   // for (const followUp of dueFollowUps) {
   //   // Send email/notification here...

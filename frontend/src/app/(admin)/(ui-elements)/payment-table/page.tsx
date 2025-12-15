@@ -131,7 +131,7 @@ export default function PaymentTable() {
   return (
     <div>
       <div className="space-y-6">
-        <StudentCard title="Student Course Lists">
+        <StudentCard title="Student Payment Lists">
           <div className="flex justify-between">
             <Search
               value={searchInput}

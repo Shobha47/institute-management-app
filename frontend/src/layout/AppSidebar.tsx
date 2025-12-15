@@ -591,6 +591,18 @@ const AppSidebar: React.FC = () => {
   }, [index, openSubmenu, subIndex, filteredNavItems]);
 
   const handleKeyDown = (e: KeyboardEvent) => {
+    const target = e.target as HTMLElement;
+
+    // ✅ DO NOT hijack keyboard when user is typing
+    if (
+      target.tagName === "INPUT" ||
+      target.tagName === "TEXTAREA" ||
+      target.tagName === "SELECT" ||
+      target.isContentEditable
+    ) {
+      return;
+    }
+
     const currentItem = filteredNavItems[index];
 
     // -------- MAIN MENU NAV --------
@@ -642,14 +654,14 @@ const AppSidebar: React.FC = () => {
         return;
       }
 
-      if (e.key === "Enter") {
+      if (e.key === "ArrowRight") {
         e.preventDefault();
         const sub = subs[subIndex];
         if (sub?.path) router.push(sub.path);
         return;
       }
 
-      if (e.key === "ArrowLeft" || e.key === "Escape") {
+      if (e.key === "ArrowLeft") {
         e.preventDefault();
         setOpenSubmenu(null);
         setSubIndex(0);

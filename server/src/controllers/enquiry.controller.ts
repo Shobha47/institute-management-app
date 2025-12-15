@@ -1,6 +1,7 @@
 // controllers/enquiryController.ts
 import { Request, Response } from "express";
 import { logActivity } from "../utils/activityLogger";
+import redis from "../redis/redis";
 
 export async function addEnquiryController(req: Request, res: Response) {
   const { name, contact, course, source, email: enquiryEmail } = req.body;
@@ -345,6 +346,20 @@ export async function getEnquiryController(req: Request, res: Response) {
     const pageNum = parseInt(page as string, 10);
     const limitNum = parseInt(limit as string, 10);
     const skip = (pageNum - 1) * limitNum;
+
+    // 🔥 Redis cache key (tenant + pagination + filters)
+    // const cacheKey = `enquiry:${tenant.id}:${pageNum}:${limitNum}:${
+    //   search || ""
+    // }:${sortField || ""}:${sortOrder || ""}:${leadStatus || ""}`;
+
+    // const cachedData = await redis.get(cacheKey);
+
+    // if (cachedData) {
+    //   console.log(
+    //     "⚡ ⚡ ⚡ ⚡ ⚡ ⚡ ⚡ ⚡ ⚡ ⚡ ⚡ ⚡ ⚡ ⚡ ⚡⚡ v v ⚡⚡ Enquiry served from Redis"
+    //   );
+    //   return res.status(200).json(JSON.parse(cachedData));
+    // }
 
     // ✅ Build search filter
     const where: any = {};

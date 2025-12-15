@@ -14,11 +14,10 @@ export default function Payment() {
   return (
     <RoleProtected allowedRoles={["ADMIN", "ACCOUNTANT"]}>
       <div>
-        <PageBreadcrumb pageTitle="Student Course" />
-        
-            <PaymentTable />
-          </div>
-       
+        <PageBreadcrumb pageTitle="Student Payment" />
+
+        <PaymentTable />
+      </div>
     </RoleProtected>
   );
 }

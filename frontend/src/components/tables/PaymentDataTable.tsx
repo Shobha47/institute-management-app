@@ -135,12 +135,12 @@ export default function PaymentDataTable({
   console.log("get selectedFollowUpId", selectedFollowUpId);
   console.log(":Get STudent Course data in Student Course Table:", payment);
   return (
-    <div className="overflow-hidden rounded-xl border border-gray-200 bg-white dark:border-white/[0.05] dark:bg-white/[0.03]">
+    <div className="overflow-hidden rounded-xl border border-gray-200 bg-white dark:border-white/5 dark:bg-white/3">
       <div className="max-w-full overflow-x-auto">
         <div className="max-h-[500px] min-w-[1102px]">
           <Table>
             {/* Table Header */}
-            <TableHeader className="dark:bg-gray-dark sticky top-0 z-30 border-b border-gray-100 bg-white dark:border-white/[0.05]">
+            <TableHeader className="dark:bg-gray-dark sticky top-0 z-30 border-b border-gray-100 bg-white dark:border-white/5">
               <TableRow>
                 <TableCell
                   isHeader
@@ -289,7 +289,7 @@ export default function PaymentDataTable({
                 </TableCell>
               </TableRow>
             </TableHeader>
-            <TableBody className="divide-y divide-gray-100 dark:divide-white/[0.05]">
+            <TableBody className="divide-y divide-gray-100 dark:divide-white/5">
               {payment && payment.length > 0 ? (
                 payment.map((item: any) => (
                   <React.Fragment key={item?.id}>
@@ -415,25 +415,25 @@ export default function PaymentDataTable({
                           </div> */}
 
                             {item?.feeLogs?.length > 0 ? (
-                              <table className="w-full border border-gray-200 text-left text-sm dark:border-white/[0.1]">
+                              <table className="w-full border border-gray-200 text-left text-sm dark:border-white/10">
                                 <thead className="bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-white">
                                   <tr>
-                                    <th className="border border-gray-200 px-4 py-2 dark:border-white/[0.1]">
+                                    <th className="border border-gray-200 px-4 py-2 dark:border-white/10">
                                       #
                                     </th>
-                                    <th className="border border-gray-200 px-4 py-2 dark:border-white/[0.1]">
+                                    <th className="border border-gray-200 px-4 py-2 dark:border-white/10">
                                       Receipt No
                                     </th>
-                                    <th className="border border-gray-200 px-4 py-2 dark:border-white/[0.1]">
+                                    <th className="border border-gray-200 px-4 py-2 dark:border-white/10">
                                       Amount Paid
                                     </th>
-                                    <th className="border border-gray-200 px-4 py-2 dark:border-white/[0.1]">
+                                    <th className="border border-gray-200 px-4 py-2 dark:border-white/10">
                                       Payment Mode
                                     </th>
-                                    <th className="border border-gray-200 px-4 py-2 dark:border-white/[0.1]">
+                                    <th className="border border-gray-200 px-4 py-2 dark:border-white/10">
                                       Payment Date
                                     </th>
-                                    <th className="border border-gray-200 px-4 py-2 dark:border-white/[0.1]">
+                                    <th className="border border-gray-200 px-4 py-2 dark:border-white/10">
                                       Download Receipt
                                     </th>
                                   </tr>
@@ -443,7 +443,7 @@ export default function PaymentDataTable({
                                     (log: any, index: number) => (
                                       <tr
                                         key={log.id}
-                                        className="border-t border-gray-200 dark:border-white/[0.05]"
+                                        className="border-t border-gray-200 dark:border-white/5"
                                       >
                                         <td className="px-4 py-2">
                                           {index + 1}
