@@ -348,18 +348,18 @@ export async function getEnquiryController(req: Request, res: Response) {
     const skip = (pageNum - 1) * limitNum;
 
     // 🔥 Redis cache key (tenant + pagination + filters)
-    // const cacheKey = `enquiry:${tenant.id}:${pageNum}:${limitNum}:${
-    //   search || ""
-    // }:${sortField || ""}:${sortOrder || ""}:${leadStatus || ""}`;
+    const cacheKey = `enquiry:${user.id}:${pageNum}:${limitNum}:${
+      search || ""
+    }:${sortField || ""}:${sortOrder || ""}:${leadStatus || ""}`;
 
-    // const cachedData = await redis.get(cacheKey);
+    const cachedData = await redis.get(cacheKey);
 
-    // if (cachedData) {
-    //   console.log(
-    //     "⚡ ⚡ ⚡ ⚡ ⚡ ⚡ ⚡ ⚡ ⚡ ⚡ ⚡ ⚡ ⚡ ⚡ ⚡⚡ v v ⚡⚡ Enquiry served from Redis"
-    //   );
-    //   return res.status(200).json(JSON.parse(cachedData));
-    // }
+    if (cachedData) {
+      console.log(
+        "⚡ ⚡ ⚡ ⚡ ⚡ ⚡ ⚡ ⚡ ⚡ ⚡ ⚡ ⚡ ⚡ ⚡ ⚡⚡ v v ⚡⚡ Enquiry served from Redis"
+      );
+      return res.status(200).json(JSON.parse(cachedData));
+    }
 
     // ✅ Build search filter
     const where: any = {};

@@ -14,12 +14,14 @@ interface MultiSelectProps {
   onChange?: (selected: string[]) => void;
   disabled?: boolean;
   tabIndex?: number;
+  ref?: any;
 }
 
 const MultiSelect: React.FC<MultiSelectProps> = ({
   label,
   options,
   value,
+  ref,
   defaultSelected = [],
   onChange,
   disabled = false,
@@ -119,6 +121,7 @@ const MultiSelect: React.FC<MultiSelectProps> = ({
                   <input
                     placeholder="Select option"
                     tabIndex={tabIndex}
+                    ref={ref}
                     className="h-full w-full appearance-none border-0 bg-transparent p-1 pr-2 text-sm outline-hidden placeholder:text-gray-800 focus:border-0 focus:ring-0 focus:outline-hidden dark:placeholder:text-white/90"
                     readOnly
                     value="Select option"

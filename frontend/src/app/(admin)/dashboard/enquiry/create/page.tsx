@@ -354,7 +354,7 @@ export default function EnquiryForm() {
           <div>
             <Label>Name </Label>
             <Input
-              ref={firstInputRef}
+              ref={jumpInputRef}
               type="text"
               placeholder="Info Demo"
               value={newEnquiry.name}
@@ -371,7 +371,7 @@ export default function EnquiryForm() {
               <Input
                 placeholder="info@gmail.com"
                 type="text"
-                className="pl-[62px]"
+                className="pl-15.5"
                 tabIndex={2}
                 value={newEnquiry.email}
                 onChange={(e) => handleChange("email", e.target.value)}
@@ -431,6 +431,7 @@ export default function EnquiryForm() {
           <div>
             <div className="relative" data-master="course">
               <MultiSelect
+                ref={firstInputRef}
                 tabIndex={4}
                 label="Select Courses"
                 options={courseList.map((course) => ({

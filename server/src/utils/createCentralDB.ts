@@ -37,9 +37,12 @@ const centralSchemaPath = path.resolve(
   "../../prisma/central/schema.prisma"
 );
 
-export async function createCentralDB() {
-  const dbName = "master";
-  const dbUrl = `postgresql://postgres:8262@localhost:5432/${dbName}`;
+export async function createCentralDB(clientId: string) {
+  //const dbName = "master";
+  const dbName = `client_root_${clientId}`;
+  const dbUrl = `postgresql://${process.env.DB_USER}:${process.env.DB_PASS}@${process.env.DB_HOST}:${process.env.DB_PORT}/${dbName}`;
+
+  //const dbUrl = `postgresql://postgres:8262@localhost:5432/${dbName}`;
 
   // 1️⃣ Create the central database (master DB)
   const admin = new Client({
@@ -90,12 +93,12 @@ export async function createCentralDB() {
   // 4️⃣ Create Master Admin inside central DB
   const { centralPrisma } = await import("../prisma-client/central-client");
 
-  const name = "Master Admin";
-  const email = "admin@master.com";
-  const password = "master123";
+  const name = "Shobha";
+  const email = "shobha@vcinmotions.com";
+  const password = "shobha123";
   const role = "MASTER_ADMIN";
   const contact = "9819234567";
-  const position = "Super Admin";
+  const position = "Master Admin";
   const state = "Maharashtra";
   const country = "India";
   const city = "Mumbai";
@@ -133,4 +136,4 @@ export async function createCentralDB() {
   return { dbName, dbUrl };
 }
 
-createCentralDB();
+createCentralDB("abc123");

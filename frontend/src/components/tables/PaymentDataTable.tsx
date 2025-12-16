@@ -137,7 +137,7 @@ export default function PaymentDataTable({
   return (
     <div className="overflow-hidden rounded-xl border border-gray-200 bg-white dark:border-white/5 dark:bg-white/3">
       <div className="max-w-full overflow-x-auto">
-        <div className="max-h-[500px] min-w-[1102px]">
+        <div className="max-h-125 min-w-275.5">
           <Table>
             {/* Table Header */}
             <TableHeader className="dark:bg-gray-dark sticky top-0 z-30 border-b border-gray-100 bg-white dark:border-white/5">

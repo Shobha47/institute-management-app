@@ -594,14 +594,14 @@ const AppSidebar: React.FC = () => {
     const target = e.target as HTMLElement;
 
     // ✅ DO NOT hijack keyboard when user is typing
-    if (
-      target.tagName === "INPUT" ||
-      target.tagName === "TEXTAREA" ||
-      target.tagName === "SELECT" ||
-      target.isContentEditable
-    ) {
-      return;
-    }
+    // if (
+    //   target.tagName === "INPUT" ||
+    //   target.tagName === "TEXTAREA" ||
+    //   target.tagName === "SELECT" ||
+    //   target.isContentEditable
+    // ) {
+    //   return;
+    // }
 
     const currentItem = filteredNavItems[index];
 
@@ -654,7 +654,7 @@ const AppSidebar: React.FC = () => {
         return;
       }
 
-      if (e.key === "ArrowRight") {
+      if (e.key === "ArrowRight" || e.key === "Enter") {
         e.preventDefault();
         const sub = subs[subIndex];
         if (sub?.path) router.push(sub.path);
