@@ -654,7 +654,7 @@ const AppSidebar: React.FC = () => {
         return;
       }
 
-      if (e.key === "ArrowRight" || e.key === "Enter") {
+      if (e.key === "ArrowRight") {
         e.preventDefault();
         const sub = subs[subIndex];
         if (sub?.path) router.push(sub.path);
